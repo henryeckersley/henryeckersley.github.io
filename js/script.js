@@ -37,8 +37,13 @@ selectPanel(0);
 controls.forEach((button, i) => (button.onclick = () => selectPanel(current + (i ? 1 : -1))));
 picks.forEach((p, i) => {
   p.onfocus = () => selectPanel(i);
-  p.onpointerenter = (e) => {
-    if (e.pointerType === "mouse") selectPanel(i);
+  p.onpointermove = (e) => {
+    if (
+      e.pointerType === "mouse" &&
+      matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      i !== current
+    )
+      selectPanel(i);
   };
 });
 one(".showcase").addEventListener("keydown", (e) => {
@@ -169,25 +174,19 @@ function drawLorenz() {
 }
 exponent.oninput = drawLorenz;
 drawLorenz();
-one(".jump select").onchange = (e) => {
-  const id = e.currentTarget.value;
-  if (id) {
-    e.currentTarget.selectedIndex = 0;
-    location.hash = id;
-  }
-};
+all(".jump select").forEach(
+  (select) =>
+    (select.onchange = (e) => {
+      const id = e.currentTarget.value;
+      if (id) {
+        e.currentTarget.selectedIndex = 0;
+        location.hash = id;
+      }
+    }),
+);
 const bar = one("header");
 function updateHeader() {
   bar.classList.toggle("pinned", scrollY > 24);
-  if (detail) return;
-  const section = all("#overview > section")
-    .filter((el) => el.getBoundingClientRect().top < bar.offsetHeight + 100)
-    .pop();
-  if (section)
-    all("nav a").forEach((a) => {
-      if (a.hash === "#" + section.id) a.setAttribute("aria-current", "location");
-      else a.removeAttribute("aria-current");
-    });
 }
 addEventListener("scroll", updateHeader, { passive: true });
 const modal = one("dialog");
@@ -241,57 +240,207 @@ addEventListener(
   },
   true,
 );
-function show(hash, smooth = false, focus = true) {
-  const slug = hash.slice(1),
-    name = Object.hasOwn(aliases, slug) ? aliases[slug] : slug;
+// The cover is a stack of prints. Only the top print is a link in the tab order.
+const stack = one(".stack"),
+  prints = all(".print"),
+  turn = all(".turn button");
+let sheet = 0,
+  gesture,
+  suppressClick = false;
+function rotatePrint(step) {
+  const old = prints[sheet],
+    refocus = document.activeElement === old;
+  sheet = (sheet + step + prints.length) % prints.length;
+  const next = prints[sheet];
+  prints.forEach((el, i) => {
+    el.getAnimations().forEach((a) => a.cancel());
+    el.style.transform = "";
+    el.dataset.level = (i - sheet + prints.length) % prints.length;
+    el.inert = el !== next;
+  });
+  const position = one(".turn span");
+  position.textContent = String(sheet + 1).padStart(2, "0") + " / " + prints.length;
+  position.setAttribute(
+    "aria-label",
+    one("span", next).textContent + ", " + (sheet + 1) + " of " + prints.length,
+  );
+  if (refocus) next.focus({ preventScroll: true });
+  if (!motion.matches || !step) return;
+  const fly = step > 0 ? old : next;
+  const from = gesture?.dx || 0;
+  const frames = [
+    { transform: "translateX(" + from + "px) rotate(" + (3 + from / 18) + "deg)", opacity: 1, zIndex: 6 },
+    { transform: "translateX(-72%) rotate(-14deg)", opacity: 0, zIndex: 6 },
+  ];
+  if (step < 0) frames.reverse();
+  fly.animate(frames, { duration: 330, easing: "cubic-bezier(.22,.73,.22,1)" });
+}
+turn.forEach((button, i) => (button.onclick = () => rotatePrint(i ? 1 : -1)));
+one(".deck").onkeydown = (e) => {
+  if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+  e.preventDefault();
+  rotatePrint(e.key === "ArrowRight" ? 1 : -1);
+};
+stack.onpointerdown = (e) => {
+  if (!e.isPrimary || e.button !== 0) return;
+  suppressClick = false;
+  gesture = { id: e.pointerId, x: e.clientX, dx: 0 };
+  prints[sheet].setPointerCapture(e.pointerId);
+};
+stack.onpointermove = (e) => {
+  if (gesture?.id !== e.pointerId) return;
+  const dx = (gesture.dx = e.clientX - gesture.x);
+  if (Math.abs(dx) > 7) {
+    suppressClick = true;
+    stack.classList.add("dragging");
+  }
+  if (suppressClick && motion.matches)
+    prints[sheet].style.transform = "translateX(" + dx + "px) rotate(" + (3 + dx / 18) + "deg)";
+};
+stack.onpointerup = stack.onpointercancel = (e) => {
+  if (gesture?.id !== e.pointerId) return;
+  if (e.type === "pointerup" && Math.abs(gesture.dx) > 34) rotatePrint(gesture.dx < 0 ? 1 : -1);
+  else prints[sheet].style.transform = "";
+  stack.classList.remove("dragging");
+  gesture = null;
+};
+stack.addEventListener(
+  "click",
+  (e) => {
+    if (suppressClick && e.detail) e.preventDefault();
+    suppressClick = false;
+  },
+  true,
+);
+
+function choose(selector, run) {
+  const buttons = all(selector + " button");
+  buttons.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+        run(i);
+      }),
+  );
+}
+choose("#looks", (i) => {
+  const img = one(".portrait img"),
+    format = ["ink", "pixel", "type"][i];
+  img.src = one(".portrait .zoom").href = "media/" + format + ".svg";
+  img.alt = [
+    "Henry in a bow tie, in blue ink",
+    "A green pixel portrait of Henry",
+    "Henry drawn in type on a rust background",
+  ][i];
+  one(".portrait figcaption").textContent = ["Portrait in ink", "Portrait in pixels", "Portrait in type"][
+    i
+  ];
+  if (motion.matches) img.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 170 });
+});
+choose("#voters", (i) => {
+  all(".meter").forEach((meter, j) => {
+    const value = i ? (j ? 1.77 : 100) : 50.1;
+    one("span", meter).textContent = value + "%";
+    meter.style.setProperty("--fraction", value / 100);
+  });
+  one("#judgment .sample p").textContent = i
+    ? "As the group grows, majority accuracy approaches 100% in A and 1.77% in B."
+    : "In either model, one person has a 50.1% chance of being right.";
+});
+choose("#example", (i) => {
+  one("#syntax .sample p").textContent = i
+    ? "“For each i in range ten print i”"
+    : "“Def square x, return x times x”";
+  one("#syntax code").textContent = i
+    ? "for i in range(10):\n    print(i)"
+    : "def square(x):\n    return x * x";
+});
+function show(hash, animate = false, focus = true) {
+  const slug = hash.slice(1);
+  const name = Object.hasOwn(aliases, slug) ? aliases[slug] : slug;
   const target = document.getElementById(name);
   const page = target?.closest("article, #overview > section") || one("#home");
   const destination = target && page.contains(target) ? target : page;
-
+  const home = page.id === "home";
   if (modal.open) modal.close();
-  const wasDetail = detail;
   detail = page.matches("article");
   all("video").forEach((v) => v.pause());
   document.body.classList.toggle("detail", detail);
+  document.body.classList.toggle("cover", home);
+  document.body.dataset.page = page.id;
   one("#overview").hidden = detail;
   one("#stories").hidden = !detail;
-  all("article").forEach((a) => (a.hidden = a !== page));
+  all("article, #overview > section").forEach((el) => (el.hidden = el !== page));
+  const currentTab = detail ? (page.classList.contains("study") ? "research" : "work") : page.id;
   all("nav a").forEach((a) => {
-    if (a.hash === (detail ? (page.id === "research" ? "#research" : "#work") : "#" + page.id))
-      a.setAttribute("aria-current", "location");
+    if (a.hash === "#" + currentTab) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  if (detail) selectPanel(panels.findIndex((p) => p.hash === "#" + page.id));
-  document.title = detail
-    ? one("h1", page).textContent + " | Henry Eckersley"
-    : "Henry Eckersley | Atlanta, Georgia";
+  const panelIndex = panels.findIndex((p) => p.hash === "#" + page.id);
+  if (detail && panelIndex !== -1) selectPanel(panelIndex);
+  if (!home) {
+    const index = prints.findIndex((p) => p.hash === "#" + page.id);
+    if (index !== -1) {
+      sheet = index;
+      rotatePrint(0);
+    }
+  }
+  document.title = home
+    ? "Henry Eckersley | Atlanta, Georgia"
+    : one("h1", page).textContent + " | Henry Eckersley";
   if (focus) {
     destination.tabIndex = -1;
     destination.focus({ preventScroll: true });
   }
-  const top =
-    detail && destination === page
-      ? 0
-      : destination.getBoundingClientRect().top + scrollY - bar.offsetHeight;
-  if (detail && destination === page && motion.matches && focus && !keyboard)
+  scrollTo({
+    top: destination === page ? 0 : destination.getBoundingClientRect().top + scrollY - bar.offsetHeight,
+    behavior: "instant",
+  });
+  updateHeader();
+  if (animate && motion.matches && !keyboard && destination === page && !home) {
     page.animate(
       [
-        { opacity: 0.3, transform: "translateY(6px)" },
+        { opacity: 0.4, transform: "translateY(9px)" },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 220, easing: "cubic-bezier(.21,.78,.25,1)" },
+      { duration: 285, easing: "cubic-bezier(.19,.77,.19,1)" },
     );
-  scrollTo({
-    top,
-    behavior: smooth && !keyboard && !wasDetail && !detail && motion.matches ? "smooth" : "instant",
-  });
+    const image = one(".exhibit, .stage, .portrait", page);
+    if (image)
+      image.animate([{ clipPath: "inset(0 0 12% 0)" }, { clipPath: "inset(0 0 0 0)" }], {
+        duration: 435,
+        easing: "cubic-bezier(.25,.8,.15,1)",
+      });
+  }
 }
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   if (a.hash !== location.hash) history.pushState(null, "", a.hash);
-  show(a.hash, true);
+  // Carry the print into the matching project when the browser supports it.
+  const target = document.getElementById(a.hash.slice(1));
+  const to = target?.querySelector(".byline img, .portrait img");
+  if (
+    document.startViewTransition &&
+    motion.matches &&
+    !keyboard &&
+    a.matches(".print, .pick, .software a") &&
+    to &&
+    (a.hash !== "#about" || innerWidth > 740)
+  ) {
+    const from = one("img", a);
+    from.style.viewTransitionName = "artwork";
+    const transition = document.startViewTransition(() => {
+      from.style.viewTransitionName = "";
+      show(a.hash, false);
+      to.style.viewTransitionName = "artwork";
+    });
+    transition.finished.finally(() => {
+      to.style.viewTransitionName = "";
+      from.style.viewTransitionName = "";
+    });
+  } else show(a.hash, true);
 });
 document.addEventListener("keydown", (e) => {
   if (modal.open) return;
@@ -307,7 +456,7 @@ window.addEventListener("hashchange", () => show(location.hash));
 window.addEventListener(
   "load",
   () => {
-    if (location.hash) show(location.hash, false, false);
+    if (location.hash === "#contact") show(location.hash, false, false);
   },
   { once: true },
 );

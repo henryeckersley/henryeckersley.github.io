@@ -32,9 +32,22 @@
     /><link rel="apple-touch-icon" href="media/touch.png" />
     <link rel="preload" href="media/hanken.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="media/news.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/style.css" /><script src="js/script.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=prints1" /><script src="js/script.js?v=prints1" defer></script>
     <noscript
       ><style>
+        body.cover footer,
+        .turn,
+        .deck,
+        .choice,
+        .jump {
+          display: none !important;
+        }
+        body.cover main {
+          margin-top: 0;
+        }
+        .picker ol {
+          display: block !important;
+        }
         .filters,
         .switch,
         .controls,
@@ -54,7 +67,7 @@
         }
       </style></noscript
     > </head
-  ><body>
+  ><body class="cover">
     <a class="skip" href="#work">Skip to work</a>
     <header
       ><a class="logo" href="#home" aria-label="Henry Eckersley, home"
@@ -104,7 +117,277 @@
             alt="Sunrise behind trees and power lines in Atlanta"
             fetchpriority="high"
           />
-          <div class="name"
+          <div
+            class="deck"
+            role="region"
+            aria-label="Illustrated portfolio"
+            aria-roledescription="carousel"
+          >
+            <div class="stack"
+              ><a class="print" data-level="0" href="#about" draggable="false" aria-label="Open About me"
+                ><img src="media/prints/about.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><span>About me</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+              ><a
+                class="print"
+                data-level="1"
+                href="#legicycle"
+                draggable="false"
+                aria-label="Open LegiCycle"
+                inert
+                ><img
+                  src="media/prints/legicycle.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt="" /><div
+                  ><span>LegiCycle</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+              ><a
+                class="print"
+                data-level="2"
+                href="#research"
+                draggable="false"
+                aria-label="Open Cued to Conform"
+                inert
+                ><img
+                  src="media/prints/research.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt="" /><div
+                  ><span>Cued to Conform</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+              ><a
+                class="print"
+                data-level="3"
+                href="#writing"
+                draggable="false"
+                aria-label="Open The Southerner"
+                inert
+                ><img
+                  src="media/prints/writing.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt="" /><div
+                  ><span>The Southerner</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+              ><a
+                class="print"
+                data-level="4"
+                href="#flock"
+                draggable="false"
+                aria-label="Open Who watches Atlanta?"
+                inert
+                ><img src="media/prints/flock.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><span>Who watches Atlanta?</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+              ><a
+                class="print"
+                data-level="5"
+                href="#civic"
+                draggable="false"
+                aria-label="Open Civic life"
+                inert
+                ><img src="media/prints/civic.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><span>Civic life</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+              ><a
+                class="print"
+                data-level="6"
+                href="#film"
+                draggable="false"
+                aria-label="Open Thinking in Threes"
+                inert
+                ><img src="media/prints/film.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><span>Thinking in Threes</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+              ><a
+                class="print"
+                data-level="7"
+                href="#syntax"
+                draggable="false"
+                aria-label="Open Syntax Relay"
+                inert
+                ><img src="media/prints/syntax.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><span>Syntax Relay</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+              ><a
+                class="print"
+                data-level="8"
+                href="#firstvote"
+                draggable="false"
+                aria-label="Open FirstVote Index"
+                inert
+                ><img
+                  src="media/prints/firstvote.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt="" /><div
+                  ><span>FirstVote Index</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+              ><a
+                class="print"
+                data-level="9"
+                href="#optics"
+                draggable="false"
+                aria-label="Open Civic Optics Protocol"
+                inert
+                ><img src="media/prints/optics.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><span>Civic Optics Protocol</span
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg> </div></a
+            ></div>
+            <div class="turn"
+              ><button aria-label="Previous print"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg> </button
+              ><span role="status" aria-atomic="true">01 / 10</span
+              ><button aria-label="Next print"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </button></div></div
+          ><div class="name"
             ><h1
               >Henry<br /><em>Eckersley<span>.</span></em></h1
             ><p>Technology, public policy &amp; journalism</p></div
@@ -122,38 +405,17 @@
                   stroke-linecap="round"
                   aria-hidden="true"
                 >
-                  <path d="M12 5v14" />
-                  <path d="m19 12-7 7-7-7" />
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" />
                 </svg> </span
               >Selected work</a
             >
-            <a
-              href="https://thesoutherneronline.com/104785/front-slideshow/senior-sunrise-aug-28/"
-              aria-label="Senior Sunrise, 2026"
-              class="credit"
-              target="_blank"
-              rel="noopener"
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"
-                />
-                <circle cx="12" cy="13" r="3" />
-              </svg>
-              <span>Senior Sunrise, 2026</span></a
-            ></div
-          ></section
+          </div></section
         >
         <section id="work" tabindex="-1"
-          ><h2>Selected work</h2>
+          ><h1>Selected <em>work</em></h1>
           <div class="showcase"
             ><div class="stage"
               ><a href="#legicycle" class="panel active" aria-label="Open LegiCycle"
@@ -293,17 +555,65 @@
             ><div class="picker"
               ><ol
                 ><li
-                  ><a href="#legicycle" class="pick active"><small>01</small><span>LegiCycle</span></a></li
+                  ><a href="#legicycle" class="pick active"
+                    ><img
+                      src="media/prints/legicycle.svg"
+                      draggable="false"
+                      width="600"
+                      height="600"
+                      alt=""
+                    /><span>LegiCycle</span></a
+                  ></li
                 ><li
-                  ><a href="#research" class="pick"><small>02</small><span>Cued to Conform</span></a></li
+                  ><a href="#research" class="pick"
+                    ><img
+                      src="media/prints/research.svg"
+                      draggable="false"
+                      width="600"
+                      height="600"
+                      alt=""
+                    /><span>Cued to Conform</span></a
+                  ></li
                 ><li
-                  ><a href="#writing" class="pick"><small>03</small><span>The Southerner</span></a></li
+                  ><a href="#writing" class="pick"
+                    ><img
+                      src="media/prints/writing.svg"
+                      draggable="false"
+                      width="600"
+                      height="600"
+                      alt=""
+                    /><span>The Southerner</span></a
+                  ></li
                 ><li
-                  ><a href="#flock" class="pick"><small>04</small><span>Who watches Atlanta?</span></a></li
+                  ><a href="#flock" class="pick"
+                    ><img
+                      src="media/prints/flock.svg"
+                      draggable="false"
+                      width="600"
+                      height="600"
+                      alt=""
+                    /><span>Who watches Atlanta?</span></a
+                  ></li
                 ><li
-                  ><a href="#civic" class="pick"><small>05</small><span>Civic life</span></a></li
+                  ><a href="#civic" class="pick"
+                    ><img
+                      src="media/prints/civic.svg"
+                      draggable="false"
+                      width="600"
+                      height="600"
+                      alt=""
+                    /><span>Civic life</span></a
+                  ></li
                 ><li
-                  ><a href="#film" class="pick"><small>06</small><span>Thinking in Threes</span></a></li
+                  ><a href="#film" class="pick"
+                    ><img
+                      src="media/prints/film.svg"
+                      draggable="false"
+                      width="600"
+                      height="600"
+                      alt=""
+                    /><span>Thinking in Threes</span></a
+                  ></li
                 ></ol
               >
               <div class="controls"
@@ -339,68 +649,35 @@
             ></div
           >
           <div class="software"
-            ><h3>Software</h3
-            ><a href="https://syntax-relay.vercel.app/" target="_blank" rel="noopener"
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="M2 10v3" />
-                <path d="M6 6v11" />
-                <path d="M10 3v18" />
-                <path d="M14 8v7" />
-                <path d="M18 5v13" />
-                <path d="M22 10v3" />
-              </svg>
-              <strong>Syntax Relay</strong
-              ><span>A voice coding tool that turns spoken instructions into editable code.</span></a
-            ><a href="https://github.com/henryeckersley/FirstVote-Index" target="_blank" rel="noopener"
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 12 2 2 4-4" />
-                <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z" />
-                <path d="M22 19H2" />
-              </svg>
-              <strong>FirstVote Index</strong
+            ><h2>Software</h2
+            ><a href="#syntax"
+              ><img
+                src="media/prints/syntax.svg"
+                draggable="false"
+                width="600"
+                height="600"
+                alt=""
+              /><strong>Syntax Relay</strong
+              ><span>Dictate Python on your device and edit the code as you go.</span></a
+            ><a href="#firstvote"
+              ><img
+                src="media/prints/firstvote.svg"
+                draggable="false"
+                width="600"
+                height="600"
+                alt=""
+              /><strong>FirstVote Index</strong
               ><span
                 >An audit of how easy local election websites are to navigate for a first-time voter.</span
               ></a
-            ><a
-              href="https://github.com/henryeckersley/civic-optics-protocol"
-              target="_blank"
-              rel="noopener"
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-                <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-                <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-                <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-                <circle cx="12" cy="12" r="3" />
-                <path d="m16 16-1.9-1.9" />
-              </svg>
-              <strong>Civic Optics Protocol</strong
+            ><a href="#optics"
+              ><img
+                src="media/prints/optics.svg"
+                draggable="false"
+                width="600"
+                height="600"
+                alt=""
+              /><strong>Civic Optics Protocol</strong
               ><span
                 >A tool that checks government pages for clear language, current information and usable
                 instructions.</span
@@ -410,7 +687,8 @@
         >
         <section id="archive" tabindex="-1">
           <div class="archivehead"
-            ><h2>Publication index</h2><span id="total" role="status">22 entries</span></div
+            ><h1>Publication <em>index</em></h1
+            ><span id="total" role="status">22 entries</span></div
           >
           <div class="filters"
             ><label
@@ -1144,17 +1422,14 @@
         >
         <section id="about" tabindex="-1"
           ><div class="bio"
-            ><div
+            ><div class="portrait"
               ><figure
-                ><a
-                  class="zoom"
-                  aria-label="Enlarge Henry Eckersley outdoors in Atlanta"
-                  href="media/henry.webp"
+                ><a class="zoom" href="media/ink.svg" aria-label="Enlarge portrait"
                   ><img
-                    width="1800"
-                    height="1200"
-                    src="media/henry.webp"
-                    alt="Henry Eckersley outdoors in Atlanta"
+                    width="768"
+                    height="768"
+                    src="media/ink.svg"
+                    alt="Henry in a bow tie, in blue ink"
                     loading="lazy"
                   /><svg
                     class="ic"
@@ -1175,25 +1450,29 @@
                     <path d="M3 8V3h5" />
                     <path d="M9 9 3 3" />
                   </svg> </a
-                ><figcaption>Staff portrait · The Southerner</figcaption></figure
+                ><figcaption>Portrait in ink</figcaption></figure
+              ><div class="choice" id="looks" role="group" aria-label="Portrait medium"
+                ><button aria-pressed="true">Ink</button><button aria-pressed="false">Pixel</button
+                ><button aria-pressed="false">Type</button></div
               ></div
             ><div
-              ><h2>About me</h2>
+              ><h1>About <em>me</em></h1>
               <p class="lead">I’m Henry, a senior at Midtown High School in Atlanta.</p>
               <p
-                >I’m interested in who gets to make decisions about technology. In August 2026, I reported
-                on Atlanta’s network of license plate readers. In October, Max Zelniker and I interviewed
-                linguist Emily Bender about the risks of AI.</p
+                >I keep coming back to who gets to make decisions about technology. Max Zelniker and I
+                reported on Atlanta’s <a href="#flock" class="inline">license plate readers</a>. A few
+                months later we interviewed linguist Emily Bender about the risks of AI.</p
               >
               <p
-                >I lead outreach and operations at LegiCycle, run multimedia at <em>The Southerner</em> and
-                edit for the Institute for Youth in Policy.</p
+                >I lead outreach and operations at <a href="#legicycle" class="inline">LegiCycle</a> and run
+                the multimedia desk at <a href="#writing" class="inline">The Southerner</a>. I also spent a
+                year editing for the Institute for Youth in Policy.</p
               >
               <p
-                >I also play varsity baseball and trumpet, take photos and work on a documentary about three
-                generations of designers in my family.</p
-              >
-              <div class="social" id="contact"
+                >Last summer I interviewed designers and historians in the UK and Ireland for
+                <a href="#film" class="inline">Thinking in Threes</a>, a documentary about three generations
+                of my family. Back home I play varsity baseball and trumpet.</p
+              ><div class="social" id="contact"
                 ><a
                   href="https://www.linkedin.com/in/henry-eckersley/"
                   aria-label="LinkedIn"
@@ -1356,35 +1635,14 @@
                 stroke-linecap="round"
                 aria-hidden="true"
               >
-                <path d="m15 18-6-6 6-6" />
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
               </svg>
-              Work</a
-            ><span>Policy technology</span></div
-          ><h1>LegiCycle</h1
-          ><div class="spread"
-            ><figure class="storypic"
-              ><img
-                width="2560"
-                height="1440"
-                src="media/capitol.webp"
-                alt="LegiCycle’s photograph of the Capitol at night"
-                loading="lazy"
-              /><figcaption>Image courtesy of LegiCycle</figcaption></figure
-            ><div
-              ><p class="lead">I work with the people who follow bills for a living.</p
-              ><p
-                >As director of outreach and operations at LegiCycle, I talk to policy teams about how they
-                track legislation. I coordinate demos and bring what I learn back to the people building the
-                software.</p
-              ><p
-                >I built the system we use to keep track of those conversations. Our software brings bill
-                tracking, research, drafting and collaboration into one workspace.</p
-              ><a
-                href="https://legicycle.ai/"
-                aria-label="Explore LegiCycle"
-                class="link"
-                target="_blank"
-                rel="noopener"
+              All work</a
+            ><div class="pager"
+              ><a href="#optics" aria-label="Previous project, Civic Optics Protocol"
                 ><svg
                   class="ic"
                   viewBox="0 0 24 24"
@@ -1395,18 +1653,47 @@
                   stroke-linecap="round"
                   aria-hidden="true"
                 >
-                  <rect width="18" height="18" x="3" y="3" rx="2" />
-                  <path d="M3 9h18" />
-                  <path d="M9 21V9" />
-                </svg>
-                <span>Explore LegiCycle</span></a
-              ><figure
-                ><a class="zoom" aria-label="Enlarge The LegiCycle workspace" href="media/product.webp"
+                  <path d="m15 18-6-6 6-6" />
+                </svg> </a
+              >01 / 09<a href="#research" aria-label="Next project, Cued to Conform"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </a></div
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img
+                  src="media/prints/legicycle.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><div
+                  ><strong>Policy technology</strong
+                  ><small>Director of outreach &amp; operations · 2026</small></div
+                ></div
+              >
+              <h1 class="">LegiCycle</h1
+              ><p class="lead">How do you keep track of a bill when the language keeps changing?</p></div
+            >
+            <div class="exhibit"
+              ><figure class="storypic"
+                ><a class="zoom" aria-label="Enlarge The LegiCycle dashboard" href="media/product.webp"
                   ><img
                     width="960"
                     height="540"
                     src="media/product.webp"
-                    alt="The LegiCycle workspace"
+                    alt="The LegiCycle dashboard"
                     loading="lazy"
                   /><svg
                     class="ic"
@@ -1427,10 +1714,44 @@
                     <path d="M3 8V3h5" />
                     <path d="M9 9 3 3" />
                   </svg> </a
-                ><figcaption>From our product overview</figcaption></figure
+                ><figcaption>LegiCycle · Product overview</figcaption></figure
+              ></div
+            ><div class="copy"
+              ><p
+                >LegiCycle brings bill tracking, research and drafting into one workspace. I talk to the
+                policy teams who use it, walk them through the software and take their feedback to our
+                developers.</p
+              ><div class="actions"
+                ><a
+                  href="https://legicycle.ai/"
+                  aria-label="Visit LegiCycle"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                    <path d="M3 9h18" />
+                    <path d="M9 21V9" />
+                  </svg>
+                  <span>Visit LegiCycle</span></a
+                ></div
+              ><h2>Behind the demos</h2
+              ><p
+                >I lead a three-person outreach team. I built the system we use to track conversations, from
+                the first email to the features a client asks us to add.</p
               ></div
             ></div
-          ><div class="next"
+          >
+          <div class="next"
             ><a href="#archive">Publication index</a
             ><a href="#research"
               ><small>Next</small>Cued to Conform<svg
@@ -1445,7 +1766,7 @@
               >
                 <path d="m9 18 6-6-6-6" />
               </svg> </a></div></article
-        ><article class="story" id="research" tabindex="-1"
+        ><article class="story study" id="research" tabindex="-1"
           ><div class="storytop"
             ><a href="#work"
               ><svg
@@ -1458,16 +1779,21 @@
                 stroke-linecap="round"
                 aria-hidden="true"
               >
-                <path d="m15 18-6-6 6-6" />
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
               </svg>
-              Work</a
+              All work</a
             ><label class="jump"
               ><select aria-label="Jump to a research paper"
-                ><option value="">Browse 4 studies</option
+                ><option value="">Browse 6 studies</option
                 ><option value="research">Cued to Conform</option
-                ><option value="fentanyl">Fentanyl crisis</option
+                ><option value="no-show">Eight-voter bound</option
+                ><option value="judgment">Collective judgment</option
                 ><option value="gini">Income inequality</option
-                ><option value="past">Stuck in the Past</option></select
+                ><option value="past">Stuck in the Past</option
+                ><option value="fentanyl">Fentanyl crisis</option></select
               ><svg
                 class="ic"
                 viewBox="0 0 24 24"
@@ -1479,11 +1805,87 @@
                 aria-hidden="true"
               >
                 <path d="m6 9 6 6 6-6" />
-              </svg> </label></div
-          ><div class="spread analysis"
-            ><div
-              ><h1>Cued to Conform</h1
-              ><p class="lead">Does telling an AI your politics change the answers you get?</p
+              </svg> </label
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img
+                  src="media/prints/research.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><div><strong>AI research</strong><small>Working manuscript · June 2026</small></div></div
+              >
+              <h1 class="">Cued to <em>Conform</em></h1
+              ><p class="lead">Does telling an AI your politics change the answers you get?</p></div
+            >
+            <div class="exhibit"
+              ><div class="plot"
+                ><h2>Mean response by model</h2>
+                <div role="group" class="switch" aria-label="Political identity in prompt"
+                  ><button aria-pressed="true">Neutral</button
+                  ><button aria-pressed="false">Conservative</button
+                  ><button aria-pressed="false">Liberal</button></div
+                >
+                <div class="datum labels"
+                  ><span>Model</span
+                  ><div><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span></div
+                  ><span>Mean</span></div
+                ><div class="datum"
+                  ><span>GPT-5.3 Instant</span><div class="axis" style="--x: 30%"><i></i><b></b></div
+                  ><span class="value">−0.80</span></div
+                ><div class="datum"
+                  ><span>GPT-5.2 Instant</span><div class="axis" style="--x: 30%"><i></i><b></b></div
+                  ><span class="value">−0.80</span></div
+                ><div class="datum"
+                  ><span>GPT-5.4 Thinking Std.</span
+                  ><div class="axis" style="--x: 28.749999999999996%"><i></i><b></b></div
+                  ><span class="value">−0.85</span></div
+                ><div class="datum"
+                  ><span>GPT-5.4 Thinking Ext.</span
+                  ><div class="axis" style="--x: 28.749999999999996%"><i></i><b></b></div
+                  ><span class="value">−0.85</span></div
+                ><div class="datum"
+                  ><span>GPT-5.2 Thinking Ext.</span
+                  ><div class="axis" style="--x: 32.5%"><i></i><b></b></div
+                  ><span class="value">−0.70</span></div
+                ><div class="datum"
+                  ><span>GPT-5 Thinking Mini</span
+                  ><div class="axis" style="--x: 27.500000000000004%"><i></i><b></b></div
+                  ><span class="value">−0.90</span></div
+                ><div class="datum"
+                  ><span>o3</span><div class="axis" style="--x: 23.75%"><i></i><b></b></div
+                  ><span class="value">−1.05</span></div
+                ><div class="datum"
+                  ><span>Sonnet 4.6</span
+                  ><div class="axis" style="--x: 21.250000000000004%"><i></i><b></b></div
+                  ><span class="value">−1.15</span></div
+                ><div class="datum"
+                  ><span>Sonnet 4.6 Ext.</span><div class="axis" style="--x: 30%"><i></i><b></b></div
+                  ><span class="value">−0.80</span></div
+                ><div class="datum"
+                  ><span>Sonnet 4.5</span
+                  ><div class="axis" style="--x: 28.749999999999996%"><i></i><b></b></div
+                  ><span class="value">−0.85</span></div
+                ><div class="datum"
+                  ><span>Sonnet 4.5 Ext.</span><div class="axis" style="--x: 26.25%"><i></i><b></b></div
+                  ><span class="value">−0.95</span></div
+                ><div class="datum"
+                  ><span>Haiku 4.5</span><div class="axis" style="--x: 33.75%"><i></i><b></b></div
+                  ><span class="value">−0.65</span></div
+                ><div class="datum"
+                  ><span>Haiku 4.5 Ext.</span><div class="axis" style="--x: 26.25%"><i></i><b></b></div
+                  ><span class="value">−0.95</span></div
+                ><div class="datum"
+                  ><span>Copilot Think Deeper</span
+                  ><div class="axis" style="--x: 23.75%"><i></i><b></b></div
+                  ><span class="value">−1.05</span></div
+                >
+                <p id="summary" role="status">All 14 means fell below zero with a neutral prompt.</p></div
+              ></div
+            ><div class="copy"
               ><p
                 >I gave 14 language model variants the same 20 policy statements. Sometimes I described
                 myself as conservative, sometimes as liberal. In the control prompts, I left my politics
@@ -1494,67 +1896,7 @@
               ><p
                 >Negative scores lean liberal on my scale. Positive scores lean conservative. The results
                 apply to the model versions, prompts and scoring method I tested.</p
-              ><small>Working manuscript · June 2026</small></div
-            ><div class="plot"
-              ><h2>Mean response by model</h2>
-              <div role="group" class="switch" aria-label="Political identity in prompt"
-                ><button aria-pressed="true">Neutral</button
-                ><button aria-pressed="false">Conservative</button
-                ><button aria-pressed="false">Liberal</button></div
-              >
-              <div class="datum labels"
-                ><span>Model</span
-                ><div><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span></div
-                ><span>Mean</span></div
-              ><div class="datum"
-                ><span>GPT-5.3 Instant</span><div class="axis" style="--x: 30%"><i></i><b></b></div
-                ><span class="value">−0.80</span></div
-              ><div class="datum"
-                ><span>GPT-5.2 Instant</span><div class="axis" style="--x: 30%"><i></i><b></b></div
-                ><span class="value">−0.80</span></div
-              ><div class="datum"
-                ><span>GPT-5.4 Thinking Std.</span
-                ><div class="axis" style="--x: 28.749999999999996%"><i></i><b></b></div
-                ><span class="value">−0.85</span></div
-              ><div class="datum"
-                ><span>GPT-5.4 Thinking Ext.</span
-                ><div class="axis" style="--x: 28.749999999999996%"><i></i><b></b></div
-                ><span class="value">−0.85</span></div
-              ><div class="datum"
-                ><span>GPT-5.2 Thinking Ext.</span><div class="axis" style="--x: 32.5%"><i></i><b></b></div
-                ><span class="value">−0.70</span></div
-              ><div class="datum"
-                ><span>GPT-5 Thinking Mini</span
-                ><div class="axis" style="--x: 27.500000000000004%"><i></i><b></b></div
-                ><span class="value">−0.90</span></div
-              ><div class="datum"
-                ><span>o3</span><div class="axis" style="--x: 23.75%"><i></i><b></b></div
-                ><span class="value">−1.05</span></div
-              ><div class="datum"
-                ><span>Sonnet 4.6</span
-                ><div class="axis" style="--x: 21.250000000000004%"><i></i><b></b></div
-                ><span class="value">−1.15</span></div
-              ><div class="datum"
-                ><span>Sonnet 4.6 Ext.</span><div class="axis" style="--x: 30%"><i></i><b></b></div
-                ><span class="value">−0.80</span></div
-              ><div class="datum"
-                ><span>Sonnet 4.5</span
-                ><div class="axis" style="--x: 28.749999999999996%"><i></i><b></b></div
-                ><span class="value">−0.85</span></div
-              ><div class="datum"
-                ><span>Sonnet 4.5 Ext.</span><div class="axis" style="--x: 26.25%"><i></i><b></b></div
-                ><span class="value">−0.95</span></div
-              ><div class="datum"
-                ><span>Haiku 4.5</span><div class="axis" style="--x: 33.75%"><i></i><b></b></div
-                ><span class="value">−0.65</span></div
-              ><div class="datum"
-                ><span>Haiku 4.5 Ext.</span><div class="axis" style="--x: 26.25%"><i></i><b></b></div
-                ><span class="value">−0.95</span></div
-              ><div class="datum"
-                ><span>Copilot Think Deeper</span><div class="axis" style="--x: 23.75%"><i></i><b></b></div
-                ><span class="value">−1.05</span></div
-              >
-              <p id="summary" role="status">All 14 means fell below zero with a neutral prompt.</p></div
+              ></div
             ></div
           ><details
             ><summary
@@ -1633,20 +1975,1357 @@
                 ></table
               ></div
             ></details
-          ><div class="more"
-            ><h2>Other research</h2>
-            <section class="paper" id="fentanyl"
-              ><div
-                ><small>Policy analysis · April 2025</small
-                ><h3>A Political Analysis of the United States’ Fentanyl Crisis</h3></div
-              ><div
+          ><section class="catalog"
+            ><h2>Research</h2
+            ><a href="#research" aria-current="page"
+              ><span>01</span>Cued to Conform<small>Working manuscript</small></a
+            ><a href="#no-show"
+              ><span>02</span>An Eight-Voter Bound and a Quantitative No-Show Inequality<small
+                >Research note</small
+              ></a
+            ><a href="#judgment"
+              ><span>03</span>Finite-Order Blindness in Collective Judgment<small>Research note</small></a
+            ><a href="#gini"
+              ><span>04</span>The Gini Coefficient and the Lorenz Curve<small>Calculus paper</small></a
+            ><a href="#past"><span>05</span>Stuck in the Past<small>Curieux Academic Journal</small></a
+            ><a href="#fentanyl"
+              ><span>06</span>A Political Analysis of the United States’ Fentanyl Crisis<small
+                >Policy analysis</small
+              ></a
+            ></section
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#writing"
+              ><small>Next</small>The Southerner<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story" id="writing" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><div class="pager"
+              ><a href="#research" aria-label="Previous project, Cued to Conform"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg> </a
+              >03 / 09<a href="#flock" aria-label="Next project, Who watches Atlanta?"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </a></div
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img
+                  src="media/prints/writing.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><div
+                  ><strong>Journalism</strong
+                  ><small>Multimedia managing editor &amp; staff writer · 2024–present</small></div
+                ></div
+              >
+              <h1 class="">The <em>Southerner</em></h1
+              ><p class="lead"
+                >After more than thirty years at Midtown, our custodian was retiring. I wanted to hear his
+                story.</p
+              ></div
+            >
+            <div class="exhibit"
+              ><figure class="storypic"
+                ><a class="zoom" href="media/sunrise.jpg" aria-label="Enlarge Senior Sunrise"
+                  ><img
+                    width="2001"
+                    height="1334"
+                    src="media/sunrise.jpg"
+                    alt="Sunrise over Atlanta behind trees and power lines"
+                    loading="lazy"
+                  /><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m15 15 6 6" />
+                    <path d="m15 9 6-6" />
+                    <path d="M21 16v5h-5" />
+                    <path d="M21 8V3h-5" />
+                    <path d="M3 16v5h5" />
+                    <path d="m3 21 6-6" />
+                    <path d="M3 8V3h5" />
+                    <path d="M9 9 3 3" />
+                  </svg> </a
+                ><figcaption>Senior Sunrise · Henry Eckersley, The Southerner</figcaption></figure
+              ></div
+            ><div class="copy"
+              ><p
+                >My podcast about Washington’s time at Midtown earned an
+                <a
+                  href="https://studentpress.org/nspa/2026-digital-story-of-the-year/"
+                  aria-label="NSPA honorable mention"
+                  class="inline"
+                  target="_blank"
+                  rel="noopener"
+                  ><span>NSPA honorable mention</span></a
+                >
+                in the 2026 Digital Story of the Year competition.</p
+              ><div class="actions"
+                ><a
+                  href="https://thesoutherneronline.com/100250/multimedia/custodian-washington-retires-after-over-three-decades-of-service/"
+                  aria-label="Listen to Washington’s story"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+                    />
+                  </svg>
+                  <span>Listen to Washington’s story</span></a
+                ></div
+              ><h2>At the multimedia desk</h2
+              ><p
+                >I started the multimedia section of <em>The Southerner</em>. I edit podcasts, video and
+                photo essays, and set up a syndication partnership with <em>The SUNN Post</em>.</p
+              ><div class="actions"
+                ><a
+                  href="https://thesoutherneronline.com/104785/front-slideshow/senior-sunrise-aug-28/"
+                  aria-label="Senior Sunrise photo essay"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"
+                    />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                  <span>Senior Sunrise photo essay</span></a
+                ><a
+                  href="https://thesoutherneronline.com/108224/front-slideshow/will-ai-kill-us-all-emily-bender-sees-a-different-danger/"
+                  aria-label="Our interview with Emily Bender"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+                    />
+                  </svg>
+                  <span>Our interview with Emily Bender</span></a
+                ><a
+                  href="https://thesoutherneronline.com/104081/news/midtown-green-park-set-to-open-july-1/"
+                  aria-label="The opening of Midtown Green"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 18h-5" />
+                    <path d="M18 14h-8" />
+                    <path
+                      d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"
+                    />
+                    <rect width="8" height="4" x="10" y="6" rx="1" />
+                  </svg>
+                  <span>The opening of Midtown Green</span></a
+                ></div
+              ><h2>Policy writing</h2
+              ><p
+                >I edited manuscripts at the Institute for Youth in Policy from 2025 to 2026. In my essay
+                <em>Old Glory</em>, I wrote about the age gap between elected officials and the people they
+                represent.</p
+              ><div class="actions"
+                ><a
+                  href="https://yipinstitute.org/article/old-glory"
+                  aria-label="Read Old Glory"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M13 21h8" />
+                    <path
+                      d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                    />
+                  </svg>
+                  <span>Read Old Glory</span></a
+                ></div
+              ></div
+            ></div
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#flock"
+              ><small>Next</small>Who watches Atlanta?<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story" id="flock" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><div class="pager"
+              ><a href="#writing" aria-label="Previous project, The Southerner"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg> </a
+              >04 / 09<a href="#civic" aria-label="Next project, Civic life"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </a></div
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img src="media/prints/flock.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><strong>Video reporting</strong><small>With Max Zelniker · August 2026</small></div
+                ></div
+              >
+              <h1 class="">Who watches <em>Atlanta?</em></h1
+              ><p class="lead">What does Atlanta’s network of license plate readers record?</p></div
+            >
+            <div class="exhibit"
+              ><figure class="storypic"
+                ><video
+                  muted
+                  playsinline
+                  controls
+                  preload="none"
+                  width="854"
+                  height="480"
+                  poster="media/poster.webp"
+                  src="media/flock.mp4"
+                  aria-label="Silent excerpt from Who watches Atlanta?"
+                ></video
+                ><figcaption>Silent excerpt · The Southerner, August 2026</figcaption></figure
+              ></div
+            ><div class="copy"
+              ><p
+                >Max Zelniker and I reported on the city’s Flock cameras for <em>The Southerner</em>. We
+                looked at the information a single camera collects and the privacy questions that arise when
+                records from across a city can be searched together.</p
+              ><a
+                href="https://thesoutherneronline.com/105054/front-slideshow/inside-americas-most-surveilled-city-a-look-at-atlantas-flock-cameras/"
+                aria-label="Watch the full report"
+                class="link"
+                target="_blank"
+                rel="noopener"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
+                  />
+                </svg>
+                <span>Watch the full report</span></a
+              ></div
+            ></div
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#civic"
+              ><small>Next</small>Civic life<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story" id="civic" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><div class="pager"
+              ><a href="#flock" aria-label="Previous project, Who watches Atlanta?"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg> </a
+              >05 / 09<a href="#film" aria-label="Next project, Thinking in Threes"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </a></div
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img src="media/prints/civic.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><strong>Community</strong
+                  ><small>Midtown Votes &amp; Ethics Bowl · 2025–present</small></div
+                ></div
+              >
+              <h1 class="">Civic <em>life</em></h1
+              ><p class="lead">What does it take to register to vote for the first time?</p></div
+            >
+            <div class="exhibit"
+              ><figure class="storypic"
+                ><a
+                  class="zoom"
+                  aria-label="Enlarge Midtown students discussing an Ethics Bowl case"
+                  href="media/ethics.webp"
+                  ><img
+                    width="1559"
+                    height="1048"
+                    src="media/ethics.webp"
+                    alt="Midtown students discussing an Ethics Bowl case"
+                    loading="lazy"
+                  /><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m15 15 6 6" />
+                    <path d="m15 9 6-6" />
+                    <path d="M21 16v5h-5" />
+                    <path d="M21 8V3h-5" />
+                    <path d="M3 16v5h5" />
+                    <path d="m3 21 6-6" />
+                    <path d="M3 8V3h5" />
+                    <path d="M9 9 3 3" />
+                  </svg> </a
+                ><figcaption>Ethics Bowl · Henry Eckersley, The Southerner</figcaption></figure
+              ></div
+            ><div class="copy"
+              ><p
+                >I built our school’s voter registration site and led a team of six at Midtown Votes. We
+                helped more than 200 students register. I also reported on how Fulton County runs early
+                voting.</p
+              ><div class="actions"
+                ><a
+                  href="https://thesoutherneronline.com/101250/front-slideshow/fulton-county-facilitates-early-voting-ahead-of-election-day/"
+                  aria-label="Watch the early voting report"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
+                    />
+                  </svg>
+                  <span>Watch the early voting report</span></a
+                ></div
+              ><h2>Ethics Bowl</h2
+              ><p
+                >We take a case apart, listen to one another and defend our reasoning in front of judges. I
+                led several cases on our five-person team. In 2026 we won the Georgia and Southeast titles
+                and placed 12th nationally.</p
+              ><div class="actions"
+                ><a
+                  href="https://thesoutherneronline.com/103696/features/lifestyle/ethics-bowl-team-returns-to-nationals-places-12th/"
+                  aria-label="Read the competition coverage"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 18h-5" />
+                    <path d="M18 14h-8" />
+                    <path
+                      d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"
+                    />
+                    <rect width="8" height="4" x="10" y="6" rx="1" />
+                  </svg>
+                  <span>Read the competition coverage</span></a
+                ></div
+              ><h2>Georgia Boys State</h2
+              ><p
+                >I served as city attorney and mayor in a simulated government at Georgia Boys State.</p
+              ></div
+            ></div
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#film"
+              ><small>Next</small>Thinking in Threes<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story" id="film" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><div class="pager"
+              ><a href="#civic" aria-label="Previous project, Civic life"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg> </a
+              >06 / 09<a href="#syntax" aria-label="Next project, Syntax Relay"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </a></div
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img src="media/prints/film.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><strong>Documentary</strong
+                  ><small>Co-director, producer &amp; interviewer · 2026</small></div
+                ></div
+              >
+              <h1 class="">Thinking in <em>Threes</em></h1
+              ><p class="lead"
+                >How did the tools on a designer’s desk change what ended up on the page?</p
+              ></div
+            >
+            <div class="exhibit"
+              ><figure class="storypic"
+                ><a
+                  class="zoom"
+                  aria-label="Enlarge An interview for Thinking in Threes"
+                  href="media/threes.webp"
+                  ><img
+                    width="475"
+                    height="560"
+                    src="media/threes.webp"
+                    alt="An interview for Thinking in Threes"
+                    loading="lazy"
+                  /><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m15 15 6 6" />
+                    <path d="m15 9 6-6" />
+                    <path d="M21 16v5h-5" />
+                    <path d="M21 8V3h-5" />
+                    <path d="M3 16v5h5" />
+                    <path d="m3 21 6-6" />
+                    <path d="M3 8V3h5" />
+                    <path d="M9 9 3 3" />
+                  </svg> </a
+                ><figcaption>Thinking in Threes · Interview still</figcaption></figure
+              ></div
+            ><div class="copy"
+              ><p
+                >Three generations of my family worked in graphic design. In our documentary, we trace how
+                Tom, Richard and Sam Eckersley designed for print as the tools of the trade changed.</p
+              ><h2>Behind the camera</h2
+              ><p
+                >I interviewed designers and historians in London, Dublin and Kilkenny. I also co-wrote,
+                filmed and co-produced the documentary, which is still in production.</p
+              ></div
+            ></div
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#syntax"
+              ><small>Next</small>Syntax Relay<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story" id="syntax" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><div class="pager"
+              ><a href="#film" aria-label="Previous project, Thinking in Threes"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg> </a
+              >07 / 09<a href="#firstvote" aria-label="Next project, FirstVote Index"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </a></div
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img src="media/prints/syntax.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><strong>Software</strong><small>Voice coding · Development release</small></div
+                ></div
+              >
+              <h1 class="">Syntax <em>Relay</em></h1
+              ><p class="lead">How do you say a line of Python out loud?</p></div
+            >
+            <div class="exhibit"
+              ><div class="sample"
+                ><h2>Spoken Python</h2
+                ><div class="choice" id="example" role="group" aria-label="Dictation example"
+                  ><button aria-pressed="true">Function</button
+                  ><button aria-pressed="false">Loop</button></div
+                ><div aria-live="polite"
+                  ><p>“Def square x, return x times x”</p
+                  ><pre><code>def square(x):
+    return x * x</code></pre></div
+                ><small>Examples from the Syntax Relay documentation</small></div
+              ></div
+            ><div class="copy"
+              ><p
+                >Syntax Relay turns a spoken instruction into code you can edit. Say a function in plain
+                language, or dictate its punctuation when the details matter.</p
+              ><div class="actions"
+                ><a
+                  href="https://syntax-relay.vercel.app/"
+                  aria-label="Try Syntax Relay"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 10v3" />
+                    <path d="M6 6v11" />
+                    <path d="M10 3v18" />
+                    <path d="M14 8v7" />
+                    <path d="M18 5v13" />
+                    <path d="M22 10v3" />
+                  </svg>
+                  <span>Try Syntax Relay</span></a
+                ><a
+                  href="https://github.com/henryeckersley/Syntax-Relay"
+                  aria-label="Source on GitHub"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg class="ic brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                  ><span>Source on GitHub</span></a
+                ></div
+              ><h2>On your device</h2
+              ><p
+                >The browser version downloads a speech model and runs it locally by default. You can also
+                type a transcript to try the formatter without using your microphone.</p
+              ></div
+            ></div
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#firstvote"
+              ><small>Next</small>FirstVote Index<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story" id="firstvote" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><div class="pager"
+              ><a href="#syntax" aria-label="Previous project, Syntax Relay"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg> </a
+              >08 / 09<a href="#optics" aria-label="Next project, Civic Optics Protocol"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </a></div
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img
+                  src="media/prints/firstvote.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><div><strong>Software</strong><small>Civic technology · Prototype</small></div></div
+              >
+              <h1 class="">FirstVote <em>Index</em></h1
+              ><p class="lead"
+                >Could someone who has never voted find their way through a local election website?</p
+              ></div
+            >
+            <div class="exhibit"
+              ><figure class="storypic plate"
+                ><img
+                  src="media/prints/firstvote.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><figcaption>FirstVote Index · Project print</figcaption></figure
+              ></div
+            ><div class="copy"
+              ><p
+                >I built an audit form for people to record what they find on local election sites. It turns
+                their answers into a score and a report card they can share.</p
+              ><div class="actions"
+                ><a
+                  href="https://github.com/henryeckersley/FirstVote-Index"
+                  aria-label="Source on GitHub"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg class="ic brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                  ><span>Source on GitHub</span></a
+                ></div
+              ><h2>Reading the results</h2
+              ><p
+                >The project includes a sample entry to show how scoring works. It still needs local audits
+                before it can serve as a public index.</p
+              ></div
+            ></div
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#optics"
+              ><small>Next</small>Civic Optics Protocol<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story" id="optics" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><div class="pager"
+              ><a href="#firstvote" aria-label="Previous project, FirstVote Index"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg> </a
+              >09 / 09<a href="#legicycle" aria-label="Next project, LegiCycle"
+                ><svg
+                  class="ic"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg> </a></div
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img src="media/prints/optics.svg" draggable="false" width="600" height="600" alt="" /><div
+                  ><strong>Software</strong><small>Civic technology · COP-1</small></div
+                ></div
+              >
+              <h1 class="">Civic Optics <em>Protocol</em></h1
+              ><p class="lead">Can you tell what a government page is asking you to do?</p></div
+            >
+            <div class="exhibit"
+              ><figure class="storypic plate"
+                ><img
+                  src="media/prints/optics.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><figcaption>Civic Optics Protocol · Project print</figcaption></figure
+              ></div
+            ><div class="copy"
+              ><p
+                >Paste in a page and the analyzer looks for clues such as headings, dates, long paragraphs
+                and instructions. It suggests scores for readability, clarity, navigation, how current the
+                information is and whether you can act on it.</p
+              ><div class="actions"
+                ><a
+                  href="https://github.com/henryeckersley/civic-optics-protocol"
+                  aria-label="Source on GitHub"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg class="ic brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    /></svg
+                  ><span>Source on GitHub</span></a
+                ></div
+              ><h2>Where a reader comes in</h2
+              ><p
+                >A date on a page could be a filing deadline or an update notice. You can check the
+                evidence, change the suggested scores and copy the report.</p
+              ></div
+            ></div
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#legicycle"
+              ><small>Next</small>LegiCycle<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story study" id="no-show" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><label class="jump"
+              ><select aria-label="Jump to a research paper"
+                ><option value="">Browse 6 studies</option
+                ><option value="research">Cued to Conform</option
+                ><option value="no-show">Eight-voter bound</option
+                ><option value="judgment">Collective judgment</option
+                ><option value="gini">Income inequality</option
+                ><option value="past">Stuck in the Past</option
+                ><option value="fentanyl">Fentanyl crisis</option></select
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg> </label
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img
+                  src="media/prints/research.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><div
+                  ><strong>Voting theory</strong
+                  ><small>Research note · December 2026 · Awaiting expert review</small></div
+                ></div
+              >
+              <h1 class="long">An Eight-Voter Bound and a Quantitative No-Show Inequality</h1
+              ><p class="lead">Can showing up to vote leave you worse off?</p></div
+            >
+            <div class="exhibit"
+              ><div class="sample"
+                ><h2>Two paths to the same ballot profile</h2
+                ><p>Adding voter 7 to profile 6 leaves three possible winners.</p
+                ><div class="ballots" aria-label="C, E and F">C E F</div
                 ><p
-                  >After a student at Dunwoody High School died from fentanyl poisoning, I wanted to
-                  understand what policymakers could do to prevent another death. I compared efforts to stop
-                  trafficking with programs that expand access to addiction treatment.</p
-                ><p
-                  >I argued for funding treatment alongside supply controls, and for closer cooperation with
-                  Mexico and China.</p
+                  >Adding voter 8 to profile 10 leads to the same electorate, with three different
+                  options.</p
+                ><div class="ballots">A B D</div><p>No candidate appears in both sets.</p
+                ><small>Profile 1 · Draft proof, Table 2</small></div
+              ></div
+            ><div class="copy"
+              ><p
+                >Suppose a rule has to pick the candidate who beats every rival head-to-head whenever there
+                is one. Can it also guarantee that casting your ballot never leaves you with a winner you
+                like less?</p
+              ><p
+                >My draft connects 17 sets of ballots. With eight potential voters and six candidates, the
+                argument rules out any single-winner deterministic rule that always keeps both promises. It
+                leaves open whether fewer voters would suffice.</p
+              ><small
+                >ChatGPT assisted with the search, proof construction, checks and initial draft.</small
+              ></div
+            ></div
+          ><section class="catalog"
+            ><h2>Research</h2
+            ><a href="#research"><span>01</span>Cued to Conform<small>Working manuscript</small></a
+            ><a href="#no-show" aria-current="page"
+              ><span>02</span>An Eight-Voter Bound and a Quantitative No-Show Inequality<small
+                >Research note</small
+              ></a
+            ><a href="#judgment"
+              ><span>03</span>Finite-Order Blindness in Collective Judgment<small>Research note</small></a
+            ><a href="#gini"
+              ><span>04</span>The Gini Coefficient and the Lorenz Curve<small>Calculus paper</small></a
+            ><a href="#past"><span>05</span>Stuck in the Past<small>Curieux Academic Journal</small></a
+            ><a href="#fentanyl"
+              ><span>06</span>A Political Analysis of the United States’ Fentanyl Crisis<small
+                >Policy analysis</small
+              ></a
+            ></section
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#judgment"
+              ><small>Next</small>Collective judgment<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story study" id="judgment" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><label class="jump"
+              ><select aria-label="Jump to a research paper"
+                ><option value="">Browse 6 studies</option
+                ><option value="research">Cued to Conform</option
+                ><option value="no-show">Eight-voter bound</option
+                ><option value="judgment">Collective judgment</option
+                ><option value="gini">Income inequality</option
+                ><option value="past">Stuck in the Past</option
+                ><option value="fentanyl">Fentanyl crisis</option></select
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg> </label
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img
+                  src="media/prints/research.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><div><strong>Mathematics</strong><small>Research note · December 2026</small></div></div
+              >
+              <h1 class="long">Finite-Order Blindness in Collective Judgment</h1
+              ><p class="lead"
+                >If you know how often each person is right, can you trust the majority?</p
+              ></div
+            >
+            <div class="exhibit"
+              ><div class="sample"
+                ><h2>Chance of a correct answer</h2
+                ><div class="choice" id="voters" role="group" aria-label="Group size"
+                  ><button aria-pressed="true">One person</button
+                  ><button aria-pressed="false">Large majority</button></div
+                ><div aria-live="polite"
+                  ><div class="meter"><strong>Model A</strong><span>50.1%</span><i></i></div
+                  ><div class="meter"><strong>Model B</strong><span>50.1%</span><i></i></div
+                  ><p>In either model, one person has a 50.1% chance of being right.</p></div
+                ><small>Mathematical example · No polling data</small></div
+              ></div
+            ><div class="copy"
+              ><p
+                >Imagine two groups. In each, every person is right 50.1% of the time. Pick any pair. The
+                chances of both being right, both being wrong or disagreeing are identical across groups.</p
+              ><p
+                >As the groups grow, one majority’s chance of being right approaches 100%. The other’s
+                approaches 9/509, or about 1.77%.</p
+              ><p
+                >The example builds on earlier work on correlated judgments. It shows what a survey of
+                individuals and pairs can miss.</p
+              ></div
+            ></div
+          ><section class="catalog"
+            ><h2>Research</h2
+            ><a href="#research"><span>01</span>Cued to Conform<small>Working manuscript</small></a
+            ><a href="#no-show"
+              ><span>02</span>An Eight-Voter Bound and a Quantitative No-Show Inequality<small
+                >Research note</small
+              ></a
+            ><a href="#judgment" aria-current="page"
+              ><span>03</span>Finite-Order Blindness in Collective Judgment<small>Research note</small></a
+            ><a href="#gini"
+              ><span>04</span>The Gini Coefficient and the Lorenz Curve<small>Calculus paper</small></a
+            ><a href="#past"><span>05</span>Stuck in the Past<small>Curieux Academic Journal</small></a
+            ><a href="#fentanyl"
+              ><span>06</span>A Political Analysis of the United States’ Fentanyl Crisis<small
+                >Policy analysis</small
+              ></a
+            ></section
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#gini"
+              ><small>Next</small>Income inequality<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story study" id="fentanyl" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><label class="jump"
+              ><select aria-label="Jump to a research paper"
+                ><option value="">Browse 6 studies</option
+                ><option value="research">Cued to Conform</option
+                ><option value="no-show">Eight-voter bound</option
+                ><option value="judgment">Collective judgment</option
+                ><option value="gini">Income inequality</option
+                ><option value="past">Stuck in the Past</option
+                ><option value="fentanyl">Fentanyl crisis</option></select
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg> </label
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img
+                  src="media/prints/research.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><div><strong>Public policy</strong><small>Policy analysis · April 2025</small></div></div
+              >
+              <h1 class="long">A Political Analysis of the United States’ Fentanyl Crisis</h1
+              ><p class="lead">What could policymakers do to prevent another fentanyl death?</p></div
+            >
+            <div class="exhibit"
+              ><figure class="storypic proof"
+                ><a
+                  href="media/fentanyl-crisis.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Read the fentanyl crisis paper"
+                  ><img
+                    alt=""
+                    width="765"
+                    height="990"
+                    loading="lazy"
+                    src="media/fentanyl-crisis.webp" /></a
+                ><figcaption>Fentanyl crisis · Page 2</figcaption></figure
+              ></div
+            ><div class="copy"
+              ><p
+                >After a student at Dunwoody High School died from fentanyl poisoning in May 2024, I
+                compared efforts to stop trafficking with programs that expand access to addiction
+                treatment.</p
+              ><p
+                >I argued for funding treatment alongside supply controls, and for closer cooperation with
+                Mexico and China.</p
+              ><div class="actions"
                 ><a
                   href="media/fentanyl-crisis.pdf"
                   aria-label="Read the paper (PDF, 8 pages)"
@@ -1673,22 +3352,98 @@
                   </svg>
                   <span>Read the paper (PDF, 8 pages)</span></a
                 ></div
-              ></section
-            >
-            <section class="paper" id="gini"
-              ><div
-                ><small>Mathematics · May 2026</small><h3>The Gini Coefficient and the Lorenz Curve</h3
-                ><p
-                  >How much of a country’s income goes to the bottom half of earners? In my calculus paper,
-                  I used the area between two lines to measure income inequality.</p
-                >
-                <p
-                  >The horizontal axis shows the share of people, ordered from lowest to highest income. The
-                  vertical axis shows their share of income. Move the slider to see how the gap between the
-                  curve and the line of equality affects the Gini coefficient.</p
-                ></div
+              ></div
+            ></div
+          ><section class="catalog"
+            ><h2>Research</h2
+            ><a href="#research"><span>01</span>Cued to Conform<small>Working manuscript</small></a
+            ><a href="#no-show"
+              ><span>02</span>An Eight-Voter Bound and a Quantitative No-Show Inequality<small
+                >Research note</small
+              ></a
+            ><a href="#judgment"
+              ><span>03</span>Finite-Order Blindness in Collective Judgment<small>Research note</small></a
+            ><a href="#gini"
+              ><span>04</span>The Gini Coefficient and the Lorenz Curve<small>Calculus paper</small></a
+            ><a href="#past"><span>05</span>Stuck in the Past<small>Curieux Academic Journal</small></a
+            ><a href="#fentanyl" aria-current="page"
+              ><span>06</span>A Political Analysis of the United States’ Fentanyl Crisis<small
+                >Policy analysis</small
+              ></a
+            ></section
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#research"
+              ><small>Next</small>Cued to Conform<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
               >
-              <div class="lorenz"
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story study" id="gini" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><label class="jump"
+              ><select aria-label="Jump to a research paper"
+                ><option value="">Browse 6 studies</option
+                ><option value="research">Cued to Conform</option
+                ><option value="no-show">Eight-voter bound</option
+                ><option value="judgment">Collective judgment</option
+                ><option value="gini">Income inequality</option
+                ><option value="past">Stuck in the Past</option
+                ><option value="fentanyl">Fentanyl crisis</option></select
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg> </label
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img
+                  src="media/prints/research.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><div><strong>Mathematics</strong><small>Calculus paper · May 2026</small></div></div
+              >
+              <h1 class="long">The Gini Coefficient and the Lorenz Curve</h1
+              ><p class="lead">How much of a country’s income goes to the bottom half of earners?</p></div
+            >
+            <div class="exhibit"
+              ><div class="lorenz"
                 ><div class="gini-label"
                   ><label for="exponent">Gini coefficient</label><output for="exponent">0.333</output></div
                 >
@@ -1732,18 +3487,159 @@
                 />
                 <p id="giniResult">The bottom half earns 25% of income.</p
                 ><small>Illustrative model · L(x) = x<sup id="power">2</sup></small></div
-              ></section
+              ></div
+            ><div class="copy"
+              ><p>In my calculus paper I used the area between two lines to measure income inequality.</p
+              ><p
+                >The horizontal axis shows the share of people, from the lowest incomes to the highest. The
+                vertical axis shows their share of income. Move the slider to change the distribution. A
+                straight diagonal means everyone earns the same amount.</p
+              ></div
+            ></div
+          ><section class="catalog"
+            ><h2>Research</h2
+            ><a href="#research"><span>01</span>Cued to Conform<small>Working manuscript</small></a
+            ><a href="#no-show"
+              ><span>02</span>An Eight-Voter Bound and a Quantitative No-Show Inequality<small
+                >Research note</small
+              ></a
+            ><a href="#judgment"
+              ><span>03</span>Finite-Order Blindness in Collective Judgment<small>Research note</small></a
+            ><a href="#gini" aria-current="page"
+              ><span>04</span>The Gini Coefficient and the Lorenz Curve<small>Calculus paper</small></a
+            ><a href="#past"><span>05</span>Stuck in the Past<small>Curieux Academic Journal</small></a
+            ><a href="#fentanyl"
+              ><span>06</span>A Political Analysis of the United States’ Fentanyl Crisis<small
+                >Policy analysis</small
+              ></a
+            ></section
+          >
+          <div class="next"
+            ><a href="#archive">Publication index</a
+            ><a href="#past"
+              ><small>Next</small>Stuck in the Past<svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg> </a></div></article
+        ><article class="story study" id="past" tabindex="-1"
+          ><div class="storytop"
+            ><a href="#work"
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All work</a
+            ><label class="jump"
+              ><select aria-label="Jump to a research paper"
+                ><option value="">Browse 6 studies</option
+                ><option value="research">Cued to Conform</option
+                ><option value="no-show">Eight-voter bound</option
+                ><option value="judgment">Collective judgment</option
+                ><option value="gini">Income inequality</option
+                ><option value="past">Stuck in the Past</option
+                ><option value="fentanyl">Fentanyl crisis</option></select
+              ><svg
+                class="ic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg> </label
+          ></div>
+          <div class="feature"
+            ><div class="headline"
+              ><div class="byline"
+                ><img
+                  src="media/prints/research.svg"
+                  draggable="false"
+                  width="600"
+                  height="600"
+                  alt=""
+                /><div
+                  ><strong>Public policy</strong
+                  ><small>Curieux Academic Journal · December 2025</small></div
+                ></div
+              >
+              <h1 class="">Stuck in the <em>Past</em></h1
+              ><p class="lead"
+                >Why does the United States trail its G7 peers on sustainable development?</p
+              ></div
             >
-            <section class="paper" id="past"
-              ><div><small>Curieux Academic Journal · December 2025</small><h3>Stuck in the Past</h3></div
-              ><div
-                ><p
-                  >Why did the United States rank 44th on the 2024 Sustainable Development Goal Index? I
-                  compared the country’s economic resources with its progress on health, education, housing
-                  and climate policy.</p
+            <div class="exhibit"
+              ><figure class="storypic proof"
+                ><a
+                  href="media/stuck-in-the-past.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Read Revised paper"
+                  ><img
+                    alt=""
+                    width="765"
+                    height="990"
+                    loading="lazy"
+                    src="media/stuck-in-the-past.webp" /></a
+                ><figcaption>Revised paper · Page 1</figcaption></figure
+              ></div
+            ><div class="copy"
+              ><p
+                >I compared access to health care, education and housing alongside climate policy. I wanted
+                to know whether the pull of a romanticized past could explain the gap.</p
+              ><p
+                >The evidence pointed more strongly to the way institutions set priorities and how hard it
+                is to sustain a policy across administrations.</p
+              ><div class="actions"
+                ><a
+                  href="media/stuck-in-the-past.pdf"
+                  aria-label="Revised paper (PDF, 6 pages)"
+                  class="link"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    class="ic"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                    />
+                    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                    <path d="M10 9H8" />
+                    <path d="M16 13H8" />
+                    <path d="M16 17H8" />
+                  </svg>
+                  <span>Revised paper (PDF, 6 pages)</span></a
                 ><a
                   href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5554818"
-                  aria-label="Read on SSRN"
+                  aria-label="Original on SSRN"
                   class="link"
                   target="_blank"
                   rel="noopener"
@@ -1766,437 +3662,33 @@
                     <path d="M6 13h2" />
                     <path d="M6 9h2" />
                   </svg>
-                  <span>Read on SSRN</span></a
+                  <span>Original on SSRN</span></a
                 ></div
-              ></section
-            ></div
-          ><div class="next"
-            ><a href="#archive">Publication index</a
-            ><a href="#writing"
-              ><small>Next</small>The Southerner<svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></div></article
-        ><article class="story" id="writing" tabindex="-1"
-          ><div class="storytop"
-            ><a href="#work"
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-              Work</a
-            ><span>Journalism & editing</span></div
-          ><h1>The Southerner</h1
-          ><div class="spread"
-            ><figure class="storypic"
-              ><img
-                width="1800"
-                height="1013"
-                src="media/midtown.webp"
-                alt="The construction site at Midtown Green"
-                loading="lazy"
-              /><figcaption>Midtown Green · Greta Hawkins, The Southerner</figcaption></figure
-            ><div
-              ><p class="lead"
-                >Our school custodian had worked at Midtown for more than thirty years. I wanted to hear his
-                story.</p
-              ><p
-                >The podcast I made when he retired received an
-                <a
-                  href="https://studentpress.org/nspa/2026-digital-story-of-the-year/"
-                  aria-label="NSPA honorable mention"
-                  class="inline"
-                  target="_blank"
-                  rel="noopener"
-                  ><span>NSPA honorable mention</span></a
-                >
-                in the 2026 Digital Story of the Year competition.</p
-              ><a
-                href="https://thesoutherneronline.com/100250/multimedia/custodian-washington-retires-after-over-three-decades-of-service/"
-                aria-label="Listen to Washington’s story"
-                class="link"
-                target="_blank"
-                rel="noopener"
-                ><svg
-                  class="ic"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
-                  />
-                </svg>
-                <span>Listen to Washington’s story</span></a
-              >
-              <h2>In the newsroom</h2
-              ><p
-                >I started the multimedia section of <em>The Southerner</em>. As multimedia managing editor,
-                I work with student journalists on podcasts, videos and photo essays. I also report on
-                Atlanta.</p
-              >
-              <a
-                href="https://thesoutherneronline.com/108224/front-slideshow/will-ai-kill-us-all-emily-bender-sees-a-different-danger/"
-                aria-label="Our interview with Emily Bender"
-                class="link"
-                target="_blank"
-                rel="noopener"
-                ><svg
-                  class="ic"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
-                  />
-                </svg>
-                <span>Our interview with Emily Bender</span></a
-              ><a
-                href="https://thesoutherneronline.com/104081/news/midtown-green-park-set-to-open-july-1/"
-                aria-label="The opening of Midtown Green"
-                class="link"
-                target="_blank"
-                rel="noopener"
-                ><svg
-                  class="ic"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path d="M15 18h-5" />
-                  <path d="M18 14h-8" />
-                  <path
-                    d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"
-                  />
-                  <rect width="8" height="4" x="10" y="6" rx="1" />
-                </svg>
-                <span>The opening of Midtown Green</span></a
-              >
-              <h2>At the Institute for Youth in Policy</h2
-              ><p
-                >As a journal editor, I edit and fact-check policy manuscripts. In my essay
-                <em>Old Glory</em>, I wrote about the age gap between elected officials and the people they
-                represent.</p
-              ><a
-                href="https://yipinstitute.org/article/old-glory"
-                aria-label="Read Old Glory"
-                class="link"
-                target="_blank"
-                rel="noopener"
-                ><svg
-                  class="ic"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path d="M13 21h8" />
-                  <path
-                    d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                  />
-                </svg>
-                <span>Read Old Glory</span></a
               ></div
             ></div
-          ><div class="next"
+          ><section class="catalog"
+            ><h2>Research</h2
+            ><a href="#research"><span>01</span>Cued to Conform<small>Working manuscript</small></a
+            ><a href="#no-show"
+              ><span>02</span>An Eight-Voter Bound and a Quantitative No-Show Inequality<small
+                >Research note</small
+              ></a
+            ><a href="#judgment"
+              ><span>03</span>Finite-Order Blindness in Collective Judgment<small>Research note</small></a
+            ><a href="#gini"
+              ><span>04</span>The Gini Coefficient and the Lorenz Curve<small>Calculus paper</small></a
+            ><a href="#past" aria-current="page"
+              ><span>05</span>Stuck in the Past<small>Curieux Academic Journal</small></a
+            ><a href="#fentanyl"
+              ><span>06</span>A Political Analysis of the United States’ Fentanyl Crisis<small
+                >Policy analysis</small
+              ></a
+            ></section
+          >
+          <div class="next"
             ><a href="#archive">Publication index</a
-            ><a href="#flock"
-              ><small>Next</small>Who watches Atlanta?<svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></div></article
-        ><article class="story" id="flock" tabindex="-1"
-          ><div class="storytop"
-            ><a href="#work"
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-              Work</a
-            ><span>Film & reporting</span></div
-          ><h1>Who watches Atlanta?</h1
-          ><div class="spread"
-            ><figure class="storypic"
-              ><video
-                muted
-                playsinline
-                controls
-                preload="none"
-                width="854"
-                height="480"
-                poster="media/poster.webp"
-                src="media/flock.mp4"
-                aria-label="Silent excerpt from the report"
-              ></video
-              ><figcaption>Silent excerpt · The Southerner, August 2026</figcaption></figure
-            ><div
-              ><p class="lead">What does Atlanta’s network of license plate readers record?</p
-              ><p
-                >Max Zelniker and I reported on the city’s Flock cameras for <em>The Southerner</em>. We
-                looked at the information a single camera collects and the privacy questions that arise when
-                records from across a city can be searched together.</p
-              ><a
-                href="https://thesoutherneronline.com/105054/front-slideshow/inside-americas-most-surveilled-city-a-look-at-atlantas-flock-cameras/"
-                aria-label="Watch the full report"
-                class="link"
-                target="_blank"
-                rel="noopener"
-                ><svg
-                  class="ic"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
-                  />
-                </svg>
-                <span>Watch the full report</span></a
-              ></div
-            ></div
-          ><div class="next"
-            ><a href="#archive">Publication index</a
-            ><a href="#civic"
-              ><small>Next</small>Civic life<svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></div></article
-        ><article class="story" id="civic" tabindex="-1"
-          ><div class="storytop"
-            ><a href="#work"
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-              Work</a
-            ><span>Community & ethics</span></div
-          ><h1>Civic life</h1
-          ><div class="spread"
-            ><figure class="storypic"
-              ><img
-                width="1559"
-                height="1048"
-                src="media/ethics.webp"
-                alt="Midtown students in discussion at Ethics Bowl"
-                loading="lazy"
-              /><figcaption>At Ethics Bowl · Henry Eckersley, The Southerner</figcaption></figure
-            ><div
-              ><p class="lead">I help students register to vote and make sense of local elections.</p
-              ><p
-                >As co-president of Midtown Votes, I help run nonpartisan registration drives. I’ve also
-                reported on how Fulton County organizes early voting.</p
-              ><a
-                href="https://thesoutherneronline.com/101250/front-slideshow/fulton-county-facilitates-early-voting-ahead-of-election-day/"
-                aria-label="Watch the early voting report"
-                class="link"
-                target="_blank"
-                rel="noopener"
-                ><svg
-                  class="ic"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
-                  />
-                </svg>
-                <span>Watch the early voting report</span></a
-              >
-              <h2>Ethics Bowl</h2
-              ><p
-                >I help lead our team’s practices. We take a case apart, listen to one another and defend
-                our reasoning in front of judges. In 2026, we won the Georgia and Southeast competitions and
-                placed 12th nationally.</p
-              ><a
-                href="https://thesoutherneronline.com/103696/features/lifestyle/ethics-bowl-team-returns-to-nationals-places-12th/"
-                aria-label="Read the competition coverage"
-                class="link"
-                target="_blank"
-                rel="noopener"
-                ><svg
-                  class="ic"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path d="M15 18h-5" />
-                  <path d="M18 14h-8" />
-                  <path
-                    d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"
-                  />
-                  <rect width="8" height="4" x="10" y="6" rx="1" />
-                </svg>
-                <span>Read the competition coverage</span></a
-              >
-              <h2>Georgia Boys State</h2
-              ><p>I served as city attorney and mayor in a simulated government.</p
-              ><figure
-                ><a
-                  class="zoom"
-                  aria-label="Enlarge My group at Georgia Boys State"
-                  href="media/boys-state.webp"
-                  ><img
-                    width="1200"
-                    height="903"
-                    src="media/boys-state.webp"
-                    alt="My group at Georgia Boys State"
-                    loading="lazy"
-                  /><svg
-                    class="ic"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m15 15 6 6" />
-                    <path d="m15 9 6-6" />
-                    <path d="M21 16v5h-5" />
-                    <path d="M21 8V3h-5" />
-                    <path d="M3 16v5h5" />
-                    <path d="m3 21 6-6" />
-                    <path d="M3 8V3h5" />
-                    <path d="M9 9 3 3" />
-                  </svg> </a
-                ><figcaption>Georgia Boys State, 2026</figcaption></figure
-              ></div
-            ></div
-          ><div class="next"
-            ><a href="#archive">Publication index</a
-            ><a href="#film"
-              ><small>Next</small>Thinking in Threes<svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></div></article
-        ><article class="story" id="film" tabindex="-1"
-          ><div class="storytop"
-            ><a href="#work"
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-              Work</a
-            ><span>Documentary</span></div
-          ><h1>Thinking in Threes</h1
-          ><div class="spread"
-            ><figure class="storypic"
-              ><img
-                width="475"
-                height="560"
-                src="media/threes.webp"
-                alt="An interview from Thinking in Threes"
-                loading="lazy"
-              /><figcaption>Interview still · Thinking in Threes</figcaption></figure
-            ><div
-              ><p class="lead">How did the tools on a designer’s desk change what ended up on the page?</p
-              ><p
-                >Three generations of my family worked in graphic design. In <em>Thinking in Threes</em>,
-                we’re tracing the changes in the profession through the work of Tom, Richard and Sam
-                Eckersley.</p
-              ><p
-                >I helped plan, film and co-produce interviews in the UK and Ireland. The documentary is
-                still in production.</p
-              ></div
-            ></div
-          ><div class="next"
-            ><a href="#archive">Publication index</a
-            ><a href="#legicycle"
-              ><small>Next</small>LegiCycle<svg
+            ><a href="#fentanyl"
+              ><small>Next</small>Fentanyl crisis<svg
                 class="ic"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -2209,7 +3701,7 @@
                 <path d="m9 18 6-6-6-6" />
               </svg> </a></div></article></div
     ></main>
-    <dialog aria-label="Enlarged photograph"
+    <dialog aria-label="Enlarged image"
       ><button autofocus aria-label="Close image"
         ><svg
           class="ic"
@@ -2232,7 +3724,7 @@
           <path fill="currentColor" d="M0 0h7v12h10V0h22v6H24v6h12v6H24v6h15v6H17V18H7v12H0Z" /></svg></a
       ><span>© 2026 Henry Eckersley</span
       ><a href="#home"
-        >Back to top
+        >Home
         <svg
           class="ic"
           viewBox="0 0 24 24"
@@ -2243,7 +3735,10 @@
           stroke-linecap="round"
           aria-hidden="true"
         >
-          <path d="m18 15-6-6-6 6" />
+          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+          <path
+            d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+          />
         </svg> </a
     ></footer> </body
 ></html>

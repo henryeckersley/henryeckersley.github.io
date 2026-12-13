@@ -101,11 +101,13 @@
       }
     </script>
     <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
-    <link href="/css/home.css?v=10" rel="stylesheet" />
-    <link as="font" crossorigin href="/media/garamond.woff2" rel="preload" type="font/woff2" />
+    <link href="/css/home.css?v=11" rel="stylesheet" />
+    <link as="font" crossorigin href="/media/dm.woff2" rel="preload" type="font/woff2" />
     <script src="/js/home-routes.js?v=10"></script>
 
-    <script defer src="/js/home.js?v=10"></script>
+    <script defer src="/js/gsap.min.js"></script>
+    <script defer src="/js/home.js?v=11"></script>
+    <script defer src="/js/lens.js?v=11"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -156,13 +158,16 @@
         </button>
       </div>
     </header>
+    <button id="lens" hidden aria-label="Preview selected work" aria-describedby="lensHelp">
+      <canvas width="720" height="720" aria-hidden="true"></canvas>
+    </button>
+    <span id="lensHelp" hidden>Drag to move the lens. Activate to browse selected work.</span>
     <main id="main" tabindex="-1">
       <section id="home">
         <h1 aria-label="Henry Eckersley">Henry <br />Eckersley</h1>
         <p>
-          I’m a student in Atlanta interested in public policy and economics. I lead outreach and operations
-          at <a href="/policy/">LegiCycle</a> and run the multimedia desk at
-          <a href="/journalism/">The Southerner</a>.
+          I lead outreach and operations at <a href="/policy/">LegiCycle</a> and run the multimedia desk at
+          <a href="/journalism/">The Southerner</a>. My research spans public policy and economics.
         </p>
         <button id="start" hidden>
           <span class="stack" aria-hidden="true"
@@ -197,7 +202,7 @@
           </article>
           <article hidden>
             <div class="kicker">Research &nbsp; / &nbsp; Economics</div>
-            <h2>Who earns<br />what?</h2>
+            <h2>Who earns <br />what?</h2>
             <p>
               If the bottom half of earners take home a quarter of all income, how unequal is that? I built
               a model to show what the Gini coefficient measures.
@@ -206,7 +211,7 @@
           </article>
           <article hidden>
             <div class="kicker">Journalism &nbsp; / &nbsp; The Southerner</div>
-            <h2>Who watches<br />Atlanta?</h2>
+            <h2>Who watches <br />Atlanta?</h2>
             <p>
               One camera records a license plate, a time and a place. Max Zelniker and I looked at what
               happens when someone can search those records across the city.

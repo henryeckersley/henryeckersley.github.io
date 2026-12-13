@@ -3,6 +3,8 @@ const $ = (query, scope = document) => scope.querySelector(query);
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 function attachIncomeModel(range) {
   const chart = range.closest(".lorenz");
+  const exponent = Number(new URLSearchParams(location.search).get("a"));
+  if (exponent >= 1 && exponent <= 5) range.value = exponent;
   const display = () => {
     const a = range.valueAsNumber,
       lower = 100 * Math.pow(0.5, a);

@@ -2955,3 +2955,526 @@ footer a {
     display: none !important;
   }
 }
+@font-face {
+  font-family: "DM";
+  font-weight: 100 900;
+  src: url(/media/dm.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Blackletter;
+  src: url(/media/fraktur.woff2);
+  font-display: swap;
+}
+body.civic .sun h1,
+body.technology .directory h1,
+body.about .reading h1 {
+  font-family: DM, Hanken, sans-serif;
+  letter-spacing: -0.076em;
+  font-weight: 560;
+}
+body.technology .directory h1 {
+  font-size: clamp(54px, 8.25vw, 150px);
+}
+.civic .sun p:not(.eyebrow) {
+  max-width: 24em;
+}
+.civic {
+  --paper: #fafaf9;
+  --color: #171b1d;
+}
+body.journalism .mast h1 {
+  font:
+    400 clamp(70px, 10.75vw, 190px)/1.05 Blackletter,
+    Garamond,
+    serif;
+  letter-spacing: -0.046em;
+  margin: 0.135em 0 0.15em;
+}
+.edition {
+  display: flex;
+  justify-content: space-between;
+  font:
+    500 12px Plex,
+    monospace;
+  color: var(--quiet);
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+  margin: 18px 0 -42px;
+}
+.edition span {
+  display: block;
+  width: 10em;
+}
+.edition span:last-child {
+  text-align: right;
+}
+.journalism .byline {
+  border-top: 2px solid;
+  border-bottom: 4px double;
+}
+.journalism .byline a {
+  font-weight: 600;
+}
+.sectionhead {
+  font:
+    650 clamp(17px, 1.5vw, 27px) Garamond,
+    serif;
+  letter-spacing: -0.025em;
+  border-block: 1px solid;
+  padding-block: 8px;
+  margin-bottom: 18px;
+}
+.journalism .front .briefs .feature:first-of-type {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.journalism .sectionhead.divisionTitle {
+  text-align: center;
+  border-block-width: 2px;
+  font-style: italic;
+  margin: 34px 0 0;
+}
+.journalism .divisionTitle + .weekend {
+  border: 0;
+  padding-top: 0;
+}
+.journalism .front .feature p {
+  font:
+    430 clamp(18px, 1.53vw, 26px)/1.31 Garamond,
+    serif;
+  letter-spacing: -0.01em;
+}
+.journalism .front h2 {
+  font-weight: 585;
+}
+.journalism .print img {
+  filter: grayscale(1) contrast(1.075);
+}
+.journalism .feature:is(:focus-visible, :hover) .print img {
+  filter: none;
+}
+.research {
+  --paper: #f9fbff;
+  --color: #101f3e;
+  --rule: #b5c5e0;
+  --link: #1a46bd;
+  --quiet: #3d5273;
+  --blue: #184cdb;
+}
+body.research .paper h1,
+body .proof h1,
+body .library h2 {
+  font-family: DM, Hanken, sans-serif;
+  letter-spacing: -0.059em;
+  font-weight: 555;
+  line-height: 1.045;
+}
+body .proof h1 {
+  font-size: clamp(68px, 9.15vw, 174px);
+  margin: 0 0 0.13em -0.055em;
+  letter-spacing: -0.084em;
+  color: #10265c;
+}
+.proof {
+  --lines: rgba(42, 97, 205, 0.105);
+  background:
+    linear-gradient(var(--lines) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lines) 1px, transparent 1px), #eff5ff;
+  background-size: calc((100vw - 2 * var(--pad)) / 40) 25%;
+  background-size: clamp(20px, 2.235vw, 43px) clamp(20px, 2.235vw, 43px);
+  margin: 0 calc(-1 * var(--pad));
+  padding: clamp(44px, 4.1vw, 92px) var(--pad) 0;
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+}
+.plotZone {
+  position: relative;
+  height: clamp(300px, 28vw, 520px);
+  border-bottom: 1px solid #7391c2;
+  color: var(--blue);
+}
+.traces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.family {
+  stroke-width: 1.1;
+  opacity: 0.36;
+}
+.scaleY {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  text-align: right;
+}
+.scaleY span,
+.datum,
+.half {
+  font:
+    400 clamp(11px, 0.9vw, 16px) Plex,
+    monospace;
+}
+.scaleY span {
+  background: #eff5ff;
+  padding: 0 2px;
+  transform: translateY(-105%);
+}
+.scaleY span:not(:first-child) {
+  transform: translateY(0);
+}
+.half {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.datum {
+  position: absolute;
+  left: 50%;
+  height: 25%;
+  bottom: 0;
+  border-left: 1px dashed currentColor;
+}
+.datum:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -0.5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px #eff5ff;
+  transform: translate(-50%, -50%);
+}
+.datum span {
+  position: absolute;
+  left: 0;
+  top: -14px;
+  transform: translate(-50%, -100%);
+  font-size: 1.23em;
+  padding: 3px 6px;
+  color: white;
+  background: var(--blue);
+  letter-spacing: 0;
+}
+.figureName {
+  position: absolute;
+  left: 0;
+  top: -0.4vw;
+}
+.figureName a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font:
+    530 clamp(18px, 1.55vw, 28px) DM,
+    Hanken,
+    sans-serif;
+  letter-spacing: -0.04em;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: #89a2e9;
+}
+.figureName a:hover {
+  text-decoration-color: currentColor;
+}
+.experiment {
+  margin: 44px calc(-1 * var(--pad)) 0;
+  padding: 18px var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: #f9fbff;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(16px, 1.18vw, 20px);
+}
+.experiment b {
+  color: var(--blue);
+}
+.labControl {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 27px);
+  white-space: nowrap;
+}
+.labControl output {
+  font:
+    500 1em Plex,
+    monospace;
+  color: var(--blue);
+}
+#model {
+  width: clamp(120px, 16vw, 320px);
+  height: 44px;
+  accent-color: var(--blue);
+  cursor: ew-resize;
+}
+.library {
+  max-width: none;
+  margin: clamp(40px, 4.5vw, 75px) 0 0;
+}
+.library li {
+  position: relative;
+}
+.library a {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  padding-block: clamp(26px, 3vw, 56px);
+}
+.library .kind {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  text-align: right;
+  justify-content: space-between;
+  flex: none;
+  gap: 8px;
+  min-width: 142px;
+}
+.kind span {
+  font:
+    400 0.93em Plex,
+    monospace;
+}
+body .library h2 {
+  font-size: clamp(31px, 3.1vw, 55px);
+  text-wrap: pretty;
+  max-width: 26em;
+}
+.library .eyebrow {
+  color: var(--link);
+}
+@media (max-width: 1000px) {
+  .experiment {
+    flex-direction: column;
+    gap: 2px;
+    align-items: start;
+    padding-block: 9px 18px;
+  }
+  .labControl {
+    width: 100%;
+  }
+  #model {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .edition {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .proof {
+    padding-top: 28px;
+  }
+  .plotZone {
+    height: 316px;
+  }
+  body .proof h1 {
+    font-size: min(15.6vw, 79px);
+    margin: 0 0 -0.08em -0.054em;
+  }
+  .figureName {
+    top: 0;
+  }
+  .figureName a {
+    font-size: 17px;
+  }
+  .traces,
+  .scaleY {
+    height: 64%;
+    top: auto;
+    bottom: 0;
+  }
+  .proof .datum {
+    height: 25%;
+    transform: scaleY(0.64);
+    transform-origin: bottom;
+  }
+  .proof .datum span {
+    transform: translate(-50%, -100%) scaleY(1.5625);
+    transform-origin: bottom;
+  }
+  .proof .datum:before {
+    transform: translate(-50%, -50%) scaleY(1.5625);
+  }
+  .experiment {
+    margin-top: 38px;
+  }
+  .library a {
+    display: block;
+  }
+  .library .kind {
+    flex-direction: row;
+    margin-top: 17px;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 16px;
+    text-align: left;
+  }
+  body .library h2 {
+    font-size: clamp(25px, 6.6vw, 37px);
+    letter-spacing: -0.045em;
+  }
+  .journalism .mast h1 {
+    font-size: 17vw;
+  }
+  body.journalism .mast h1 {
+    font-size: 17.2vw;
+    margin: 0.27em 0 0.24em;
+  }
+  body.technology .directory h1 {
+    font-size: min(15.8vw, 84px);
+  }
+  body.civic .sun h1 {
+    font-size: min(18.8vw, 110px);
+  }
+  .technology .formats {
+    gap: clamp(12px, 3vw, 19px);
+  }
+}
+@media (max-width: 360px) {
+  .formats button,
+  .cycle {
+    font-size: 12px;
+  }
+  .technology .formats {
+    gap: 10px;
+  }
+  .experiment {
+    font-size: 14px;
+  }
+  .topics {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .family polyline {
+    stroke-dasharray: 1700;
+    animation: stroke 1.45s var(--ease) both;
+  }
+  @keyframes stroke {
+    from {
+      stroke-dashoffset: 1700;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+.proof .datum {
+  z-index: 1;
+  touch-action: none;
+  cursor: ns-resize;
+}
+.proof .datum:after {
+  content: "";
+  position: absolute;
+  top: -21px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+}
+.proof .datum:hover:before {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 10px #0e51ff38;
+}
+.proof .datum span {
+  pointer-events: none;
+}
+.proof .datum:active:before {
+  background: #153374;
+}
+.proof .scaleY span:first-child:before {
+  content: "Income share   ";
+  white-space: pre;
+}
+.proof .scaleY span:first-child {
+  transform: translateY(-130%);
+}
+.proof .scaleY span:not(:first-child) {
+  transform: translateY(-15%);
+}
+.figureName a {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  .proof .scaleY span:first-child:before {
+    content: "Income   ";
+  }
+  .proof .datum:after {
+    top: -30px;
+    height: 60px;
+  }
+}
+@media (max-width: 500px) {
+  .proof .scaleY span:first-child {
+    transform: translateY(-115%);
+  }
+}
+.plotZone .scaleY {
+  align-items: flex-end;
+}
+.plotZone .scaleY span {
+  padding-inline: 1px;
+}
+.plotZone .scaleY span:not(:first-child) {
+  transform: translateY(-50%);
+}
+.plotZone .scaleY span:nth-child(2) {
+  position: absolute;
+  top: 25%;
+}
+.plotZone .scaleY span:nth-child(3) {
+  position: absolute;
+  top: 50%;
+}
+.plotZone .scaleY span:nth-child(4) {
+  position: absolute;
+  top: 75%;
+}
+.plotZone .scaleY span:last-child {
+  position: absolute;
+  top: 100%;
+}
+.plotZone .scaleY span:first-child {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .proof .scaleY {
+    right: -4px;
+  }
+  .proof .scaleY span:first-child {
+    transform: translateY(-105%);
+  }
+  .proof .scaleY span:not(:first-child) {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .proof .scaleY span:first-child:before {
+    content: "";
+  }
+}
+@media (scripting: none) {
+  .proof .datum {
+    pointer-events: none;
+  }
+}

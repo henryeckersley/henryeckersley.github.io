@@ -1,11 +1,15 @@
-# henryeckersley.github.io
+# Henry Eckersley
 
-This repository hosts the source for Henry Eckersley's personal website and portfolio. The site now contains several pages showcasing Henry's projects, a vision statement, blog posts, a downloadable resume and a contact form. A dark mode option and project filtering add a touch of interactivity.
+[henryeckersley.github.io](https://henryeckersley.github.io/)
 
-## Viewing locally
+This is the static GitHub Pages branch. To preview it, run `python3 -m http.server 3000` from the repository root and visit http://localhost:3000. No build step is required.
 
-Clone the repo and open `index.html` or any of the other HTML files in your browser. All styles are located in `css/style.css` and interactive behaviour is handled in `js/script.js`. No build step is required.
+The publication list, project pages and study data are in `index.html`. `js/script.js` handles navigation, publication filtering, image previews and charts. The chart for Cued to Conform reads its values from the study table. The income distribution example uses L(x) = xᵃ and G = (a − 1)/(a + 1).
 
-## Disclaimer
+The original contact, portfolio, résumé, vision and blog URLs lead to the closest current sections. GitHub Pages serves this branch directly.
 
-This website was generated with help from an AI assistant using OpenAI's ChatGPT. Please verify any personal details before reuse.
+## Credits
+
+- Senior Sunrise and Ethics Bowl photography by Henry Eckersley for The Southerner. Midtown Green photograph by Greta Hawkins. Staff portrait from The Southerner.
+- Flock reporting by Henry Eckersley and Max Zelniker. LegiCycle supplied its platform and Capitol imagery. Thinking in Threes is a documentary in progress.
+- Hanken Grotesk and Newsreader are self-hosted under the SIL Open Font License. Lucide interface icons and Simple Icons brand marks are embedded in the HTML. See the font and icon licenses in `media/`.

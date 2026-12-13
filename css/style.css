@@ -2851,3 +2851,24 @@ html:has(.readerbar) {
     padding-block: 4px;
   }
 }
+
+#phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 8px;
+}
+#phrases button {
+  min-height: 44px;
+  color: var(--quiet);
+  font-size: 15px;
+}
+#phrases button:hover,
+#phrases button:focus-visible {
+  color: var(--link);
+}
+#relay pre {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  margin-top: 6px;
+}

@@ -24,7 +24,7 @@
     <link href="/css/style.css?v=7" rel="stylesheet" />
     <script defer="" src="/js/script.js?v=7"></script>
     <script defer="" src="/js/portrait.js?v=7"></script>
-    <script src="/js/lab.js" type="module"></script>
+    <script src="/js/lab.js?v=8" type="module"></script>
   </head>
   <body class="technology software">
     <a class="skip" href="#main">Skip to content</a>
@@ -147,13 +147,18 @@ Pursuant to the ordinance, applicants shall submit the affidavit to the clerk. B
         <div class="demo" hidden="" id="relay">
           <label for="spoken">Edit the transcript</label
           ><textarea id="spoken" maxlength="1000" rows="3" spellcheck="false">
-define function square open parenthesis x close parenthesis colon new line indent return x times x</textarea>
+def square x return x times x</textarea>
+          <div id="phrases" role="group" aria-label="Load a transcript">
+            <button data-example="def square x return x times x">Function</button>
+            <button data-example="for each i in range ten print i">Loop</button>
+            <button data-example="x equals forty two">Number</button>
+          </div>
           <pre><code></code></pre>
           <small role="status"></small>
         </div>
         <p>
-          This is the exact-syntax formatter from the browser app. The full app also supports natural speech
-          and runs a Whisper model in a browser worker by default.
+          This demo uses the browser app’s natural-language formatter. The full app adds an exact-syntax
+          mode and runs a Whisper model in a browser worker by default.
         </p>
         <div class="actions">
           <a class="action" href="https://syntax-relay.vercel.app/" rel="noopener" target="_blank"

@@ -1,5 +1,5 @@
 // These modules share the source projects’ formatter, evidence checks and pilot labels.
-import { format } from "./formatter.js";
+import { natural as format } from "./natural.js";
 import { analyzeText } from "./optics.js";
 import { validate, LABELS } from "./vote.js";
 const find = (selector) => document.querySelector(selector);
@@ -8,6 +8,13 @@ function convert() {
   const { text, warnings } = format(transcript.value);
   find("#relay code").textContent = text;
   find("#relay small").textContent = warnings.join(" ") || "Formatted locally. Code is never executed.";
+}
+for (const sample of document.querySelectorAll("#phrases button")) {
+  sample.onclick = () => {
+    transcript.value = sample.dataset.example;
+    convert();
+    transcript.focus({ preventScroll: true });
+  };
 }
 transcript.oninput = convert;
 convert();

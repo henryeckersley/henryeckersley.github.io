@@ -1,0 +1,29 @@
+# Henry Eckersley
+
+> Atlanta student interested in public policy and economics. Henry leads outreach and operations at LegiCycle and runs the multimedia desk at The Southerner.
+
+## Work and background
+
+- [LegiCycle & Midtown Votes](https://henryeckersley.github.io/policy/) — Current work
+- [About Henry Eckersley](https://henryeckersley.github.io/about/) — Atlanta, Georgia
+- [Technology](https://henryeckersley.github.io/technology/) — Civic software and tools
+
+## Research
+
+- [Research](https://henryeckersley.github.io/research/) — Public policy, economics and voting theory
+- [Cued to Conform](https://henryeckersley.github.io/policy/research/) — AI governance
+- [Stuck in the Past](https://henryeckersley.github.io/policy/past/) — Public policy
+- [The Gini Coefficient and the Lorenz Curve](https://henryeckersley.github.io/policy/gini/) — Economics
+- [A Political Analysis of the United States’ Fentanyl Crisis](https://henryeckersley.github.io/policy/fentanyl/) — Public health
+- [Finite-Order Blindness in Collective Judgment](https://henryeckersley.github.io/policy/judgment/) — Voting theory
+- [An Eight-Voter Bound and a Quantitative No-Show Inequality](https://henryeckersley.github.io/policy/no-show/) — Voting theory
+
+## Journalism
+
+- [Journalism](https://henryeckersley.github.io/journalism/) — The Southerner and independent film
+- [Who watches Atlanta?](https://henryeckersley.github.io/journalism/flock/) — Reporting with Max Zelniker
+- [Thinking in Threes](https://henryeckersley.github.io/journalism/film/) — Documentary
+
+## Site information
+
+- [Site info](https://henryeckersley.github.io/site/) — Privacy, accessibility and credits

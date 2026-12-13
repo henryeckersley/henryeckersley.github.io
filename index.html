@@ -3,171 +3,241 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport" />
-    <title>Henry Eckersley — Atlanta, Georgia</title>
+    <title>Henry Eckersley — Public policy and economics in Atlanta</title>
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
-      content="Public policy, economics, journalism and civic software by Henry Eckersley in Atlanta, Georgia."
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <meta
       name="description"
+      content="Henry Eckersley is a student in Atlanta interested in public policy and economics. Explore his work at LegiCycle, research, reporting and civic software."
     />
-    <link href="https://henryeckersley.github.io/" rel="canonical" />
-    <meta content="#060f20" name="theme-color" />
-    <meta content="website" property="og:type" />
-    <meta content="Henry Eckersley — Atlanta, Georgia" property="og:title" />
-    <meta content="https://henryeckersley.github.io/" property="og:url" />
+    <meta name="author" content="Henry Eckersley" />
+    <meta name="theme-color" content="#09172a" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://henryeckersley.github.io/" />
+    <meta property="og:site_name" content="Henry Eckersley" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Henry Eckersley — Public policy and economics in Atlanta" />
     <meta
-      content="Public policy, economics, journalism and civic software by Henry Eckersley in Atlanta, Georgia."
       property="og:description"
+      content="Henry Eckersley is a student in Atlanta interested in public policy and economics. Explore his work at LegiCycle, research, reporting and civic software."
     />
-    <meta content="https://henryeckersley.github.io/media/atlanta.webp" property="og:image" />
-    <meta content="summary_large_image" name="twitter:card" />
-    <link href="/favicon.ico" rel="icon" sizes="32x32" />
-    <link href="/mark.svg" rel="icon" type="image/svg+xml" />
-    <link href="/media/touch.png" rel="apple-touch-icon" />
-    <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
-    <link href="/css/style.css?v=7" rel="stylesheet" />
-    <script defer="" src="/js/script.js?v=7"></script>
-    <script>
-      const routes = {
-        work: "/policy/",
-        projects: "/policy/",
-        index: "/journalism/#archive",
-        archive: "/journalism/#archive",
-        writing: "/journalism/",
-        film: "/journalism/film/",
-        flock: "/journalism/flock/",
-        "entry-journalism/bender": "/journalism/",
-        "entry-journalism/flock": "/journalism/flock/",
-        "entry-journalism": "/journalism/",
-        "entry-research": "/policy/research/",
-        "entry-legicycle": "/policy/",
-        "entry-civic": "/policy/#midtown",
-        "entry-film": "/journalism/film/",
-        about: "/about/",
-        resume: "/about/",
-        education: "/about/",
-        experience: "/about/",
-        contact: "/about/#contact",
-        past: "/policy/past/",
-        gini: "/policy/gini/",
-        fentanyl: "/policy/fentanyl/",
-        research: "/policy/research/",
-        judgment: "/policy/judgment/",
-        "no-show": "/policy/no-show/",
-        legicycle: "/policy/",
-        civic: "/policy/#midtown",
-        syntax: "/technology/#syntax",
-        firstvote: "/technology/#firstvote",
-        optics: "/technology/#optics",
-      };
-      const follow = () => {
-        const k = location.hash.slice(1);
-        if (Object.hasOwn(routes, k)) location.replace(routes[k]);
-      };
-      follow();
-      addEventListener("hashchange", follow);
+    <meta property="og:url" content="https://henryeckersley.github.io/" />
+    <meta property="og:image" content="https://henryeckersley.github.io/media/social/home.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Henry Eckersley — Public policy and economics in Atlanta · Atlanta, Georgia"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Henry Eckersley — Public policy and economics in Atlanta" />
+    <meta
+      name="twitter:description"
+      content="Henry Eckersley is a student in Atlanta interested in public policy and economics. Explore his work at LegiCycle, research, reporting and civic software."
+    />
+    <meta name="twitter:image" content="https://henryeckersley.github.io/media/social/home.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Henry Eckersley — Public policy and economics in Atlanta · Atlanta, Georgia"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="icon" href="/mark.svg?v=10" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/media/touch.png?v=10" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://henryeckersley.github.io/#henry",
+            "name": "Henry Eckersley",
+            "url": "https://henryeckersley.github.io/about/",
+            "homeLocation": {
+              "@type": "City",
+              "name": "Atlanta, Georgia"
+            },
+            "sameAs": [
+              "https://github.com/henryeckersley",
+              "https://www.linkedin.com/in/henry-eckersley/",
+              "https://thesoutherneronline.com/staff_name/henry-eckersley/"
+            ],
+            "knowsAbout": ["Public policy", "Economics", "Civic technology", "Journalism"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://henryeckersley.github.io/#website",
+            "url": "https://henryeckersley.github.io/",
+            "name": "Henry Eckersley",
+            "author": {
+              "@id": "https://henryeckersley.github.io/#henry"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://henryeckersley.github.io/#page",
+            "url": "https://henryeckersley.github.io/",
+            "name": "Henry Eckersley — Public policy and economics in Atlanta",
+            "description": "Henry Eckersley is a student in Atlanta interested in public policy and economics. Explore his work at LegiCycle, research, reporting and civic software.",
+            "image": "https://henryeckersley.github.io/media/social/home.jpg",
+            "author": {
+              "@id": "https://henryeckersley.github.io/#henry"
+            },
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://henryeckersley.github.io/#website"
+            },
+            "mainEntity": {
+              "@id": "https://henryeckersley.github.io/#henry"
+            }
+          }
+        ]
+      }
     </script>
-    <script defer="" src="/js/atlanta.js?v=7"></script>
+    <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
+    <link href="/css/home.css?v=10" rel="stylesheet" />
+    <link as="font" crossorigin href="/media/garamond.woff2" rel="preload" type="font/woff2" />
+    <script src="/js/home-routes.js?v=10"></script>
+
+    <script defer src="/js/home.js?v=10"></script>
   </head>
-  <body class="home">
+  <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="vista" aria-hidden="true">
+      <div class="shot active">
+        <img fetchpriority="high" src="/media/dawn.webp" alt="" /><video
+          data-film="dawn"
+          playsinline
+          muted
+          loop
+          preload="none"
+        ></video>
+      </div>
+      <div class="shot capitol still"><img fetchpriority="low" src="/media/hero-sunrise.jpg" alt="" /></div>
+      <div class="shot night">
+        <img fetchpriority="low" src="/media/evening.webp" alt="" /><video
+          data-film="evening"
+          playsinline
+          muted
+          loop
+          preload="none"
+        ></video>
+      </div>
+      <div class="shot camera still"><img src="/media/camera.webp" alt="" /></div>
+      <div class="shot county">
+        <img fetchpriority="low" src="/media/georgia.webp" alt="" /><video
+          data-film="georgia"
+          playsinline
+          muted
+          loop
+          preload="none"
+        ></video>
+      </div>
+    </div>
     <header>
-      <a aria-label="Henry Eckersley, home" class="logo" href="/"><span>he</span><b>.</b></a>
-      <div class="local">Atlanta, GA <time id="clock"></time></div>
+      <a aria-label="Henry Eckersley, home" class="logo" href="/">he<b>.</b></a>
+      <div class="city">Atlanta, GA <time></time></div>
       <nav aria-label="Main">
         <a href="/about/">About</a
-        ><a class="" href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank"
-          >LinkedIn</a
-        >
+        ><a href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank">LinkedIn</a>
       </nav>
+      <div class="settings" hidden>
+        <button id="motion" aria-label="Pause motion">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z" />
+            <path class="play" d="M6 3v18l14-9z" />
+          </svg>
+        </button>
+      </div>
     </header>
     <main id="main" tabindex="-1">
-      <div aria-hidden="true" class="scene">
-        <div class="plane">
-          <img alt="" fetchpriority="high" height="1575" src="/media/atlanta.webp" width="2450" /><canvas
-            height="1157"
-            id="traffic"
-            width="1800"
-          ></canvas>
-        </div>
-        <canvas id="skyline"></canvas><canvas id="flight"></canvas>
-      </div>
-      <div class="intro">
-        <h1 aria-label="Henry Eckersley">Henry<br /><em>Eckersley</em></h1>
+      <section id="home">
+        <h1 aria-label="Henry Eckersley">Henry <br />Eckersley</h1>
         <p>
-          I’m an Atlanta student interested in public policy and economics. I lead outreach and operations
+          I’m a student in Atlanta interested in public policy and economics. I lead outreach and operations
           at <a href="/policy/">LegiCycle</a> and run the multimedia desk at
           <a href="/journalism/">The Southerner</a>.
         </p>
-      </div>
-      <nav aria-label="Explore my work" class="places">
-        <a class="pin policypin" href="/policy/"
-          ><span class="beacon"></span
-          ><span class="pintext"
-            ><strong>Civic work</strong><small>LegiCycle &amp; Midtown Votes</small></span
-          ></a
-        ><a class="pin researchpin" href="/research/"
-          ><span class="beacon"></span
-          ><span class="pintext"
-            ><strong>Research</strong><small>Policy, economics &amp; AI</small></span
-          ></a
-        ><a class="pin journalismpin" href="/journalism/"
-          ><span class="beacon"></span
-          ><span class="pintext"
-            ><strong>Journalism</strong><small>Reporting, audio &amp; film</small></span
-          ></a
-        ><a class="pin technologypin" href="/technology/"
-          ><span class="beacon"></span
-          ><span class="pintext"><strong>Technology</strong><small>Software projects</small></span></a
-        >
-      </nav>
-      <div class="mapfoot">
-        <button aria-haspopup="dialog" id="credits">
-          Atlanta, Georgia <span>33°45′ N   84°23′ W</span></button
-        ><button hidden="" id="motion">
-          <svg
-            aria-hidden="true"
-            class="ic"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.65"
-            viewBox="0 0 24 24"
-          >
-            <rect height="18" rx="1" width="5" x="14" y="3"></rect>
-            <rect height="18" rx="1" width="5" x="5" y="3"></rect>
-          </svg>
-          <span>Pause motion</span>
+        <button id="start" hidden>
+          <span class="stack" aria-hidden="true"
+            ><img src="/media/camera.webp" alt="" /><img src="/media/evening.webp" alt="" /><img
+              src="/media/hero-sunrise.jpg"
+              alt="" /></span
+          >Selected work<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
         </button>
-      </div>
-      <dialog aria-labelledby="maptitle">
-        <button aria-label="Close" class="close">
-          <svg
-            aria-hidden="true"
-            class="ic"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.65"
-            viewBox="0 0 24 24"
-          >
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-        <h2 id="maptitle">Atlanta, Georgia</h2>
-        <p>
-          This map follows the streets of Fulton and DeKalb counties. The skyline and traffic are
-          illustrations. The lights lead to different parts of my work.
-        </p>
-        <a
-          class="inline"
-          href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html"
-          rel="noopener"
-          target="_blank"
-          >Street data from the U.S. Census Bureau, 2024</a
-        >
-      </dialog>
+      </section>
+      <section id="selection" aria-label="Selected work" hidden>
+        <div class="tools">
+          <button id="back" aria-label="Previous selection">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>
+          </button>
+          <span id="position"></span>
+          <button id="next" aria-label="Next selection">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg>
+          </button>
+          <button id="close" aria-label="Close selected work">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+          </button>
+        </div>
+        <div aria-live="polite" aria-atomic="true" class="stories">
+          <article hidden>
+            <div class="kicker">Current work</div>
+            <h2>LegiCycle</h2>
+            <p>
+              I lead a team of three at LegiCycle. I show policy teams how to track changes to a bill and
+              bring their requests back to our developers.
+            </p>
+            <a href="/policy/">Inside LegiCycle</a>
+          </article>
+          <article hidden>
+            <div class="kicker">Research &nbsp; / &nbsp; Economics</div>
+            <h2>Who earns<br />what?</h2>
+            <p>
+              If the bottom half of earners take home a quarter of all income, how unequal is that? I built
+              a model to show what the Gini coefficient measures.
+            </p>
+            <a href="/policy/gini/">Try the income model</a>
+          </article>
+          <article hidden>
+            <div class="kicker">Journalism &nbsp; / &nbsp; The Southerner</div>
+            <h2>Who watches<br />Atlanta?</h2>
+            <p>
+              One camera records a license plate, a time and a place. Max Zelniker and I looked at what
+              happens when someone can search those records across the city.
+            </p>
+            <a href="/journalism/flock/">Watch the report</a>
+          </article>
+          <article hidden>
+            <div class="kicker">Technology &nbsp; / &nbsp; Civic software</div>
+            <h2>FirstVote Index</h2>
+            <p>
+              Could a first-time voter find a sample ballot on their county’s website? I checked twelve
+              common tasks across six Georgia counties.
+            </p>
+            <a href="/technology/#firstvote">Compare counties</a>
+          </article>
+        </div>
+      </section>
     </main>
+    <nav class="places" aria-label="Explore my work">
+      <a href="/policy/"
+        ><span>01</span><strong>Current work</strong><small>LegiCycle &amp; Midtown Votes</small></a
+      >
+      <a href="/research/"
+        ><span>02</span><strong>Research</strong><small>Policy, economics &amp; voting</small></a
+      >
+      <a href="/journalism/"
+        ><span>03</span><strong>Journalism</strong><small>Reporting, audio &amp; film</small></a
+      >
+      <a href="/technology/"
+        ><span>04</span><strong>Technology</strong><small>Civic software &amp; tools</small></a
+      >
+    </nav>
   </body>
 </html>

@@ -2872,3 +2872,86 @@ html:has(.readerbar) {
   padding-top: 18px;
   margin-top: 6px;
 }
+
+.topics {
+  display: flex;
+  gap: clamp(16px, 3vw, 54px);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: -1px;
+}
+.topics button {
+  color: var(--quiet);
+  font-weight: 550;
+  min-height: 48px;
+  padding-block: 0 12px;
+  position: relative;
+}
+.topics button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.33s var(--curve);
+}
+.topics button[aria-pressed="true"],
+.topics button:hover {
+  color: var(--link);
+}
+.topics button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.support {
+  margin-top: var(--space);
+}
+.support .reading h2 {
+  margin-top: 1.3em;
+}
+.support .reading p {
+  overflow-wrap: anywhere;
+}
+footer div {
+  flex-wrap: wrap;
+}
+footer a {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding-block: 20px;
+    gap: 0;
+  }
+  footer div {
+    margin: 0;
+    gap: 0 24px;
+  }
+  footer > a:last-child {
+    display: none;
+  }
+  body:not(.home) header nav a {
+    font-size: clamp(11.5px, 3.35vw, 16px);
+  }
+  .topics {
+    font-size: clamp(13px, 3.6vw, 17px);
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .topics button {
+    padding: 6px 0 9px;
+  }
+  .library h1 {
+    margin-bottom: 0.25em;
+  }
+}
+@media print {
+  footer,
+  .topics {
+    display: none !important;
+  }
+}

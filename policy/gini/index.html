@@ -1,140 +1,116 @@
 <!doctype html>
-<html lang="en"
-  ><head
-    ><meta charset="utf-8" /><meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>The Gini Coefficient and the Lorenz Curve — Henry Eckersley</title
-    ><meta
-      name="description"
-      content="How much of a country’s income goes to the bottom half of earners?" /><link
-      rel="canonical"
-      href="https://henryeckersley.github.io/policy/gini/" /><meta
-      name="theme-color"
-      content="#eef5fb" /><meta property="og:type" content="website" /><meta
-      property="og:title"
-      content="The Gini Coefficient and the Lorenz Curve — Henry Eckersley" /><meta
-      property="og:url"
-      content="https://henryeckersley.github.io/policy/gini/" /><meta
-      property="og:description"
-      content="How much of a country’s income goes to the bottom half of earners?" /><meta
-      property="og:image"
-      content="https://henryeckersley.github.io/media/sunrise.jpg" /><meta
-      name="twitter:card"
-      content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" /><link
-      rel="icon"
-      href="/mark.svg"
-      type="image/svg+xml" /><link rel="apple-touch-icon" href="/media/touch.png" />
-    <link rel="preload" href="/media/hanken.woff2" as="font" type="font/woff2" crossorigin /><link
-      rel="stylesheet"
-      href="/css/style.css?v=atl" /><script defer src="/js/script.js?v=atl"></script
-  ></head>
-  <body class="policy"
-    ><a href="#main" class="skip">Skip to content</a
-    ><header
-      ><a href="/" class="logo" aria-label="Henry Eckersley, home"><span>he</span><b>.</b></a
-      ><a class="wordmark" href="/" tabindex="-1">Henry Eckersley</a
-      ><nav aria-label="Main"
-        ><a href="/policy/" aria-current="page">Policy &amp; economics</a
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport" />
+    <title>The Gini Coefficient and the Lorenz Curve — Henry Eckersley</title>
+    <meta content="How much income goes to the bottom half of earners?" name="description" />
+    <link href="https://henryeckersley.github.io/policy/gini/" rel="canonical" />
+    <meta content="The Gini Coefficient and the Lorenz Curve — Henry Eckersley" property="og:title" />
+    <meta content="How much income goes to the bottom half of earners?" property="og:description" />
+    <meta content="https://henryeckersley.github.io/media/atlanta.webp" property="og:image" />
+    <meta content="https://henryeckersley.github.io/policy/gini/" property="og:url" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="/favicon.ico" rel="icon" />
+    <link href="/mark.svg" rel="icon" type="image/svg+xml" />
+    <link href="/media/touch.png" rel="apple-touch-icon" />
+    <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
+    <link href="/css/style.css?v=7" rel="stylesheet" />
+    <script defer="" src="/js/script.js?v=7"></script>
+  </head>
+  <body class="research">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a aria-label="Henry Eckersley, home" class="logo" href="/"><span>he</span><b>.</b></a
+      ><a class="wordmark" href="/" tabindex="-1">Henry Eckersley</a>
+      <nav aria-label="Main">
+        <a href="/policy/">Civic work</a><a aria-current="page" href="/research/">Research</a
         ><a href="/journalism/">Journalism</a><a href="/technology/">Technology</a
-        ><a href="/publications/">Publications</a><a href="/about/">About</a></nav
-      ></header
-    ><main id="main" tabindex="-1"
-      ><article id="gini"
-        ><div class="return"
-          ><a href="/policy/#papers"
-            ><svg
-              class="ic"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              aria-hidden="true"
+        ><a href="/about/">About</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <article class="reading paper" id="gini">
+        <a class="crumb" href="/research/">All research</a>
+        <div class="eyebrow">Economics   /   May 2026</div>
+        <h1>The Gini Coefficient and the Lorenz Curve</h1>
+        <p class="deck">How much income goes to the bottom half of earners?</p>
+        <p>
+          Line everyone up from the lowest income to the highest. Walk along that line and keep a running
+          total of how much money the people you’ve passed earn. Plotting their share of all income gives
+          you the Lorenz curve.
+        </p>
+        <p>
+          The diagonal shows what would happen if everyone earned the same amount. In my calculus paper, I
+          used the area between the two lines to measure inequality.
+        </p>
+        <div class="exhibit">
+          <div class="lorenz">
+            <svg
+              aria-label="Income share against population share. The solid curve represents income distribution and the diagonal shows equality."
+              role="img"
+              viewBox="0 0 360 211"
             >
-              <path d="m15 18-6-6 6-6" />
+              <path
+                d="M37 12V171H343 M37 91.5H343 M190 12V171"
+                fill="none"
+                opacity=".35"
+                stroke="currentColor"
+              ></path>
+              <path d="M37 171Q190 171 343 12Z" fill="#adcdfb" id="area"></path>
+              <path d="M37 171L343 12" stroke="currentColor" stroke-dasharray="4 4"></path>
+              <path
+                d="M37 171Q190 171 343 12"
+                fill="none"
+                id="curve"
+                stroke="#134ab5"
+                stroke-width="2.5"
+              ></path>
+              <circle cx="190" cy="131.25" fill="#c4522a" id="share" r="5.4"></circle>
+              <g fill="currentColor" font-size="11">
+                <text x="2" y="15">100%</text>
+                <text x="7" y="95">50%</text>
+                <text x="29" y="188">0%</text>
+                <text text-anchor="middle" x="190" y="188">50%</text>
+                <text text-anchor="end" x="344" y="188">100%</text>
+                <text text-anchor="middle" x="190" y="207">Population, lowest to highest income</text>
+              </g>
             </svg>
-            Research papers</a
-          ></div
-        >
-        <div class="spread"
-          ><div class="heading"
-            ><div class="eyebrow">Calculus paper · May 2026</div
-            ><h1 class="long">The Gini Coefficient and the Lorenz Curve</h1
-            ><p class="lead">How much of a country’s income goes to the bottom half of earners?</p></div
-          >
-          <div class="exhibit"
-            ><div class="lorenz">
-              <svg
-                viewBox="0 0 360 211"
-                role="img"
-                aria-label="Income share against population share. The solid curve represents income distribution and the diagonal shows equality."
-              >
-                <path
-                  d="M37 12V171H343 M37 91.5H343 M190 12V171"
-                  fill="none"
-                  stroke="currentColor"
-                  opacity=".35"
-                />
-                <path id="area" d="M37 171Q190 171 343 12Z" fill="#adcdfb" />
-                <path d="M37 171L343 12" stroke="currentColor" stroke-dasharray="4 4" />
-                <path
-                  id="curve"
-                  d="M37 171Q190 171 343 12"
-                  stroke="#134ab5"
-                  fill="none"
-                  stroke-width="2.5"
-                />
-                <circle id="share" r="5.4" cx="190" cy="131.25" fill="#c4522a" />
-                <g fill="currentColor" font-size="11">
-                  <text x="2" y="15">100%</text>
-                  <text x="7" y="95">50%</text>
-                  <text x="29" y="188">0%</text>
-                  <text x="190" y="188" text-anchor="middle">50%</text>
-                  <text x="344" y="188" text-anchor="end">100%</text>
-                  <text x="190" y="207" text-anchor="middle">Population, lowest to highest income</text>
-                </g>
-              </svg>
-              <div class="gini-label"
-                ><label for="exponent">Gini coefficient</label><output for="exponent">0.333</output></div
-              >
-              <input
-                id="exponent"
-                type="range"
-                min="1"
-                max="5"
-                step=".05"
-                value="2"
-                aria-describedby="giniResult"
-              />
-              <p id="giniResult" class="">The lower half receives 25% of all income.</p
-              ><small>Illustrative model · L(x) = x<sup id="power">2</sup></small></div
-            ></div
-          ><div class="copy"
-            ><p
-              >Line everyone up from the lowest income to the highest. Walk along that line and keep a
-              running total of how much money the people you’ve passed earn. Plotting their share of all
-              income gives you the Lorenz curve.</p
-            ><p
-              >The diagonal shows what would happen if everyone earned the same amount. In my calculus
-              paper, I used the area between the two lines to measure inequality.</p
-            ><p
-              >The example uses a simplified distribution. Move the slider to see how the gap changes.</p
-            ></div
-          ></div
-        ><div class="related"
-          ><span>Related work</span><a href="/policy/past/" class="inline">Stuck in the Past</a></div
-        ></article
-      ></main
-    ><footer
-      ><a href="/">Henry Eckersley</a
-      ><div
-        ><a href="https://www.linkedin.com/in/henry-eckersley/" class="" target="_blank" rel="noopener"
+            <div class="gini-label">
+              <label for="exponent">Gini coefficient</label><output for="exponent">0.333</output>
+            </div>
+            <input
+              aria-describedby="giniResult"
+              id="exponent"
+              max="5"
+              min="1"
+              step=".05"
+              type="range"
+              value="2"
+            />
+            <p class="" id="giniResult">The lower half receives 25% of all income.</p>
+            <small>Illustrative model · L(x) = x<sup id="power">2</sup></small>
+          </div>
+        </div>
+        <p>The example uses a simplified distribution. Move the slider to see how the gap changes.</p>
+        <p>
+          For the curve above, the Gini coefficient equals twice the area between the diagonal and the
+          curve. With L(x) = x<sup>a</sup>, integrating from zero to one gives G = (a − 1) / (a + 1).
+        </p>
+        <div class="related">
+          <div class="eyebrow">Related research</div>
+          <a class="inline" href="/policy/past/">Stuck in the Past</a>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a href="/">Henry Eckersley</a>
+      <div>
+        <a class="" href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank"
           >LinkedIn</a
-        ><a href="https://github.com/henryeckersley" class="" target="_blank" rel="noopener">GitHub</a></div
-      ><a href="/">Home</a></footer
-    ></body
-  ></html
->
+        ><a class="" href="https://github.com/henryeckersley" rel="noopener" target="_blank">GitHub</a>
+      </div>
+      <a href="/">Home</a>
+    </footer>
+  </body>
+</html>

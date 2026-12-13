@@ -71,12 +71,97 @@
       continue;
     block(x, y, r, 4 + random() ** 2 * (i < 280 ? 69 : 21));
   }
+  // Camera settles from a high aerial view. The same projection governs the
+  // towers, route overlays and street plane, including during a change of focus.
+  const flight = document.querySelector("#flight"),
+    trail = flight.getContext("2d");
+  const markers = [...document.querySelectorAll(".pin")];
+  const ink = ["#ffc563", "#b5acff", "#94d9ff", "#79f8cc"];
+  const bearings = [
+    [-0.17, 0.07],
+    [0.15, -0.06],
+    [0.09, 0.04],
+    [-0.12, -0.085],
+  ];
+  const stops = [
+    [837, 355, 205],
+    [885, 453, 100],
+    [846, 499, 137],
+    [818, 543, 83],
+  ];
+  let active = -1,
+    approach = stopped ? 1 : 0,
+    turn = 0,
+    pitchBias = 0,
+    focus = 0,
+    streak = 0,
+    horizon = [],
+    origins = [],
+    mapToScreen;
+  function transit() {
+    trail.clearRect(0, 0, w, h);
+    if (!origins.length || !mapToScreen || (mobile && active < 0)) return;
+    trail.save();
+    for (let n = 0; n < 4; n++) {
+      if (active !== -1 && active !== n) continue;
+      const [endX, endY] = origins[n],
+        [tx, ty] = horizon[n];
+      const alpha = active === n ? 1 : 0.32;
+      trail.globalAlpha = alpha * approach;
+      trail.strokeStyle = ink[n];
+      trail.lineWidth = active === n ? 1.55 : 0.8;
+      const points = [
+        [tx, ty],
+        [tx - 28, ty - 36],
+        [endX - 16, endY],
+        [endX, endY],
+      ];
+      const at = (t) =>
+        [0, 1].map((k) =>
+          points.reduce((sum, p, i) => sum + p[k] * [1, 3, 3, 1][i] * t ** i * (1 - t) ** (3 - i), 0),
+        );
+      trail.beginPath();
+      trail.moveTo(tx, ty);
+      trail.bezierCurveTo(...points[1], ...points[2], endX, endY);
+      trail.stroke();
+      const u = (clock * 0.00036 + 0.24 * n) % 1;
+      const [a, b] = at(u);
+      trail.drawImage(glow, a - 6, b - 6, 12, 12);
+      if (active !== n) continue;
+      // Curved paths from street level to the selected rooftop.
+      for (let j = 0; j < 9; j++) {
+        const target = stops[n],
+          theta = j * 2.4 + n,
+          rad = 170 + 50 * (j % 4);
+        const point = (t) =>
+          mapToScreen(
+            target[0] + Math.cos(theta) * rad * (1 - t),
+            target[1] + Math.sin(theta) * rad * (1 - t),
+            target[2] * t + Math.sin(Math.PI * t) * (70 + 16 * (j % 3)),
+          );
+        const head = Math.min(1, streak * 1.9 - j * 0.072),
+          tail = Math.max(0, (streak - 1) * 1.4);
+        if (head < 0 || tail >= 1) continue;
+        trail.lineWidth = 0.85;
+        trail.globalAlpha = 0.45;
+        trail.beginPath();
+        for (let i = 0; i <= 30; i++) trail.lineTo(...point(tail + ((head - tail) * i) / 30));
+        trail.stroke();
+        const [x, y] = point(head);
+        trail.globalAlpha = 0.95;
+        trail.drawImage(glow, x - 6, y - 6, 12, 12);
+      }
+    }
+    trail.restore();
+  }
   function render() {
-    const s = mobile ? Math.max(w / 850, h / 535) : Math.max(w / 1040, h / 548);
-    const theta = -0.37 + angle[0] * 0.055,
+    const q = (1 - approach) ** 3;
+    const s =
+      (mobile ? Math.max(w / 850, h / 535) : Math.max(w / 1040, h / 548)) * (1 - q * 0.38 + focus * 0.083);
+    const theta = -0.37 + angle[0] * 0.16 + q * 0.57 + turn,
       co = Math.cos(theta),
       si = Math.sin(theta);
-    const pitch = 0.85 + angle[1] * 0.026,
+    const pitch = 0.85 + angle[1] * 0.074 - q * 0.59 + pitchBias,
       cos = Math.cos(pitch),
       sin = Math.sin(pitch);
     const cx = mobile ? w * 0.79 : w * 0.627,
@@ -113,6 +198,8 @@
         scale = s / (1 - k * (sin * b + cos * z));
       return [cx + scale * (co * u - si * v + X), cy + scale * (cos * b - sin * z)];
     }
+    mapToScreen = project;
+    horizon = stops.map((s) => project(...s));
     ctx.clearRect(0, 0, w, h);
     function paint(vertices, fill, edge) {
       ctx.beginPath();
@@ -249,6 +336,14 @@
     sky.width = w * d;
     sky.height = h * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
+    flight.width = w * d;
+    flight.height = h * d;
+    trail.setTransform(d, 0, 0, d, 0, 0);
+    const bounds = scene.getBoundingClientRect();
+    origins = markers.map((el) => {
+      const r = el.querySelector(".beacon").getBoundingClientRect();
+      return [r.left + r.width / 2 - bounds.left, r.top + r.height / 2 - bounds.top];
+    });
     render();
   }
   const glow = document.createElement("canvas");
@@ -307,33 +402,77 @@
     if (stopped || document.hidden) return;
     frame = requestAnimationFrame(loop);
     if (now - last < 32) return;
-    clock += Math.min(60, now - last);
+    const delta = Math.min(85, now - last);
+    clock += delta;
+    if (approach < 1) {
+      approach = Math.min(1, approach + delta / 2100);
+      dirty = true;
+    }
+    const [x, y] = bearings[active] || [0, 0];
+    if (active >= 0) streak += delta / 1250;
+    if (
+      Math.abs(x - turn) > 0.001 ||
+      Math.abs(y - pitchBias) > 0.001 ||
+      Math.abs(focus - Number(active >= 0)) > 0.001
+    ) {
+      const k = 1 - Math.exp(-delta / 265);
+      turn += (x - turn) * k;
+      pitchBias += (y - pitchBias) * k;
+      focus += (Number(active >= 0) - focus) * k;
+      dirty = true;
+    }
     last = now;
     lights();
-    if (!dirty) return;
+    if (!dirty) {
+      transit();
+      return;
+    }
     dirty = false;
     for (let i = 0; i < 2; i++) {
       angle[i] += (aim[i] - angle[i]) * 0.12;
       if (Math.abs(aim[i] - angle[i]) > 0.003) dirty = true;
     }
     render();
+    transit();
   }
   function play(value) {
     cancelAnimationFrame(frame);
     stopped = !value;
     pause.querySelector("span").textContent = stopped ? "Play motion" : "Pause motion";
     pause.classList.toggle("off", stopped);
+    if (stopped) {
+      approach = 1;
+      active = -1;
+      focus = turn = pitchBias = 0;
+      render();
+      trail.clearRect(0, 0, w, h);
+    }
     if (!stopped) frame = requestAnimationFrame(loop);
   }
-  document.querySelectorAll(".pin").forEach((pin, i) => {
-    pin.onpointerenter = () => {
-      if (!stopped && !mobile) {
-        scene.style.transformOrigin = ["58% 30%", "73% 52%", "58% 75%"][i];
-        scene.classList.add("closer");
+  markers.forEach((pin, i) => {
+    function track() {
+      if (!stopped && active !== i) {
+        active = i;
+        streak = 0;
+        dirty = true;
       }
-    };
-    pin.onpointerleave = () => scene.classList.remove("closer");
+    }
+    function release() {
+      if (active === i) {
+        active = -1;
+        dirty = true;
+      }
+    }
+    pin.onpointerenter = pin.onfocus = track;
+    pin.onpointerleave = pin.onblur = release;
+    pin.addEventListener("click", () => {
+      if (!stopped) {
+        const r = pin.querySelector(".beacon").getBoundingClientRect();
+        document.documentElement.style.setProperty("--target", r.left + "px " + r.top + "px");
+      }
+    });
   });
+  document.fonts.ready.then(resize);
   window.addEventListener("pointermove", (e) => {
     if (stopped || mobile || e.pointerType !== "mouse") return;
     aim = [e.clientX / w - 0.5, e.clientY / h - 0.5];

@@ -1,38 +1,36 @@
 <!doctype html>
-<html lang="en"
-  ><head
-    ><meta charset="utf-8" /><meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Henry Eckersley — Atlanta, Georgia</title
-    ><meta
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport" />
+    <title>Henry Eckersley — Atlanta, Georgia</title>
+    <meta
+      content="Public policy, economics, journalism and civic software by Henry Eckersley in Atlanta, Georgia."
       name="description"
-      content="Public policy, economics, journalism and civic software by Henry Eckersley in Atlanta, Georgia." /><link
-      rel="canonical"
-      href="https://henryeckersley.github.io/" /><meta name="theme-color" content="#060f20" /><meta
-      property="og:type"
-      content="website" /><meta property="og:title" content="Henry Eckersley — Atlanta, Georgia" /><meta
-      property="og:url"
-      content="https://henryeckersley.github.io/" /><meta
+    />
+    <link href="https://henryeckersley.github.io/" rel="canonical" />
+    <meta content="#060f20" name="theme-color" />
+    <meta content="website" property="og:type" />
+    <meta content="Henry Eckersley — Atlanta, Georgia" property="og:title" />
+    <meta content="https://henryeckersley.github.io/" property="og:url" />
+    <meta
+      content="Public policy, economics, journalism and civic software by Henry Eckersley in Atlanta, Georgia."
       property="og:description"
-      content="Public policy, economics, journalism and civic software by Henry Eckersley in Atlanta, Georgia." /><meta
-      property="og:image"
-      content="https://henryeckersley.github.io/media/atlanta.webp" /><meta
-      name="twitter:card"
-      content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" /><link
-      rel="icon"
-      href="/mark.svg"
-      type="image/svg+xml" /><link rel="apple-touch-icon" href="/media/touch.png" />
-    <link rel="preload" href="/media/hanken.woff2" as="font" type="font/woff2" crossorigin /><link
-      rel="stylesheet"
-      href="/css/style.css?v=atl" /><script defer src="/js/script.js?v=atl"></script
-    ><script>
+    />
+    <meta content="https://henryeckersley.github.io/media/atlanta.webp" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/mark.svg" rel="icon" type="image/svg+xml" />
+    <link href="/media/touch.png" rel="apple-touch-icon" />
+    <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
+    <link href="/css/style.css?v=7" rel="stylesheet" />
+    <script defer="" src="/js/script.js?v=7"></script>
+    <script>
       const routes = {
         work: "/policy/",
         projects: "/policy/",
-        index: "/publications/",
-        archive: "/publications/",
+        index: "/journalism/#archive",
+        archive: "/journalism/#archive",
         writing: "/journalism/",
         film: "/journalism/film/",
         flock: "/journalism/flock/",
@@ -40,8 +38,8 @@
         "entry-journalism/flock": "/journalism/flock/",
         "entry-journalism": "/journalism/",
         "entry-research": "/policy/research/",
-        "entry-legicycle": "/policy/legicycle/",
-        "entry-civic": "/policy/civic/",
+        "entry-legicycle": "/policy/",
+        "entry-civic": "/policy/#midtown",
         "entry-film": "/journalism/film/",
         about: "/about/",
         resume: "/about/",
@@ -54,8 +52,8 @@
         research: "/policy/research/",
         judgment: "/policy/judgment/",
         "no-show": "/policy/no-show/",
-        legicycle: "/policy/legicycle/",
-        civic: "/policy/civic/",
+        legicycle: "/policy/",
+        civic: "/policy/#midtown",
         syntax: "/technology/#syntax",
         firstvote: "/technology/#firstvote",
         optics: "/technology/#optics",
@@ -65,100 +63,111 @@
         if (Object.hasOwn(routes, k)) location.replace(routes[k]);
       };
       follow();
-      addEventListener("hashchange", follow);</script
-    ><script defer src="/js/atlanta.js"></script
-  ></head>
-  <body class="home"
-    ><a href="#main" class="skip">Skip to content</a
-    ><header
-      ><a href="/" class="logo" aria-label="Henry Eckersley, home"><span>he</span><b>.</b></a
-      ><div class="local">Atlanta, GA <time id="clock"></time></div
-      ><nav aria-label="Main"
-        ><a href="/publications/">Publications</a><a href="/about/">About</a
-        ><a href="https://www.linkedin.com/in/henry-eckersley/" class="" target="_blank" rel="noopener"
+      addEventListener("hashchange", follow);
+    </script>
+    <script defer="" src="/js/atlanta.js?v=7"></script>
+  </head>
+  <body class="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a aria-label="Henry Eckersley, home" class="logo" href="/"><span>he</span><b>.</b></a>
+      <div class="local">Atlanta, GA <time id="clock"></time></div>
+      <nav aria-label="Main">
+        <a href="/about/">About</a
+        ><a class="" href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank"
           >LinkedIn</a
-        ></nav
-      ></header
-    ><main id="main" tabindex="-1"
-      ><div class="scene" aria-hidden="true"
-        ><div class="plane"
-          ><img src="/media/atlanta.webp" alt="" fetchpriority="high" /><canvas
+        >
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <div aria-hidden="true" class="scene">
+        <div class="plane">
+          <img alt="" fetchpriority="high" height="1575" src="/media/atlanta.webp" width="2450" /><canvas
+            height="1157"
             id="traffic"
             width="1800"
-            height="1157"
-          ></canvas></div
-        ><canvas id="skyline"></canvas
-      ></div>
-      <div class="intro"
-        ><h1>Henry<br /><em>Eckersley</em></h1
-        ><p
-          >I’m an Atlanta student interested in public policy and economics. I’ve helped over 200 students
-          register to vote and reported on how the city tracks cars.</p
-        ></div
-      >
-      <nav class="places" aria-label="Explore my work"
-        ><a href="/policy/" class="pin policypin"
+          ></canvas>
+        </div>
+        <canvas id="skyline"></canvas><canvas id="flight"></canvas>
+      </div>
+      <div class="intro">
+        <h1 aria-label="Henry Eckersley">Henry<br /><em>Eckersley</em></h1>
+        <p>
+          I’m an Atlanta student interested in public policy and economics. I lead outreach and operations
+          at <a href="/policy/">LegiCycle</a> and run the multimedia desk at
+          <a href="/journalism/">The Southerner</a>.
+        </p>
+      </div>
+      <nav aria-label="Explore my work" class="places">
+        <a class="pin policypin" href="/policy/"
           ><span class="beacon"></span
           ><span class="pintext"
-            ><strong>Policy &amp; economics</strong><small>Research and civic work</small></span
+            ><strong>Civic work</strong><small>LegiCycle &amp; Midtown Votes</small></span
           ></a
-        ><a href="/journalism/" class="pin journalismpin"
+        ><a class="pin researchpin" href="/research/"
           ><span class="beacon"></span
           ><span class="pintext"
-            ><strong>Journalism</strong><small>Reporting, audio and film</small></span
+            ><strong>Research</strong><small>Policy, economics &amp; AI</small></span
           ></a
-        ><a href="/technology/" class="pin technologypin"
+        ><a class="pin journalismpin" href="/journalism/"
+          ><span class="beacon"></span
+          ><span class="pintext"
+            ><strong>Journalism</strong><small>Reporting, audio &amp; film</small></span
+          ></a
+        ><a class="pin technologypin" href="/technology/"
           ><span class="beacon"></span
           ><span class="pintext"><strong>Technology</strong><small>Software projects</small></span></a
-        ></nav
-      >
-      <div class="mapfoot"
-        ><button id="credits" aria-haspopup="dialog"
-          >Atlanta, Georgia <span>33°45′ N &nbsp; 84°23′ W</span></button
-        ><button id="motion" hidden
-          ><svg
+        >
+      </nav>
+      <div class="mapfoot">
+        <button aria-haspopup="dialog" id="credits">
+          Atlanta, Georgia <span>33°45′ N   84°23′ W</span></button
+        ><button hidden="" id="motion">
+          <svg
+            aria-hidden="true"
             class="ic"
-            viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linejoin="round"
             stroke-linecap="round"
-            aria-hidden="true"
+            stroke-linejoin="round"
+            stroke-width="1.65"
+            viewBox="0 0 24 24"
           >
-            <rect x="14" y="3" width="5" height="18" rx="1" />
-            <rect x="5" y="3" width="5" height="18" rx="1" />
+            <rect height="18" rx="1" width="5" x="14" y="3"></rect>
+            <rect height="18" rx="1" width="5" x="5" y="3"></rect>
           </svg>
-          <span>Pause motion</span></button
-        ></div
-      >
-      <dialog aria-labelledby="maptitle"
-        ><button class="close" aria-label="Close"
-          ><svg
+          <span>Pause motion</span>
+        </button>
+      </div>
+      <dialog aria-labelledby="maptitle">
+        <button aria-label="Close" class="close">
+          <svg
+            aria-hidden="true"
             class="ic"
-            viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linejoin="round"
             stroke-linecap="round"
-            aria-hidden="true"
+            stroke-linejoin="round"
+            stroke-width="1.65"
+            viewBox="0 0 24 24"
           >
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg> </button
-        ><h2 id="maptitle">Atlanta, Georgia</h2
-        ><p
-          >This map follows the streets of Fulton and DeKalb counties. The skyline and traffic are
-          illustrations. The lights lead to different parts of my work.</p
-        ><a
-          href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html"
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+        <h2 id="maptitle">Atlanta, Georgia</h2>
+        <p>
+          This map follows the streets of Fulton and DeKalb counties. The skyline and traffic are
+          illustrations. The lights lead to different parts of my work.
+        </p>
+        <a
           class="inline"
-          target="_blank"
+          href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html"
           rel="noopener"
+          target="_blank"
           >Street data from the U.S. Census Bureau, 2024</a
-        ></dialog
-      ></main
-    ></body
-  ></html
->
+        >
+      </dialog>
+    </main>
+  </body>
+</html>

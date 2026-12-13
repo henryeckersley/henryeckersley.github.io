@@ -61,14 +61,23 @@ switchFigure(document.querySelectorAll("#voters button"), (large) => {
     ? "As each group grows, majority accuracy approaches 100% in A and 1.77% in B."
     : "Each person has a 50.1% chance of getting the answer right in either model.";
 });
-switchFigure(document.querySelectorAll("#example button"), (loop) => {
-  $("#syntax .sample p").textContent = loop
-    ? "“For each i in range ten print i”"
-    : "“Def square x, return x times x”";
-  $("#syntax code").textContent = loop
-    ? "for i in range(10):\n    print(i)"
-    : "def square(x):\n    return x * x";
-});
+if ($("#winner")) {
+  $(".pick").hidden = false;
+  switchFigure(document.querySelectorAll("#winner button"), (index) => {
+    const x = "ABCDEF"[index],
+      loses = "ABD".includes(x);
+    $("#conflict").textContent =
+      "With " +
+      x +
+      " elected, voter " +
+      (loses ? 7 : 8) +
+      " would prefer to stay home. They rank " +
+      (loses ? "C, E and F" : "A and B") +
+      " above " +
+      x +
+      ".";
+  });
+}
 function indexPublications(container) {
   const search = $("input", container),
     [format, year] = container.querySelectorAll("select");
@@ -81,7 +90,19 @@ function indexPublications(container) {
     el,
     words: normalize(Array.from(el.firstElementChild.children, (c) => c.textContent).join(" ")),
   }));
+  const more = document.createElement("button");
+  more.className = "more";
+  container.appendChild(more);
+  let expanded = false;
+  more.onclick = () => {
+    expanded = true;
+    apply();
+    entries[5].el.querySelector("a").focus({ preventScroll: true });
+  };
   const apply = () => {
+    const limited = !(search.value || format.value || year.value || expanded);
+    more.hidden = !limited;
+    more.textContent = "Show all " + entries.length + " stories";
     const terms = normalize(search.value).split(/\s+/);
     let shown = 0;
     entries.forEach(({ el, words }) => {
@@ -90,11 +111,11 @@ function indexPublications(container) {
         (!format.value || medium === format.value) &&
         (!year.value || published === year.value) &&
         terms.every((term) => words.includes(term));
-      el.hidden = !visible;
+      el.hidden = !visible || (limited && shown >= 5);
       shown += Number(visible);
     });
     $("#empty").hidden = shown > 0;
-    $("#total").textContent = shown === 1 ? "1 entry" : shown + " entries";
+    $("#total").textContent = shown === 1 ? "1 story" : shown + " stories";
     $("#reset").hidden = !(search.value || format.value || year.value);
   };
   $(".filters").hidden = false;
@@ -113,7 +134,7 @@ if ($("#archive")) indexPublications($("#archive"));
 if ($(".zoom") && window.HTMLDialogElement) {
   const modal = document.createElement("dialog");
   modal.className = "zoomed";
-  modal.setAttribute("aria-label", "Enlarged photograph");
+  modal.setAttribute("aria-label", "Enlarged view");
   modal.innerHTML =
     '<button type="button" autofocus>Close</button><figure><img alt=""><figcaption></figcaption></figure>';
   document.body.append(modal);
@@ -125,8 +146,87 @@ if ($(".zoom") && window.HTMLDialogElement) {
     $("img", modal).alt = $("img", link).alt;
     $("figcaption", modal).textContent = $("figcaption", link.closest("figure")).textContent;
     modal.showModal();
+    modal.scrollTo(0, 0);
   });
   modal.onclick = (event) => {
     if (event.target === modal || event.target.closest("button")) modal.close();
   };
+}
+// Progressively enhance a static gallery and the reflowable paper.
+if ($(".gallery")) {
+  const controls = $(".gallerynav"),
+    slides = [...document.querySelectorAll(".gallery figure")];
+  function pick(i) {
+    slides.forEach((s, n) => (s.hidden = i !== n));
+  }
+  switchFigure(controls.querySelectorAll("button"), pick);
+  pick(0);
+  controls.hidden = false;
+}
+if ($(".pages")) {
+  const pane = $(".pages"),
+    text = $(".manuscript"),
+    modes = $(".modes"),
+    header = $(".readerbar"),
+    count = Number(pane.dataset.count);
+  const [prev, next] = pane.querySelectorAll("button");
+  const caption = $("h1").textContent;
+  let current = 1;
+  function align() {
+    if (header.getBoundingClientRect().top <= 1) {
+      const start =
+        header.previousElementSibling.getBoundingClientRect().bottom +
+        parseFloat(getComputedStyle(header).marginTop);
+      if (start < -1) window.scrollBy({ top: start, behavior: "instant" });
+    }
+  }
+  function show(n) {
+    align();
+    current = Math.max(1, Math.min(count, n));
+    const file = "/media/pages/" + pane.dataset.document + "-" + current + ".webp";
+    $("a", pane).href = file;
+    $("img", pane).src = file;
+    $("img", pane).alt = "Page " + current;
+    $("figcaption", pane).textContent = caption + " · Page " + current;
+    $("output", pane).value = current + " / " + count;
+    prev.disabled = current === 1;
+    next.disabled = current === count;
+    const sheet = $("figure", pane);
+    sheet.classList.remove("active");
+    requestAnimationFrame(() => sheet.classList.add("active"));
+  }
+  switchFigure(modes.querySelectorAll("button"), (i) => {
+    align();
+    pane.hidden = !i;
+    text.hidden = !!i;
+  });
+  modes.hidden = false;
+  prev.onclick = () => show(current - 1);
+  next.onclick = () => show(current + 1);
+  pane.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      show(current + (e.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
+  let x = 0,
+    y = 0;
+  pane.addEventListener(
+    "touchstart",
+    (e) => {
+      x = e.touches[0].clientX;
+      y = e.touches[0].clientY;
+    },
+    { passive: true },
+  );
+  pane.addEventListener(
+    "touchend",
+    (e) => {
+      if (e.touches.length || window.visualViewport?.scale > 1) return;
+      const dx = e.changedTouches[0].clientX - x,
+        dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) show(current + Math.sign(-dx));
+    },
+    { passive: true },
+  );
 }

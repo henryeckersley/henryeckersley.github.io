@@ -1,247 +1,183 @@
 <!doctype html>
-<html lang="en"
-  ><head
-    ><meta charset="utf-8" /><meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Policy &amp; economics — Henry Eckersley</title
-    ><meta
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport" />
+    <title>Civic work — Henry Eckersley</title>
+    <meta
+      content="Outreach and operations at LegiCycle and voter registration at Midtown High School."
       name="description"
-      content="Six research papers, an income inequality model and civic work in Atlanta." /><link
-      rel="canonical"
-      href="https://henryeckersley.github.io/policy/" /><meta name="theme-color" content="#eef5fb" /><meta
-      property="og:type"
-      content="website" /><meta
-      property="og:title"
-      content="Policy &amp; economics — Henry Eckersley" /><meta
-      property="og:url"
-      content="https://henryeckersley.github.io/policy/" /><meta
+    />
+    <link href="https://henryeckersley.github.io/policy/" rel="canonical" />
+    <meta content="Civic work — Henry Eckersley" property="og:title" />
+    <meta
+      content="Outreach and operations at LegiCycle and voter registration at Midtown High School."
       property="og:description"
-      content="Six research papers, an income inequality model and civic work in Atlanta." /><meta
-      property="og:image"
-      content="https://henryeckersley.github.io/media/capitol.webp" /><meta
-      name="twitter:card"
-      content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" /><link
-      rel="icon"
-      href="/mark.svg"
-      type="image/svg+xml" /><link rel="apple-touch-icon" href="/media/touch.png" />
-    <link rel="preload" href="/media/hanken.woff2" as="font" type="font/woff2" crossorigin /><link
-      rel="stylesheet"
-      href="/css/style.css?v=atl" /><script defer src="/js/script.js?v=atl"></script
-  ></head>
-  <body class="policy"
-    ><a href="#main" class="skip">Skip to content</a
-    ><header
-      ><a href="/" class="logo" aria-label="Henry Eckersley, home"><span>he</span><b>.</b></a
-      ><a class="wordmark" href="/" tabindex="-1">Henry Eckersley</a
-      ><nav aria-label="Main"
-        ><a href="/policy/" aria-current="page">Policy &amp; economics</a
+    />
+    <meta content="https://henryeckersley.github.io/media/hero-sunrise.jpg" property="og:image" />
+    <meta content="https://henryeckersley.github.io/policy/" property="og:url" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="/favicon.ico" rel="icon" />
+    <link href="/mark.svg" rel="icon" type="image/svg+xml" />
+    <link href="/media/touch.png" rel="apple-touch-icon" />
+    <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
+    <link href="/css/style.css?v=7" rel="stylesheet" />
+    <script defer="" src="/js/script.js?v=7"></script>
+    <script>
+      function followSection() {
+        if (location.hash === "#papers") location.replace("/research/");
+        else if (location.hash === "#local") location.replace("#midtown");
+      }
+      followSection();
+      addEventListener("hashchange", followSection);
+    </script>
+  </head>
+  <body class="policy civic">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a aria-label="Henry Eckersley, home" class="logo" href="/"><span>he</span><b>.</b></a
+      ><a class="wordmark" href="/" tabindex="-1">Henry Eckersley</a>
+      <nav aria-label="Main">
+        <a aria-current="page" href="/policy/">Civic work</a><a href="/research/">Research</a
         ><a href="/journalism/">Journalism</a><a href="/technology/">Technology</a
-        ><a href="/publications/">Publications</a><a href="/about/">About</a></nav
-      ></header
-    ><main id="main" tabindex="-1"
-      ><div class="policyhero">
-        <div class="purpose"
-          ><h1>Policy &amp;<br /><em>economics</em></h1
-          ><p
-            >I study how people make collective decisions, from the way a city runs an election to the way a
-            country distributes income.</p
-          ><p
-            >At Midtown Votes, I helped students register for their first election. As a reporter, I
-            followed how Fulton County runs early voting.</p
-          ><a href="#papers" class="primary">Research papers</a
-          ><a class="inline" href="#local">Civic work</a></div
-        >
-        <section class="simulation" aria-label="Interactive income distribution"
-          ><h2>Who earns the income?</h2
-          ><p
-            >If 100 people earned $100 between them, the 50 lowest earners would take home a combined
-            <strong id="amount">$25.00</strong>.</p
-          ><div class="lorenz">
-            <svg
-              viewBox="0 0 360 211"
-              role="img"
-              aria-label="Income share against population share. The solid curve represents income distribution and the diagonal shows equality."
-            >
-              <path
-                d="M37 12V171H343 M37 91.5H343 M190 12V171"
-                fill="none"
-                stroke="currentColor"
-                opacity=".35"
-              />
-              <path id="area" d="M37 171Q190 171 343 12Z" fill="#adcdfb" />
-              <path d="M37 171L343 12" stroke="currentColor" stroke-dasharray="4 4" />
-              <path id="curve" d="M37 171Q190 171 343 12" stroke="#134ab5" fill="none" stroke-width="2.5" />
-              <circle id="share" r="5.4" cx="190" cy="131.25" fill="#c4522a" />
-              <g fill="currentColor" font-size="11">
-                <text x="2" y="15">100%</text>
-                <text x="7" y="95">50%</text>
-                <text x="29" y="188">0%</text>
-                <text x="190" y="188" text-anchor="middle">50%</text>
-                <text x="344" y="188" text-anchor="end">100%</text>
-                <text x="190" y="207" text-anchor="middle">Population, lowest to highest income</text>
-              </g>
-            </svg>
-            <div class="gini-label"
-              ><label for="exponent">Gini coefficient</label><output for="exponent">0.333</output></div
-            >
-            <input
-              id="exponent"
-              type="range"
-              min="1"
-              max="5"
-              step=".05"
-              value="2"
-              aria-describedby="giniResult"
-            />
-            <p id="giniResult" class="sr">The lower half receives 25% of all income.</p
-            ><small
-              ><span
-                >Move the slider to change inequality. <a href="/policy/gini/">How the curve works</a></span
-              ></small
-            ></div
-          ></section
-        ></div
-      >
-      <section class="shelf" id="papers"
-        ><h2>Research papers</h2
-        ><ul class="papers"
-          ><li
-            ><a href="/policy/past/"
-              ><div
-                ><h3>Stuck in the Past</h3
-                ><p>Why does the United States trail its G7 peers on sustainable development?</p></div
-              ><span>Curieux Academic Journal · December 2025</span
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></li
-          ><li
-            ><a href="/policy/gini/"
-              ><div
-                ><h3>The Gini Coefficient and the Lorenz Curve</h3
-                ><p>How much of a country’s income goes to the bottom half of earners?</p></div
-              ><span>Calculus paper · May 2026</span
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></li
-          ><li
-            ><a href="/policy/fentanyl/"
-              ><div
-                ><h3>A Political Analysis of the United States’ Fentanyl Crisis</h3
-                ><p>What could policymakers do to prevent another fentanyl death?</p></div
-              ><span>Policy analysis · April 2025</span
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></li
-          ><li
-            ><a href="/policy/research/"
-              ><div
-                ><h3>Cued to Conform</h3
-                ><p>Does telling an AI your politics change the answers you get?</p></div
-              ><span>Working manuscript · June 2026</span
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></li
-          ><li
-            ><a href="/policy/judgment/"
-              ><div
-                ><h3>Finite-Order Blindness in Collective Judgment</h3
-                ><p>If you know how often each person is right, can you trust the majority?</p></div
-              ><span>Research note · December 2026</span
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></li
-          ><li
-            ><a href="/policy/no-show/"
-              ><div
-                ><h3>An Eight-Voter Bound and a Quantitative No-Show Inequality</h3
-                ><p>Can showing up to vote leave you worse off?</p></div
-              ><span>Research note · December 2026 · Awaiting expert review</span
-              ><svg
-                class="ic"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg> </a></li></ul
-      ></section>
-      <section class="shelf" id="local"
-        ><h2>Civic work</h2
-        ><div class="features">
-          <a href="/policy/civic/"
+        ><a href="/about/">About</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="sun" id="legicycle">
+        <img
+          alt="U.S. Capitol at sunrise, courtesy of LegiCycle"
+          fetchpriority="high"
+          height="1350"
+          src="/media/hero-sunrise.jpg"
+          width="2400"
+        />
+        <div>
+          <p class="eyebrow">Civic work   /   Legislative technology</p>
+          <h1>LegiCycle</h1>
+          <p>
+            I lead outreach and operations at LegiCycle. We build software for people who track, research
+            and draft legislation.
+          </p>
+          <nav><a href="#inside">My role</a><a href="#midtown">Midtown Votes</a></nav>
+        </div>
+      </section>
+      <section class="reading" id="inside">
+        <h2>Following a bill</h2>
+        <p>
+          A bill can change between the time a policy team flags it and the day it goes to a vote. When I
+          walk someone through LegiCycle, we can follow those changes, look up the votes and open the
+          sources behind a research memo.
+        </p>
+        <p>
+          I lead a team of three. I’ve contacted nearly 600 prospective users and built the system we use to
+          track conversations and follow up. After demos, I take requests back to our developers.
+        </p>
+        <a class="action" href="https://legicycle.ai/" rel="noopener" target="_blank">Visit LegiCycle</a>
+      </section>
+      <div aria-label="LegiCycle product views" class="gallery" role="group">
+        <div class="gallerynav" hidden="">
+          <button aria-pressed="true">Bill history</button><button aria-pressed="false">Votes</button
+          ><button aria-pressed="false">Research</button>
+        </div>
+        <figure>
+          <a class="zoom" href="/media/ux-lifecycle-board.jpg"
             ><img
-              src="/media/ethics.webp"
-              alt="Midtown students discussing an Ethics Bowl case"
+              alt="LegiCycle interface showing bill history"
+              height="1620"
               loading="lazy"
-            /><h3>Midtown Votes &amp; Ethics Bowl</h3
-            ><p
-              >I led a six-person registration team and helped more than 200 students register to vote.</p
-            ></a
+              src="/media/ux-lifecycle-board.jpg"
+              width="2880"
+          /></a>
+          <figcaption>
+            See where a bill stands and which steps it has passed. Image courtesy of LegiCycle.
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="/media/ux-bill-reps.jpg"
+            ><img
+              alt="LegiCycle interface showing votes"
+              height="1620"
+              loading="lazy"
+              src="/media/ux-bill-reps.jpg"
+              width="2880"
+          /></a>
+          <figcaption>
+            See how individual legislators voted in each chamber. Image courtesy of LegiCycle.
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="/media/ux-research.jpg"
+            ><img
+              alt="LegiCycle interface showing research"
+              height="1620"
+              loading="lazy"
+              src="/media/ux-research.jpg"
+              width="2880"
+          /></a>
+          <figcaption>
+            Follow a policy question back to the legislation it cites. Image courtesy of LegiCycle.
+          </figcaption>
+        </figure>
+      </div>
+      <section class="reading division" id="midtown">
+        <p class="eyebrow">Voter registration   /   Atlanta</p>
+        <h2>Midtown Votes</h2>
+        <p>
+          At my high school, I led a six-person team and built the site for our nonpartisan voter
+          registration club. We helped more than 200 students register, about 91% of those eligible.
+        </p>
+        <p>
+          Registration was the first step. Students also needed to check their status and figure out where
+          and when to vote. That’s the problem I picked up again in
+          <a class="inline" href="/technology/#firstvote">FirstVote Index</a>.
+        </p>
+        <div class="actions">
+          <a class="action" href="https://sites.google.com/view/midtownvotes" rel="noopener" target="_blank"
+            >Visit Midtown Votes</a
+          ><a
+            class="inline"
+            href="https://thesoutherneronline.com/101250/front-slideshow/fulton-county-facilitates-early-voting-ahead-of-election-day/"
+            rel="noopener"
+            target="_blank"
+            >My early voting report</a
           >
-          <a href="/policy/legicycle/"
-            ><img src="/media/capitol.webp" alt="The Capitol at night" loading="lazy" /><h3>LegiCycle</h3
-            ><p>I lead outreach and operations for a team building legislative tracking software.</p></a
-          >
-        </div></section
-      ></main
-    ><footer
-      ><a href="/">Henry Eckersley</a
-      ><div
-        ><a href="https://www.linkedin.com/in/henry-eckersley/" class="" target="_blank" rel="noopener"
+        </div>
+      </section>
+      <section class="reading division">
+        <h2>Ethics Bowl</h2>
+        <figure>
+          <a class="zoom" href="/media/ethics.webp"
+            ><img
+              alt="Midtown High School’s Ethics Bowl team"
+              height="1048"
+              loading="lazy"
+              src="/media/ethics.webp"
+              width="1559"
+          /></a>
+          <figcaption>Midtown Ethics Bowl · Henry Eckersley, The Southerner</figcaption>
+        </figure>
+        <p>
+          I led several cases on our five-person team. In 2026 we won the Georgia and Southeast titles and
+          placed 12th nationally.
+        </p>
+        <a
+          class="inline"
+          href="https://thesoutherneronline.com/103696/features/lifestyle/ethics-bowl-team-returns-to-nationals-places-12th/"
+          rel="noopener"
+          target="_blank"
+          >Read the competition coverage</a
+        >
+      </section>
+    </main>
+    <footer>
+      <a href="/">Henry Eckersley</a>
+      <div>
+        <a class="" href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank"
           >LinkedIn</a
-        ><a href="https://github.com/henryeckersley" class="" target="_blank" rel="noopener">GitHub</a></div
-      ><a href="/">Home</a></footer
-    ></body
-  ></html
->
+        ><a class="" href="https://github.com/henryeckersley" rel="noopener" target="_blank">GitHub</a>
+      </div>
+      <a href="/">Home</a>
+    </footer>
+  </body>
+</html>

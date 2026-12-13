@@ -2,18 +2,16 @@
 
 [henryeckersley.github.io](https://henryeckersley.github.io/)
 
-This is the static GitHub Pages branch. To preview it, run `python3 -m http.server 3000` from the repository root and visit http://localhost:3000. No build step is required.
+This branch is the complete static site. Serve the repository root with `python3 -m http.server 3000` and open http://localhost:3000. GitHub Pages serves these files directly.
 
-The publication list, project pages and study data are in `index.html`. `js/script.js` handles navigation, publication filtering, image previews and charts. The chart for Cued to Conform reads its values from the study table. The income distribution example uses L(x) = xᵃ and G = (a − 1)/(a + 1).
+- The Atlanta scene links to policy and economics, journalism and technology. Every section and paper has its own HTML document. The home page translates older fragment links to current URLs.
+- The income model uses the Lorenz curve L(x) = xᵃ, which gives G = (a − 1)/(a + 1). The chart in Cued to Conform uses Table 1 of the June 2026 working manuscript. The December voting notes appear as summaries.
+- The technology page samples one photograph through a shared camera for all four portrait modes. Reduced motion pauses both the portrait cycle and the Atlanta scene by default.
 
-The original contact, portfolio, résumé, vision and blog URLs lead to the closest current sections. GitHub Pages serves this branch directly.
+## Sources
 
-The cover has ten illustrated prints. Select a print to open it, or use the Work menu for a list. Each work page has a shareable fragment URL. The six studies are grouped under Research. The two December 2026 research notes are summaries of drafts. The site includes the author’s April 2025 fentanyl paper and revised version of Stuck in the Past. The journal publication remains separately credited.
+The street map and routes use [2024 U.S. Census Bureau TIGER/Line roads](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html) for Fulton and DeKalb counties. Buildings and traffic are illustrative.
 
-The cover, work list and project headings reuse the illustrations in `media/prints/`. The three portrait variants are SVG interpretations of artwork supplied by Henry. The site uses local assets, native motion and a reduced-motion fallback.
+Senior Sunrise and Ethics Bowl photographs by Henry Eckersley for The Southerner. Flock reporting by Henry Eckersley and Max Zelniker. Interview portrait from the Emily Bender story. Legislative platform and Capitol images courtesy of LegiCycle. Documentary still from Thinking in Threes.
 
-## Credits
-
-- Senior Sunrise and Ethics Bowl photography by Henry Eckersley for The Southerner. Midtown Green photograph by Greta Hawkins.
-- Flock reporting by Henry Eckersley and Max Zelniker. LegiCycle supplied its platform and Capitol imagery. Thinking in Threes is a documentary in progress.
-- Hanken Grotesk and Newsreader are self-hosted under the SIL Open Font License. Lucide interface icons and Simple Icons brand marks are embedded in the HTML. See the font and icon licenses in `media/`.
+EB Garamond, Hanken Grotesk and IBM Plex Mono are self-hosted. Interface glyphs use Lucide. The licenses are included in `media/`.

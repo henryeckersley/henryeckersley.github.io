@@ -1,0 +1,295 @@
+.studies {
+  --paper: #f3f4f4;
+  --color: #171e25;
+  --rule: #bbc1c7;
+  --link: #1244be;
+  --quiet: #48505a;
+}
+.study-head,
+.subjects,
+.mode,
+.biblio {
+  display: flex;
+  align-items: center;
+}
+.study-head {
+  justify-content: space-between;
+  margin-block: clamp(39px, 4.1vw, 81px) clamp(46px, 5.1vw, 96px);
+}
+.studies .study-head h1 {
+  font:
+    550 clamp(68px, 8.2vw, 146px)/0.95 DM,
+    Hanken,
+    sans-serif;
+  letter-spacing: -0.085em;
+  margin-left: -0.064em;
+}
+.studies button {
+  font:
+    560 clamp(15px, 1.2vw, 20px)/1.25 Hanken,
+    sans-serif;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+  color: var(--quiet);
+  border-bottom: 2px solid transparent;
+}
+.studies button[aria-pressed="true"] {
+  color: var(--color);
+  border-color: currentColor;
+}
+.studies button:hover {
+  color: var(--link);
+}
+.mode {
+  align-self: flex-end;
+  gap: 20px;
+}
+#shelf {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.85vw, 36px);
+  padding-right: 5px;
+  margin: 0 0 clamp(60px, 5.4vw, 115px);
+}
+#shelf a {
+  position: relative;
+  container-type: inline-size;
+  perspective: 880px;
+  isolation: isolate;
+  aspect-ratio: 0.692;
+  display: block;
+}
+#shelf a:before {
+  content: "";
+  position: absolute;
+  inset: 4% 1% -1% 5%;
+  background: #0d192a57;
+  filter: blur(10px);
+  transform: translate(2%, 1.5%);
+  transition:
+    transform 0.5s var(--curve),
+    opacity 0.45s;
+}
+#shelf .volume {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-9deg) rotateX(2deg);
+  transition: transform 0.55s var(--curve);
+}
+.volume:before,
+.volume:after {
+  content: "";
+  position: absolute;
+  backface-visibility: hidden;
+  border: 0.3cqw solid var(--stock);
+  box-shadow: inset 0 0 3cqw #17202352;
+}
+.volume:before {
+  left: 100%;
+  inset-block: 0;
+  width: 6%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  background: repeating-linear-gradient(90deg, #d5d3c6, #edede8 1px, #777669 2px);
+}
+.volume:after {
+  top: 100%;
+  inset-inline: 0;
+  height: 4%;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  background: repeating-linear-gradient(#b7b5aa, #eeede6 1px, #888678 2px);
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  color: var(--dye);
+  background-color: var(--stock);
+  border-radius: 1.8cqw 0.6cqw 0.6cqw 1.8cqw;
+  box-shadow:
+    inset 0 0 0 0.35cqw #0001,
+    inset 0 0 6cqw #15120f15;
+  overflow: hidden;
+  padding: 8cqw 6cqw 6cqw 10cqw;
+}
+.cover:before,
+.cover:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cover:before {
+  background:
+    linear-gradient(135deg, #fff2, transparent 32%, #0001 98%),
+    linear-gradient(90deg, #0004, #fff2 1.1%, transparent 3.5%, #0003 5.1%, #fff2 6%, transparent 7%);
+}
+.cover:after {
+  background: url(/media/stock.svg);
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+}
+.cover strong {
+  font:
+    555 13.4cqw/0.98 Garamond,
+    Georgia,
+    serif;
+  letter-spacing: -0.052em;
+  display: block;
+  margin-top: 9cqw;
+}
+.cover svg {
+  position: absolute;
+  inset: auto auto 21cqw 9%;
+  width: 86%;
+  height: 56cqw;
+}
+.cover .folio,
+.cover .imprint {
+  font:
+    500 5.3cqw/1.2 Plex,
+    monospace;
+  letter-spacing: -0.04em;
+  display: flex;
+  justify-content: space-between;
+}
+.cover .imprint {
+  position: absolute;
+  bottom: 7cqw;
+  left: 10cqw;
+  right: 6cqw;
+}
+.cover i {
+  font-style: normal;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #shelf a:is(:hover, :focus-visible) .volume {
+    transform: translateY(-7%) rotateX(var(--rx, 3deg)) rotateY(var(--ry, -18deg)) scale(1.065);
+  }
+  #shelf a:hover:before {
+    transform: translate(6%, 4%);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #shelf a {
+    animation: unpack 0.64s var(--curve) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+  @keyframes unpack {
+    from {
+      opacity: 0;
+      transform: translateY(22px) rotate(3deg);
+    }
+  }
+}
+.subjects {
+  gap: clamp(18px, 2.7vw, 48px);
+}
+.subjects button {
+  padding: 10px 0 18px;
+}
+.citation {
+  display: grid;
+  grid-template-columns: 23% minmax(0, 1fr);
+  gap: 4%;
+  border-top: 1px solid var(--rule);
+  padding: clamp(30px, 3.5vw, 69px) 0;
+}
+.citation:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.biblio {
+  flex-direction: column;
+  align-items: start;
+  font:
+    400 clamp(12px, 1vw, 16px)/1.5 Plex,
+    monospace;
+  letter-spacing: -0.03em;
+  color: var(--quiet);
+  gap: 5px;
+}
+.biblio span:first-child {
+  color: var(--color);
+  margin-bottom: 8px;
+  border-left: 5px solid var(--mark);
+  padding-left: 12px;
+}
+.studies .abstract h2 {
+  font:
+    525 clamp(30px, 3vw, 54px)/1.09 DM,
+    Hanken,
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  max-width: 36ch;
+}
+.abstract p {
+  margin: 18px 0 22px;
+  font:
+    450 clamp(17px, 1.36vw, 23px)/1.46 Hanken,
+    sans-serif;
+  max-width: 61ch;
+}
+.read-title {
+  color: var(--link);
+  font-weight: 600;
+}
+.citation:hover h2 {
+  color: var(--link);
+}
+@media (max-width: 1000px) {
+  #shelf {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5vw 4vw;
+  }
+  .citation {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .biblio {
+    flex-direction: row;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .biblio span:first-child {
+    margin: 0;
+  }
+}
+@media (max-width: 650px) {
+  .mode {
+    gap: 15px;
+  }
+  .studies .mode button {
+    font-size: 14px;
+    min-height: 37px;
+  }
+  .studies .study-head h1 {
+    font-size: 12.6vw;
+  }
+  #shelf {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7vw 5.6vw;
+    margin-bottom: 42px;
+  }
+  .study-head {
+    margin: 33px 0 35px;
+  }
+  .subjects {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .subjects button {
+    font-size: clamp(11px, 3.4vw, 16px);
+    padding: 10px 0 12px;
+  }
+  .biblio {
+    font-size: 11px;
+    gap: 6px 12px;
+  }
+  .biblio span:first-child {
+    border-left-width: 4px;
+    padding-left: 7px;
+  }
+}

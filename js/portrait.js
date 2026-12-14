@@ -1,4 +1,4 @@
-// All four exposures share one framing in the original 975 × 1225 coordinates.
+// All five exposures share one framing in the original 975 × 1225 coordinates.
 (async () => {
   const stage = document.querySelector(".stage"),
     figure = stage.querySelector(".exposure"),
@@ -105,7 +105,7 @@
     return out.canvas;
   }
   const frames = [raster(false), raster(true), tint(true), tint(false), source.canvas];
-  const holds = [1220, 570, 590, 515, 1320];
+  const holds = [1410, 810, 825, 760, 1560];
   let width,
     height,
     index = 0,
@@ -129,6 +129,28 @@
     c.clearRect(0, 0, N, N);
     c.drawImage(frames[index], 0, 0);
   }
+  // Draw the incoming and outgoing exposures on a common raster. Only a
+  // handful of scan lines drift, and the eyes return to exactly the same pixels.
+  let transition = -2000,
+    former = 0,
+    pointerY = 0.49;
+  const title = stage.querySelector("h1");
+  function splice(t) {
+    const progress = Math.max(0, (t - transition) / 195);
+    if (progress >= 1) {
+      paint();
+      return;
+    }
+    paint();
+    const decay = 1 - progress;
+    for (let n = 0; n < 17; n++) {
+      const y = Math.floor(N * ((n * 0.618 + progress * 0.27) % 1));
+      const h = Math.ceil((8 + (n % 5) * 9) * decay);
+      const dx = Math.round((n % 2 ? 1 : -1) * (14 + ((n * 17) % 69)) * decay);
+      c.clearRect(0, y, N, h);
+      c.drawImage(frames[n % 3 === 1 ? index : former], 0, y, N, h, dx, y, N, h);
+    }
+  }
   function field(t) {
     pen.clearRect(0, 0, width, height);
     const mobile = width < 601;
@@ -136,27 +158,35 @@
       y0 = height * (mobile ? 0.71 : 0.53),
       r = Math.min(width * (mobile ? 0.43 : 0.247), height * 0.41);
     const hue = colors[index];
-    pen.save();
-    pen.translate(x0, y0);
-    pen.lineWidth = 0.8;
-    for (let n = 0; n < 37; n++) {
-      const u = n / 36,
-        theta = phase * 0.36 + u * 3.7 + mouse;
-      pen.beginPath();
-      pen.strokeStyle = hue;
-      pen.globalAlpha = 0.06 + 0.28 * Math.sin(Math.PI * u);
-      for (let i = 0; i <= 156; i++) {
-        const q = (i * Math.PI) / 78;
-        const d =
-          r * (0.85 + u * 0.56 + 0.102 * Math.cos(q * 3 + theta) + 0.064 * Math.cos(7 * q - theta * 0.8));
-        const x = d * Math.cos(q) * (1.01 + Math.sin(theta) * 0.18),
-          y = d * Math.sin(q) * 0.87;
-        if (i === 0) pen.moveTo(x, y);
-        else pen.lineTo(x, y);
+    const chars = "01_[]/<>*+.;:{}=~";
+    const unit = mobile ? 14 : 16;
+    pen.font = "12px Plex, monospace";
+    pen.fillStyle = hue;
+    for (let a = -34; a <= 34; a++) {
+      const sx = x0 + a * unit;
+      if (sx < 0 || sx > width) continue;
+      const offset = Math.cos(a * 0.19 + phase * 0.8 + mouse) * 0.19;
+      for (let b = -27; b <= 27; b++) {
+        const sy = y0 + unit * b;
+        if (sy < 0 || sy > height) continue;
+        const dist = Math.hypot((sx - x0) / r, (sy - y0) / r);
+        const ripple = Math.cos(dist * 15 + phase * 1.75 + offset * 9 + Math.atan2(b, a) * 3);
+        const glow = Math.max(
+          0,
+          1 - Math.hypot((sx - width * (0.5 + mouse / 2)) / 130, (sy - height * pointerY) / 100),
+        );
+        const fade = Math.max(0, 1 - Math.abs(dist - 1.01 - offset) * 1.75);
+        const alpha = (0.054 + 0.41 * Math.max(0, ripple) ** 2) * fade + glow * 0.38;
+        if (alpha < 0.045) continue;
+        pen.globalAlpha = alpha;
+        pen.fillText(
+          chars[Math.abs((a * 31 + b * 17 + Math.floor(phase * 2) + index) % chars.length)],
+          sx,
+          sy,
+        );
       }
-      pen.stroke();
     }
-    pen.restore();
+    pen.globalAlpha = 1;
   }
   function resize() {
     const d = Math.min(devicePixelRatio, 1.5);
@@ -169,6 +199,19 @@
   }
 
   function select(i) {
+    if (i !== index && !reduce.matches && running) {
+      former = index;
+      transition = performance.now();
+      title.animate(
+        [
+          { transform: "translateX(0)" },
+          { transform: "translateX(4px)", textShadow: "-5px 0 #62ecea" },
+          { transform: "translateX(-2px)", textShadow: "4px 0 #f98b77" },
+          { transform: "none", textShadow: "none" },
+        ],
+        { duration: 155, easing: "steps(4)" },
+      );
+    }
     index = i;
     sync();
     nextAt = performance.now() + holds[index];
@@ -184,6 +227,7 @@
     mouse += (aim - mouse) * 0.09;
     if (now > nextAt) select((index + 1) % frames.length);
     else field(1);
+    if (now - transition < 270) splice(now);
   }
   function plan() {
     cancelAnimationFrame(raf);
@@ -192,6 +236,7 @@
   }
   stage.addEventListener("pointermove", (e) => {
     aim = (e.clientX / width - 0.5) * 2;
+    pointerY = (e.clientY - stage.getBoundingClientRect().top) / height;
   });
   cycle.onclick = () => {
     running = !running;
@@ -201,6 +246,19 @@
     (btn, i) =>
       (btn.onclick = () => {
         running = false;
+        if (i !== index && !reduce.matches && running) {
+          former = index;
+          transition = performance.now();
+          title.animate(
+            [
+              { transform: "translateX(0)" },
+              { transform: "translateX(4px)", textShadow: "-5px 0 #62ecea" },
+              { transform: "translateX(-2px)", textShadow: "4px 0 #f98b77" },
+              { transform: "none", textShadow: "none" },
+            ],
+            { duration: 155, easing: "steps(4)" },
+          );
+        }
         index = i;
         plan();
       }),

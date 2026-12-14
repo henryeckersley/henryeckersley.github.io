@@ -62,6 +62,7 @@ const start = get("#start"),
 start.hidden = false;
 function display(which) {
   const prev = current;
+  if (prev === which) return;
   current = which;
   const open = current > 0;
   body.classList.toggle("showing", open);
@@ -75,6 +76,44 @@ function display(which) {
   shots.forEach((shot, i) => shot.classList.toggle("active", i === current));
   if (!prev && open) next.focus({ preventScroll: true });
   if (prev && !open) start.focus({ preventScroll: true });
+  if (window.gsap && !paused) {
+    const ease = "power3.inOut";
+    gsap.fromTo(
+      shots[current],
+      { clipPath: "inset(0 0 100% 0)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.79, ease, overwrite: true, clearProps: "clipPath" },
+    );
+    if (open)
+      gsap.fromTo(
+        entries[current - 1].children,
+        { autoAlpha: 0, y: 26 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.66,
+          stagger: 0.052,
+          delay: 0.26,
+          ease: "power3.out",
+          overwrite: true,
+          clearProps: "all",
+        },
+      );
+    else
+      gsap.fromTo(
+        "#home h1 span, #home h1 em, #home p, #start",
+        { opacity: 0, y: -20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.76,
+          delay: 0.2,
+          stagger: 0.045,
+          ease: "power3.out",
+          overwrite: true,
+          clearProps: "all",
+        },
+      );
+  }
   sync();
   window.dispatchEvent(new Event("sectionchange"));
 }
@@ -116,49 +155,3 @@ body.addEventListener(
   },
   { passive: true },
 );
-
-// After a horizontal swipe some mobile browsers suppress the next synthetic
-// click. Resolve a stationary touch on a control once, leaving drags alone.
-for (const button of document.querySelectorAll("button")) {
-  let origin;
-  button.addEventListener(
-    "touchstart",
-    (event) => {
-      origin = event.touches.length === 1 ? event.touches[0] : null;
-    },
-    { passive: true },
-  );
-  button.addEventListener(
-    "touchmove",
-    (event) => {
-      const pt = event.touches[0];
-      if (
-        !origin ||
-        event.touches.length !== 1 ||
-        Math.hypot(pt.clientX - origin.clientX, pt.clientY - origin.clientY) > 6
-      )
-        origin = null;
-    },
-    { passive: true },
-  );
-  button.addEventListener(
-    "touchcancel",
-    () => {
-      origin = null;
-    },
-    { passive: true },
-  );
-  button.addEventListener(
-    "touchend",
-    (event) => {
-      if (!origin || event.touches.length || !event.cancelable) return;
-      const pt = event.changedTouches[0];
-      if (Math.hypot(pt.clientX - origin.clientX, pt.clientY - origin.clientY) <= 6) {
-        event.preventDefault();
-        button.click();
-      }
-      origin = null;
-    },
-    { passive: false },
-  );
-}

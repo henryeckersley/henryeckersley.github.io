@@ -101,13 +101,13 @@
       }
     </script>
     <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
-    <link href="/css/home.css?v=11" rel="stylesheet" />
+    <link href="/css/home.css?v=12" rel="stylesheet" />
     <link as="font" crossorigin href="/media/dm.woff2" rel="preload" type="font/woff2" />
     <script src="/js/home-routes.js?v=10"></script>
 
     <script defer src="/js/gsap.min.js"></script>
-    <script defer src="/js/home.js?v=11"></script>
-    <script defer src="/js/lens.js?v=11"></script>
+    <script defer src="/js/home.js?v=12"></script>
+    <script defer src="/js/skyline.js?v=12"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -131,7 +131,15 @@
           preload="none"
         ></video>
       </div>
-      <div class="shot camera still"><img src="/media/camera.webp" alt="" /></div>
+      <div class="shot camera">
+        <img src="/media/camera.webp" alt="" /><video
+          data-film="flock"
+          playsinline
+          muted
+          loop
+          preload="none"
+        ></video>
+      </div>
       <div class="shot county">
         <img fetchpriority="low" src="/media/georgia.webp" alt="" /><video
           data-film="georgia"
@@ -158,23 +166,22 @@
         </button>
       </div>
     </header>
-    <button id="lens" hidden aria-label="Preview selected work" aria-describedby="lensHelp">
-      <canvas width="720" height="720" aria-hidden="true"></canvas>
-    </button>
-    <span id="lensHelp" hidden>Drag to move the lens. Activate to browse selected work.</span>
     <main id="main" tabindex="-1">
       <section id="home">
-        <h1 aria-label="Henry Eckersley">Henry <br />Eckersley</h1>
+        <h1 aria-label="Henry Eckersley"><span>Henry</span> <em>Eckersley</em></h1>
+        <canvas aria-hidden="true" id="matte"></canvas>
         <p>
-          I lead outreach and operations at <a href="/policy/">LegiCycle</a> and run the multimedia desk at
-          <a href="/journalism/">The Southerner</a>. My research spans public policy and economics.
+          I work on public policy and economics in Atlanta. I lead outreach and operations at
+          <a href="/policy/">LegiCycle</a> and run the multimedia desk at
+          <a href="/journalism/">The Southerner</a>.
         </p>
         <button id="start" hidden>
           <span class="stack" aria-hidden="true"
             ><img src="/media/camera.webp" alt="" /><img src="/media/evening.webp" alt="" /><img
               src="/media/hero-sunrise.jpg"
               alt="" /></span
-          >Selected work<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+          >Selected work
+          <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6" /></svg>
         </button>
       </section>
       <section id="selection" aria-label="Selected work" hidden>
@@ -201,13 +208,13 @@
             <a href="/policy/">Inside LegiCycle</a>
           </article>
           <article hidden>
-            <div class="kicker">Research &nbsp; / &nbsp; Economics</div>
-            <h2>Who earns <br />what?</h2>
+            <div class="kicker">Research &nbsp; / &nbsp; AI governance</div>
+            <h2>Cued to<br />Conform</h2>
             <p>
-              If the bottom half of earners take home a quarter of all income, how unequal is that? I built
-              a model to show what the Gini coefficient measures.
+              I gave 14 language models the same 20 policy statements. How did their answers change when I
+              told them my politics?
             </p>
-            <a href="/policy/gini/">Try the income model</a>
+            <a href="/policy/research/">Explore the results</a>
           </article>
           <article hidden>
             <div class="kicker">Journalism &nbsp; / &nbsp; The Southerner</div>
@@ -238,10 +245,10 @@
         ><span>02</span><strong>Research</strong><small>Policy, economics &amp; voting</small></a
       >
       <a href="/journalism/"
-        ><span>03</span><strong>Journalism</strong><small>Reporting, audio &amp; film</small></a
+        ><span>03</span><strong>Journalism</strong><small>The Southerner &amp; film</small></a
       >
       <a href="/technology/"
-        ><span>04</span><strong>Technology</strong><small>Civic software &amp; tools</small></a
+        ><span>04</span><strong>Technology</strong><small>FirstVote, Civic Optics &amp; Relay</small></a
       >
     </nav>
   </body>

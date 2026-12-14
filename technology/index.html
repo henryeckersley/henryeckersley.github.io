@@ -139,9 +139,10 @@
     </script>
     <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
     <link href="/css/style.css?v=11" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/desks.css?v=12" />
     <script defer="" src="/js/script.js?v=11"></script>
-    <script defer="" src="/js/portrait.js?v=11"></script>
-    <script src="/js/lab.js?v=8" type="module"></script>
+    <script defer="" src="/js/portrait.js?v=12"></script>
+    <script src="/js/lab.js?v=12" type="module"></script>
   </head>
   <body class="technology software">
     <a class="skip" href="#main">Skip to content</a>
@@ -176,7 +177,7 @@
           /><canvas aria-hidden="true" height="1080" width="1080"></canvas>
         </div>
         <div class="directory">
-          <h1>Technology</h1>
+          <h1 data-label="Technology">Technology</h1>
           <nav aria-label="Software projects">
             <a href="#firstvote">FirstVote Index</a><a href="#optics">Civic Optics Protocol</a
             ><a href="#syntax">Syntax Relay</a>
@@ -190,106 +191,99 @@
           </div>
         </div>
       </section>
-      <section class="reading division project" id="firstvote">
-        <h2>FirstVote Index</h2>
-        <p>
-          Six Georgia counties, twelve tasks. I looked at what a first-time voter could find from each
-          county’s elections homepage. A clear link earns one point, a broader route earns half, and a
-          missing route earns zero.
-        </p>
-        <div class="demo" hidden="" id="votes">
-          <label for="task">Find a route to</label
-          ><select id="task"></select>
-          <div aria-live="polite" id="findings"></div>
-          <small
-            >Georgia pilot · December 2026. This measures how easy information is to find. It doesn’t
-            establish its accuracy.</small
-          >
-        </div>
-        <p>
-          The project grew out of <a class="inline" href="/policy/#midtown">Midtown Votes</a>. The index
-          keeps the page, link text and observation behind each score, so another reader can check the
-          result.
-        </p>
-        <div class="actions">
-          <a class="action" href="https://firstvote-index.vercel.app/" rel="noopener" target="_blank"
-            >Open FirstVote Index</a
-          ><a
-            class="inline"
-            href="https://github.com/henryeckersley/FirstVote-Index"
-            rel="noopener"
-            target="_blank"
-            >Source code</a
-          >
-        </div>
-      </section>
-      <section class="reading division project" id="optics">
-        <h2>Civic Optics Protocol</h2>
-        <p>
-          A county website can have a clearly labeled link to a form and still leave you guessing what to do
-          with it. COP-1 gives reviewers five criteria for assessing the page a resident lands on.
-        </p>
-        <div class="demo" hidden="" id="analyze">
-          <label for="words">Try the language checks</label
-          ><textarea id="words" maxlength="4000" rows="3" spellcheck="false">
-Pursuant to the ordinance, applicants shall submit the affidavit to the clerk. Bring a copy of your application.</textarea
-          ><output aria-live="polite" for="words"></output>
-        </div>
-        <p>
-          The scanner flags evidence for a reviewer. The final score weighs understandability at 30%,
-          legibility and navigation at 20% each, and currency and actionability at 15% each.
-        </p>
-        <div class="actions">
-          <a
-            class="action"
-            href="https://henryeckersley.github.io/civic-optics-protocol/"
-            rel="noopener"
-            target="_blank"
-            >Open Civic Optics Protocol</a
-          ><a
-            class="inline"
-            href="https://github.com/henryeckersley/civic-optics-protocol"
-            rel="noopener"
-            target="_blank"
-            >Source code</a
-          >
-        </div>
-      </section>
-      <section class="reading division project" id="syntax">
-        <h2>Syntax Relay</h2>
-        <p>
-          I wanted to write Python out loud and still be able to specify every parenthesis. Syntax Relay
-          separates speech recognition from formatting. You can edit a transcript and see the code change
-          without recording anything.
-        </p>
-        <div class="demo" hidden="" id="relay">
-          <label for="spoken">Edit the transcript</label
-          ><textarea id="spoken" maxlength="1000" rows="3" spellcheck="false">
-def square x return x times x</textarea>
-          <div id="phrases" role="group" aria-label="Load a transcript">
-            <button data-example="def square x return x times x">Function</button>
-            <button data-example="for each i in range ten print i">Loop</button>
-            <button data-example="x equals forty two">Number</button>
+      <div class="projects">
+        <section class="build" id="firstvote">
+          <span class="serial">01 &nbsp; Election information</span>
+          <h2>FirstVote Index</h2>
+          <p>
+            FirstVote grew out of my voter registration work with
+            <a class="inline" href="/policy/#midtown">Midtown Votes</a>. I checked how six Georgia counties
+            direct new voters to twelve common tasks.
+          </p>
+          <div class="run" id="votes" hidden>
+            <div class="settings-row">
+              <label>County<select id="county"></select></label
+              ><label>Task<select id="task"></select></label>
+            </div>
+            <div class="signal-grid" id="scores"></div>
+            <p id="findings" role="status"></p>
+            <a id="handoff" target="_blank" rel="noopener">Audit this county page in Civic Optics</a>
           </div>
-          <pre><code></code></pre>
-          <small role="status"></small>
-        </div>
-        <p>
-          This demo uses the browser app’s natural-language formatter. The full app adds an exact-syntax
-          mode and runs a Whisper model in a browser worker by default.
-        </p>
-        <div class="actions">
-          <a class="action" href="https://syntax-relay.vercel.app/" rel="noopener" target="_blank"
-            >Open Syntax Relay</a
-          ><a
-            class="inline"
-            href="https://github.com/henryeckersley/Syntax-Relay"
-            rel="noopener"
-            target="_blank"
-            >Source code</a
-          >
-        </div>
-      </section>
+          <p class="notes">
+            December 2026 pilot. A clear route gets one point, a broader route gets half and a missing route
+            gets zero. The score measures how easy information is to find. It doesn’t assess legal accuracy.
+          </p>
+          <div class="actions">
+            <a class="action" href="https://firstvote-index.vercel.app/" target="_blank" rel="noopener"
+              >Open FirstVote Index</a
+            ><a href="https://github.com/henryeckersley/FirstVote-Index" target="_blank" rel="noopener"
+              >Source code</a
+            >
+          </div>
+        </section>
+        <section class="build" id="optics">
+          <span class="serial">02 &nbsp; Government services</span>
+          <h2>Civic Optics Protocol</h2>
+          <p>
+            I built Civic Optics to look at what happens after someone finds the link. Can they understand
+            the instructions and take the next step?
+          </p>
+          <div class="run" hidden id="analyze">
+            <label for="words">Edit the sample instructions</label
+            ><textarea spellcheck="false" id="words" maxlength="2600" rows="4">
+Pursuant to the ordinance, applicants shall submit an affidavit to the clerk. Bring a copy of your application. Check your application status online.</textarea>
+            <div id="checks" role="status"></div>
+          </div>
+          <p class="notes">
+            These are the protocol’s automated suggestions. A reviewer checks the evidence for all five
+            criteria, including details the text alone can’t establish. A page audit leaves the FirstVote
+            score unchanged.
+          </p>
+          <div class="actions">
+            <a
+              class="action"
+              href="https://henryeckersley.github.io/civic-optics-protocol/"
+              target="_blank"
+              rel="noopener"
+              >Open Civic Optics</a
+            ><a
+              href="https://github.com/henryeckersley/civic-optics-protocol"
+              target="_blank"
+              rel="noopener"
+              >Source code</a
+            >
+          </div>
+        </section>
+        <section class="build" id="syntax">
+          <span class="serial">03 &nbsp; Voice coding</span>
+          <h2>Syntax Relay</h2>
+          <p>
+            I wanted to write Python out loud and still have a way to specify every parenthesis. Relay lets
+            me dictate a function in everyday language or spell out the syntax.
+          </p>
+          <div class="run" hidden id="relay">
+            <div class="switcher" role="group" aria-label="Transcript mode">
+              <button aria-pressed="true">Natural</button><button aria-pressed="false">Exact syntax</button>
+            </div>
+            <label for="spoken">Edit the transcript</label
+            ><textarea id="spoken" maxlength="1000" rows="3" spellcheck="false">
+def square x return x times x</textarea>
+            <pre><code></code></pre>
+            <small role="status"></small>
+          </div>
+          <p class="notes">
+            Both formatters run here in your browser. The full app adds microphone input and audio files,
+            with speech recognition running locally by default.
+          </p>
+          <div class="actions">
+            <a class="action" href="https://syntax-relay.vercel.app/" target="_blank" rel="noopener"
+              >Open Syntax Relay</a
+            ><a href="https://github.com/henryeckersley/Syntax-Relay" target="_blank" rel="noopener"
+              >Source code</a
+            >
+          </div>
+        </section>
+      </div>
     </main>
     <footer>
       <a href="/">Henry Eckersley</a>

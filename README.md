@@ -14,7 +14,7 @@ GitHub Pages publishes the static files in this branch. To run locally, use `pyt
 
 ## Sources and credits
 
-The home page pairs four direct links with Selected work. The optional lens in `js/lens.js` refracts the playing film with a small WebGL 2 shader. A local copy of [GSAP](https://gsap.com/standard-license/) interpolates the lens settings. The buttons, background, swipe gestures and project links work independently of WebGL. It runs with static stills before video playback, with reduced motion or when data saving is enabled. Aerial footage by K on Pexels, edited for the site under the [Pexels license](https://www.pexels.com/license/). The [site information page](https://henryeckersley.github.io/site/) lists each source, privacy details and type licenses.
+The home page pairs four direct links with Selected work. The Atlanta foreground is composited from the aerial in `js/skyline.js` with WebGL 2. A local copy of [GSAP](https://gsap.com/standard-license/) stages the title and transitions. The buttons, background, swipe gestures and project links work independently of WebGL. It runs with static stills before video playback, with reduced motion or when data saving is enabled. Aerial footage by K on Pexels, edited for the site under the [Pexels license](https://www.pexels.com/license/). The [site information page](https://henryeckersley.github.io/site/) lists each source, privacy details and type licenses.
 
 When adding a new page, update the sitemap, llms.txt, structured data and the relevant image in `media/social/`. Use the canonical trailing-slash URL. The archive aliases and original project URLs remain valid. GitHub Pages uses a custom noindex 404.
 

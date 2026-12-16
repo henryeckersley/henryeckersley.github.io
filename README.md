@@ -1,7 +1,7 @@
-# henryeckersley.github.io
+# Henry Eckersley — personal website
 
-This repository contains the source for Henry Eckersley's personal website. The website is a simple static portfolio built with HTML, CSS and a bit of JavaScript.
+Public portfolio at https://henryeckersley.github.io/.
 
-## Getting started
+Static HTML and CSS; the directory filter uses local JavaScript. Public content works without JavaScript. The sitemap lists only the public portfolio. The existing Folio workspace is separate and excluded from the public index; crawler directives are not access control.
 
-Open `index.html` in your browser to view the site locally. All styling is located in `css/style.css` and the JavaScript that enables smooth scrolling is in `js/script.js`.
+To maintain: update the relevant page, directory, sitemap and structured data together. Keep publication links and dates accurate. Do not add personal application material, secrets or authentication credentials to this public repository.

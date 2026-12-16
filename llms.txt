@@ -1,0 +1,20 @@
+# Henry Eckersley
+
+> Atlanta-based student journalist and researcher working across public policy, journalism and legislative technology.
+
+## Public portfolio
+- [Home](https://henryeckersley.github.io/)
+- [Journalism](https://henryeckersley.github.io/journalism/)
+- [Research](https://henryeckersley.github.io/research/)
+- [Civic & tech](https://henryeckersley.github.io/civic-work/)
+- [Find](https://henryeckersley.github.io/find/)
+
+## Independent sources
+- [The Southerner author archive](https://thesoutherneronline.com/staff_name/henry-eckersley/)
+- [LegiCycle](https://legicycle.ai/)
+- [LinkedIn](https://www.linkedin.com/in/henry-eckersley)
+- [SSRN working paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5554818)
+- [Institute for Youth in Policy](https://yipinstitute.org/article/old-glory)
+- [Atlanta Public Schools coverage](https://apstoday.us/2026/02/26/midtown-high-school-ethics-bowl-team-advanced-to-nationals/amp/)
+
+Publications retain their original publisher attribution. The SSRN record is a working paper, not a claim of peer review.

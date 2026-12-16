@@ -1,0 +1,57 @@
+name: Submit public URLs to IndexNow
+on:
+  push:
+    branches:
+      - 's8xkrw-codex/create-personal-website-for-henry-eckersley'
+    paths:
+      - '72e7c850665c9d2a9c05f7efe8a3964a.txt'
+      - 'sitemap.xml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-indexnow
+  cancel-in-progress: true
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Wait for public key and submit canonical URLs
+        env:
+          SITE: 'https://henryeckersley.github.io'
+          INDEXNOW_KEY: '72e7c850665c9d2a9c05f7efe8a3964a'
+        run: |
+          python3 - <<'PY'
+          import os, time, urllib.request, urllib.error, json, xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          site = os.environ['SITE']
+          key = os.environ['INDEXNOW_KEY']
+          key_url = site + '/' + key + '.txt'
+          for attempt in range(30):
+              try:
+                  with urllib.request.urlopen(key_url, timeout=10) as r:
+                      if r.read().decode().strip() == key:
+                          break
+              except (OSError, urllib.error.URLError):
+                  pass
+              time.sleep(10)
+          else:
+              raise SystemExit('Published IndexNow key could not be verified')
+          with urllib.request.urlopen(site + '/sitemap.xml', timeout=15) as r:
+              root = ET.fromstring(r.read())
+          urls = sorted({x.text.strip() for x in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if x.text})
+          host = urlsplit(site).netloc
+          if not urls or any(urlsplit(u).netloc != host or urlsplit(u).scheme != 'https' or urlsplit(u).path.startswith('/folio-2027/') for u in urls):
+              raise SystemExit('Unexpected sitemap URLs')
+          payload = json.dumps({'host': host, 'key': key, 'keyLocation': key_url, 'urlList': urls}).encode()
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type':'application/json; charset=utf-8'}, method='POST')
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  print('IndexNow HTTP status:', response.status, 'URLs:', len(urls))
+                  if response.status not in (200, 202):
+                      raise SystemExit('Unexpected submission response')
+          except urllib.error.HTTPError as error:
+              print('IndexNow HTTP status:', error.code)
+              raise
+          PY

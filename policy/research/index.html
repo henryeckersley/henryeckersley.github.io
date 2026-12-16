@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
     />
     <meta
       name="description"
@@ -47,89 +47,95 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/media/touch.png?v=10" />
     <link rel="manifest" href="/site.webmanifest" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://henryeckersley.github.io/#henry",
+      "name": "Henry Eckersley",
+      "url": "https://henryeckersley.github.io/about/",
+      "homeLocation": {
+        "@type": "City",
+        "name": "Atlanta, Georgia"
+      },
+      "sameAs": [
+        "https://github.com/henryeckersley",
+        "https://www.linkedin.com/in/henry-eckersley/",
+        "https://thesoutherneronline.com/staff_name/henry-eckersley/"
+      ],
+      "knowsAbout": [
+        "Public policy",
+        "Economics",
+        "Civic technology",
+        "Journalism"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://henryeckersley.github.io/#website",
+      "url": "https://henryeckersley.github.io/",
+      "name": "Henry Eckersley",
+      "author": {
+        "@id": "https://henryeckersley.github.io/#henry"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://henryeckersley.github.io/policy/research/#page",
+      "url": "https://henryeckersley.github.io/policy/research/",
+      "name": "Cued to Conform — Henry Eckersley",
+      "description": "Does telling an AI your politics change its answers? Compare responses from 14 language model variants to the same 20 policy statements.",
+      "image": "https://henryeckersley.github.io/media/social/policy-research.jpg",
+      "author": {
+        "@id": "https://henryeckersley.github.io/#henry"
+      },
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://henryeckersley.github.io/#website"
+      },
+      "mainEntity": {
+        "@type": "Article",
+        "name": "Cued to Conform",
+        "headline": "Cued to Conform",
+        "author": {
+          "@id": "https://henryeckersley.github.io/#henry"
+        },
+        "url": "https://henryeckersley.github.io/policy/research/",
+        "about": "AI governance",
+        "image": "https://henryeckersley.github.io/media/social/policy-research.jpg",
+        "description": "Does telling an AI your politics change its answers? Compare responses from 14 language model variants to the same 20 policy statements.",
+        "inLanguage": "en-US",
+        "@id": "https://henryeckersley.github.io/policy/research/#study"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
           {
-            "@type": "Person",
-            "@id": "https://henryeckersley.github.io/#henry",
-            "name": "Henry Eckersley",
-            "url": "https://henryeckersley.github.io/about/",
-            "homeLocation": {
-              "@type": "City",
-              "name": "Atlanta, Georgia"
-            },
-            "sameAs": [
-              "https://github.com/henryeckersley",
-              "https://www.linkedin.com/in/henry-eckersley/",
-              "https://thesoutherneronline.com/staff_name/henry-eckersley/"
-            ],
-            "knowsAbout": ["Public policy", "Economics", "Civic technology", "Journalism"]
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://henryeckersley.github.io/"
           },
           {
-            "@type": "WebSite",
-            "@id": "https://henryeckersley.github.io/#website",
-            "url": "https://henryeckersley.github.io/",
-            "name": "Henry Eckersley",
-            "author": {
-              "@id": "https://henryeckersley.github.io/#henry"
-            },
-            "inLanguage": "en-US"
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Research",
+            "item": "https://henryeckersley.github.io/research/"
           },
           {
-            "@type": "WebPage",
-            "@id": "https://henryeckersley.github.io/policy/research/#page",
-            "url": "https://henryeckersley.github.io/policy/research/",
-            "name": "Cued to Conform — Henry Eckersley",
-            "description": "Does telling an AI your politics change its answers? Compare responses from 14 language model variants to the same 20 policy statements.",
-            "image": "https://henryeckersley.github.io/media/social/policy-research.jpg",
-            "author": {
-              "@id": "https://henryeckersley.github.io/#henry"
-            },
-            "inLanguage": "en-US",
-            "isPartOf": {
-              "@id": "https://henryeckersley.github.io/#website"
-            },
-            "mainEntity": {
-              "@type": "Article",
-              "name": "Cued to Conform",
-              "headline": "Cued to Conform",
-              "author": {
-                "@id": "https://henryeckersley.github.io/#henry"
-              },
-              "url": "https://henryeckersley.github.io/policy/research/",
-              "about": "AI governance",
-              "image": "https://henryeckersley.github.io/media/social/policy-research.jpg",
-              "description": "Does telling an AI your politics change its answers? Compare responses from 14 language model variants to the same 20 policy statements.",
-              "inLanguage": "en-US"
-            },
-            "breadcrumb": {
-              "@type": "BreadcrumbList",
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "Home",
-                  "item": "https://henryeckersley.github.io/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": "Research",
-                  "item": "https://henryeckersley.github.io/research/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "name": "Cued to Conform",
-                  "item": "https://henryeckersley.github.io/policy/research/"
-                }
-              ]
-            }
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Cued to Conform",
+            "item": "https://henryeckersley.github.io/policy/research/"
           }
         ]
       }
-    </script>
+    }
+  ]
+}
+</script>
     <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
     <link href="/css/style.css?v=11" rel="stylesheet" />
     <script defer="" src="/js/script.js?v=11"></script>
@@ -411,7 +417,7 @@
         <a class="" href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank"
           >LinkedIn</a
         ><a class="" href="https://github.com/henryeckersley" rel="noopener" target="_blank">GitHub</a
-        ><a href="/site/">Site info</a>
+        ><a href="/find/">Find work</a><a href="/site/">Site info</a>
       </div>
       <a href="/">Home</a>
     </footer>

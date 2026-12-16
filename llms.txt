@@ -1,6 +1,6 @@
 # Henry Eckersley
 
-> Atlanta-based student journalist and researcher working across public policy, journalism and legislative technology.
+> Atlanta-based student journalist and researcher working across public policy, legislative technology, economics and journalism.
 
 ## Public portfolio
 - [Home](https://henryeckersley.github.io/)

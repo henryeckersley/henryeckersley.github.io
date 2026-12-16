@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
     />
     <meta
       name="description"
@@ -15,7 +15,7 @@
     />
     <meta name="author" content="Henry Eckersley" />
     <meta name="theme-color" content="#09172a" />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <link rel="canonical" href="https://henryeckersley.github.io/about/" />
     <meta property="og:site_name" content="Henry Eckersley" />
     <meta property="og:locale" content="en_US" />
@@ -44,73 +44,86 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/media/touch.png?v=10" />
     <link rel="manifest" href="/site.webmanifest" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://henryeckersley.github.io/#henry",
+      "name": "Henry Eckersley",
+      "url": "https://henryeckersley.github.io/about/",
+      "homeLocation": {
+        "@type": "City",
+        "name": "Atlanta, Georgia"
+      },
+      "sameAs": [
+        "https://github.com/henryeckersley",
+        "https://www.linkedin.com/in/henry-eckersley/",
+        "https://thesoutherneronline.com/staff_name/henry-eckersley/"
+      ],
+      "knowsAbout": [
+        "Public policy",
+        "Economics",
+        "Civic technology",
+        "Journalism",
+        "Artificial intelligence"
+      ],
+      "description": "Atlanta student journalist and researcher working across public policy, economics and civic technology.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "LegiCycle",
+        "url": "https://legicycle.ai/"
+      },
+      "jobTitle": "Outreach and operations, LegiCycle"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://henryeckersley.github.io/#website",
+      "url": "https://henryeckersley.github.io/",
+      "name": "Henry Eckersley",
+      "author": {
+        "@id": "https://henryeckersley.github.io/#henry"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://henryeckersley.github.io/about/#page",
+      "url": "https://henryeckersley.github.io/about/",
+      "name": "About Henry Eckersley",
+      "description": "I’m Henry Eckersley, a student at Midtown High School in Atlanta. I lead outreach and operations at LegiCycle and run the multimedia desk at The Southerner.",
+      "image": "https://henryeckersley.github.io/media/social/about.jpg",
+      "author": {
+        "@id": "https://henryeckersley.github.io/#henry"
+      },
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://henryeckersley.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://henryeckersley.github.io/#henry"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
           {
-            "@type": "Person",
-            "@id": "https://henryeckersley.github.io/#henry",
-            "name": "Henry Eckersley",
-            "url": "https://henryeckersley.github.io/about/",
-            "homeLocation": {
-              "@type": "City",
-              "name": "Atlanta, Georgia"
-            },
-            "sameAs": [
-              "https://github.com/henryeckersley",
-              "https://www.linkedin.com/in/henry-eckersley/",
-              "https://thesoutherneronline.com/staff_name/henry-eckersley/"
-            ],
-            "knowsAbout": ["Public policy", "Economics", "Civic technology", "Journalism"]
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://henryeckersley.github.io/"
           },
           {
-            "@type": "WebSite",
-            "@id": "https://henryeckersley.github.io/#website",
-            "url": "https://henryeckersley.github.io/",
-            "name": "Henry Eckersley",
-            "author": {
-              "@id": "https://henryeckersley.github.io/#henry"
-            },
-            "inLanguage": "en-US"
-          },
-          {
-            "@type": "ProfilePage",
-            "@id": "https://henryeckersley.github.io/about/#page",
-            "url": "https://henryeckersley.github.io/about/",
-            "name": "About Henry Eckersley",
-            "description": "I’m Henry Eckersley, a student at Midtown High School in Atlanta. I lead outreach and operations at LegiCycle and run the multimedia desk at The Southerner.",
-            "image": "https://henryeckersley.github.io/media/social/about.jpg",
-            "author": {
-              "@id": "https://henryeckersley.github.io/#henry"
-            },
-            "inLanguage": "en-US",
-            "isPartOf": {
-              "@id": "https://henryeckersley.github.io/#website"
-            },
-            "mainEntity": {
-              "@id": "https://henryeckersley.github.io/#henry"
-            },
-            "breadcrumb": {
-              "@type": "BreadcrumbList",
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "name": "Home",
-                  "item": "https://henryeckersley.github.io/"
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "name": "About",
-                  "item": "https://henryeckersley.github.io/about/"
-                }
-              ]
-            }
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://henryeckersley.github.io/about/"
           }
         ]
       }
-    </script>
+    }
+  ]
+}
+</script>
     <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
     <link href="/css/style.css?v=11" rel="stylesheet" />
     <script defer="" src="/js/script.js?v=11"></script>
@@ -248,7 +261,7 @@
           <figcaption>Summer Leaders Experience, West Point</figcaption>
         </figure>
       </div>
-    </main>
+    <p><a href="/find/">Search the complete public work and source directory</a>.</p></main>
     <footer>
       <a href="/">Henry Eckersley</a>
       <div>

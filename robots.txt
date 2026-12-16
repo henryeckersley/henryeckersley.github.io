@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /folio-2027/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /folio-2027/
+
+User-agent: GPTBot
+Disallow: /
 
 Sitemap: https://henryeckersley.github.io/sitemap.xml

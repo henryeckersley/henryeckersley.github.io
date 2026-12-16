@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
     />
     <meta
       name="description"
@@ -15,7 +15,7 @@
     />
     <meta name="author" content="Henry Eckersley" />
     <meta name="theme-color" content="#09172a" />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <link rel="canonical" href="https://henryeckersley.github.io/" />
     <meta property="og:site_name" content="Henry Eckersley" />
     <meta property="og:locale" content="en_US" />
@@ -50,56 +50,69 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/media/touch.png?v=10" />
     <link rel="manifest" href="/site.webmanifest" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            "@id": "https://henryeckersley.github.io/#henry",
-            "name": "Henry Eckersley",
-            "url": "https://henryeckersley.github.io/about/",
-            "homeLocation": {
-              "@type": "City",
-              "name": "Atlanta, Georgia"
-            },
-            "sameAs": [
-              "https://github.com/henryeckersley",
-              "https://www.linkedin.com/in/henry-eckersley/",
-              "https://thesoutherneronline.com/staff_name/henry-eckersley/"
-            ],
-            "knowsAbout": ["Public policy", "Economics", "Civic technology", "Journalism"]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://henryeckersley.github.io/#website",
-            "url": "https://henryeckersley.github.io/",
-            "name": "Henry Eckersley",
-            "author": {
-              "@id": "https://henryeckersley.github.io/#henry"
-            },
-            "inLanguage": "en-US"
-          },
-          {
-            "@type": "WebPage",
-            "@id": "https://henryeckersley.github.io/#page",
-            "url": "https://henryeckersley.github.io/",
-            "name": "Henry Eckersley — Public policy and economics in Atlanta",
-            "description": "Henry Eckersley is a student in Atlanta interested in public policy and economics. Explore his work at LegiCycle, research, reporting and civic software.",
-            "image": "https://henryeckersley.github.io/media/social/home.jpg",
-            "author": {
-              "@id": "https://henryeckersley.github.io/#henry"
-            },
-            "inLanguage": "en-US",
-            "isPartOf": {
-              "@id": "https://henryeckersley.github.io/#website"
-            },
-            "mainEntity": {
-              "@id": "https://henryeckersley.github.io/#henry"
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://henryeckersley.github.io/#henry",
+      "name": "Henry Eckersley",
+      "url": "https://henryeckersley.github.io/about/",
+      "homeLocation": {
+        "@type": "City",
+        "name": "Atlanta, Georgia"
+      },
+      "sameAs": [
+        "https://github.com/henryeckersley",
+        "https://www.linkedin.com/in/henry-eckersley/",
+        "https://thesoutherneronline.com/staff_name/henry-eckersley/"
+      ],
+      "knowsAbout": [
+        "Public policy",
+        "Economics",
+        "Civic technology",
+        "Journalism",
+        "Artificial intelligence"
+      ],
+      "description": "Atlanta student journalist and researcher working across public policy, economics and civic technology.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "LegiCycle",
+        "url": "https://legicycle.ai/"
+      },
+      "jobTitle": "Outreach and operations, LegiCycle"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://henryeckersley.github.io/#website",
+      "url": "https://henryeckersley.github.io/",
+      "name": "Henry Eckersley",
+      "author": {
+        "@id": "https://henryeckersley.github.io/#henry"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://henryeckersley.github.io/#page",
+      "url": "https://henryeckersley.github.io/",
+      "name": "Henry Eckersley — Public policy and economics in Atlanta",
+      "description": "Henry Eckersley is a student in Atlanta interested in public policy and economics. Explore his work at LegiCycle, research, reporting and civic software.",
+      "image": "https://henryeckersley.github.io/media/social/home.jpg",
+      "author": {
+        "@id": "https://henryeckersley.github.io/#henry"
+      },
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://henryeckersley.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://henryeckersley.github.io/#henry"
       }
-    </script>
+    }
+  ]
+}
+</script>
     <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
     <link href="/css/home.css?v=12" rel="stylesheet" />
     <link as="font" crossorigin href="/media/dm.woff2" rel="preload" type="font/woff2" />

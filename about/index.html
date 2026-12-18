@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'; worker-src 'none'; connect-src 'self'; manifest-src 'self'; media-src 'self'"
     />
     <meta
       name="description"
@@ -140,7 +140,7 @@
     <link as="font" crossorigin="" href="/media/hanken.woff2" rel="preload" type="font/woff2" />
     <link href="/css/style.css?v=11" rel="stylesheet" />
     <script defer="" src="/js/script.js?v=11"></script>
-  </head>
+  <link rel="stylesheet" href="/css/frame.css?v=14"><script defer src="/js/frame.js?v=14"></script></head>
   <body class="about bio-page">
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -153,19 +153,11 @@
       </nav>
     </header>
     <main id="main" tabindex="-1">
-      <section class="reading profile">
-        <h1>About me</h1>
-        <p class="lead">I’m Henry, a senior at Midtown High School in Atlanta interested in public policy, civic technology and economics.</p>
-        <figure>
-          <img
-            alt="Henry speaking at Model United Nations"
-            fetchpriority="high"
-            height="870"
-            src="/media/mun.webp"
-            width="1160"
-          />
-          <figcaption>Model United Nations</figcaption>
-        </figure>
+      <section class="filmchapter biography">
+  <div class="scenecopy"><h1>About <em>me</em></h1><p class="lead">I’m Henry, a senior at Midtown High School in Atlanta interested in public policy, civic technology and economics.</p>
+        <a class="chapter" href="#contact">Get in touch</a></div>
+  <figure class="album"><img alt="Henry speaking at Model United Nations" src="/media/mun.webp" width="1160" height="870"><figcaption>Model United Nations</figcaption></figure></section>
+  <section class="reading profile">
         <p>
           Some of my favorite questions start close to home. Who can search the records from
           <a class="inline" href="/journalism/flock/">Atlanta’s license plate cameras</a>? How hard is it to
@@ -290,7 +282,20 @@
         </figure>
       </div>
     </main>
-    <footer>
+    <nav class="crossroads" aria-label="Explore my work">
+      <a href="/policy/"
+        ><span>01</span><strong>Current work</strong><small>LegiCycle &amp; Midtown Votes</small></a
+      >
+      <a href="/research/"
+        ><span>02</span><strong>Research</strong><small>Policy, economics &amp; voting</small></a
+      >
+      <a href="/journalism/"
+        ><span>03</span><strong>Journalism</strong><small>The Southerner &amp; film</small></a
+      >
+      <a href="/technology/"
+        ><span>04</span><strong>Technology</strong><small>FirstVote, Civic Optics &amp; Relay</small></a
+      >
+    </nav><footer>
       <a href="/">Henry Eckersley</a>
       <div>
         <a class="" href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank"

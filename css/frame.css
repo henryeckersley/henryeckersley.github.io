@@ -1,0 +1,378 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+.crossroads {
+  margin-inline: var(--pad);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+}
+.crossroads a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 13px;
+  padding: 32px 0 38px;
+  position: relative;
+}
+.crossroads strong {
+  font:
+    550 clamp(21px, 2.15vw, 40px)/1.1 DM,
+    Hanken,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.crossroads small {
+  grid-column: 2;
+  font-size: clamp(13px, 1vw, 18px);
+}
+.crossroads span {
+  font:
+    13px Plex,
+    monospace;
+  color: var(--link);
+}
+.crossroads a:hover,
+.crossroads [aria-current] {
+  color: var(--link);
+}
+.crossroads a:is(:hover, [aria-current]):before {
+  content: "";
+  height: 2px;
+  background: currentColor;
+  position: absolute;
+  inset: 0 0 auto;
+}
+.lift {
+  position: absolute;
+  bottom: calc(100% + 18px);
+  left: var(--offset, 45%);
+  width: min(14vw, 225px);
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  object-position: 50% 36%;
+  background: #071410;
+  border: 3px solid white;
+  box-shadow: 0 8px 25px #05112445;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 20px) scale(0.79);
+  transition:
+    opacity 0.24s,
+    transform 0.42s cubic-bezier(0.21, 0.8, 0.27, 1);
+  z-index: 6;
+}
+@media (hover: hover) and (min-width: 1000px) {
+  .places a:hover .lift {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(-5deg);
+  }
+}
+.filmchapter {
+  position: relative;
+  isolation: isolate;
+  margin-inline: calc(0px - var(--pad));
+  padding: clamp(60px, 8vw, 145px) var(--pad);
+  min-height: clamp(550px, 74svh, 950px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fffaf4;
+  overflow: hidden;
+  background: #112639;
+}
+.filmchapter > img,
+.filmchapter:after,
+.filmchapter:before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+.filmchapter:after {
+  content: "";
+  background:
+    linear-gradient(85deg, #051422ee, #0b1a2e94 40%, #08172c00 98%),
+    linear-gradient(0deg, #071421aa, transparent 80%);
+  z-index: -1;
+}
+.filmchapter > img {
+  transform: scaleX(-1);
+}
+.biography:before {
+  content: "";
+  background: url(/media/evening.webp) center / cover;
+}
+.scenecopy {
+  width: 48%;
+}
+.filmchapter .scenecopy h1 {
+  font:
+    540 min(9.5vw, 168px)/0.98 DM,
+    Hanken,
+    sans-serif;
+  letter-spacing: -0.082em;
+  margin: 0 0 25px -0.055em;
+  color: inherit;
+}
+.filmchapter h1 em {
+  font:
+    italic 510 1.08em/0.85 Garamond,
+    Georgia,
+    serif;
+  letter-spacing: -0.065em;
+}
+.filmchapter .scenecopy p:not(.eyebrow) {
+  font:
+    480 clamp(19px, 1.72vw, 30px)/1.38 Hanken,
+    sans-serif;
+  letter-spacing: -0.019em;
+  max-width: 22em;
+  margin: 0 0 32px;
+}
+.filmchapter .eyebrow {
+  color: #ffe0b9;
+  margin: 0 0 20px;
+}
+.filmchapter nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.chapter {
+  display: inline-block;
+  background: #ffdcac;
+  color: #0c1825;
+  font:
+    640 17px/1.3 Hanken,
+    sans-serif;
+  border-radius: 3px;
+  padding: 14px 24px;
+}
+.chapter:hover {
+  background: white;
+}
+.album {
+  width: 45%;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 44px 44px;
+  align-items: center;
+  transform: perspective(1300px) rotateY(var(--tx, -6deg)) rotateX(var(--ty, 3deg)) rotate(3deg);
+  background: #f8f7f2;
+  padding: 12px 12px 2px;
+  color: #0c1825;
+  box-shadow: 0 22px 47px #0005;
+  transition: transform 0.32s ease-out;
+  isolation: isolate;
+}
+.album:before,
+.album:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #edeadf;
+  z-index: -1;
+  box-shadow: 0 7px 23px #0002;
+  transform: rotate(-6deg);
+}
+.album:after {
+  transform: none;
+  background: #f9f7f2;
+}
+.album img {
+  grid-column: 1/-1;
+  aspect-ratio: 1.4;
+  height: auto;
+  object-fit: cover;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.album figcaption {
+  font:
+    400 clamp(11px, 1vw, 15px)/1.34 Plex,
+    monospace;
+  color: #223039;
+  white-space: pre-wrap;
+  margin: 0;
+  padding: 0;
+}
+.album button {
+  font:
+    24px/1 Hanken,
+    sans-serif;
+  width: 44px;
+  height: 48px;
+  color: #142032;
+}
+.album button:hover {
+  color: #bd4a13;
+}
+.workview .album img {
+  object-fit: contain;
+  aspect-ratio: 1.86;
+}
+.workview .album {
+  width: 48%;
+}
+.technology .directory h1:before,
+.technology .directory h1:after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(var(--tear, 0));
+  clip-path: inset(var(--line, 45%) 0 calc(91% - var(--line, 45%)) 0);
+  color: #aaf2c9;
+}
+.technology .directory h1:after {
+  transform: translateX(calc(0px - var(--tear, 0px)));
+  clip-path: inset(31% 0 66% 0);
+  color: #ffad8d;
+}
+.technology .scope {
+  z-index: -2;
+}
+.technology .exposure img {
+  mask-image: none;
+  clip-path: none;
+  object-fit: contain;
+}
+.technology .transport {
+  gap: 25px;
+  justify-content: center;
+}
+.technology .mix {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 48px;
+}
+.mix input {
+  max-width: 29vw;
+  accent-color: #cdf08f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .album {
+    animation: develop 0.85s var(--curve);
+  }
+  @keyframes develop {
+    from {
+      opacity: 0;
+      transform: translate(12%, 8%) rotate(12deg);
+    }
+  }
+}
+@media (max-width: 900px) {
+  .crossroads {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .crossroads a {
+    gap: 7px;
+    padding: 21px 0;
+  }
+  .crossroads small {
+    grid-column: 1/-1;
+  }
+  .filmchapter {
+    padding-block: 54px 70px;
+    display: block;
+  }
+  .filmchapter .scenecopy {
+    width: 100%;
+  }
+  .filmchapter .scenecopy h1 {
+    font-size: clamp(67px, 17vw, 120px);
+  }
+  .album,
+  .workview .album {
+    width: min(92%, 515px);
+    margin: 55px auto 0;
+    padding: 8px 8px 0;
+  }
+  .filmchapter:after {
+    background:
+      linear-gradient(115deg, #081524e6, #08152455), linear-gradient(0deg, #07142188, transparent);
+  }
+  .filmchapter .eyebrow {
+    font-size: 12px;
+  }
+  .filmchapter .scenecopy p:not(.eyebrow) {
+    margin-bottom: 23px;
+  }
+}
+@media (max-width: 540px) {
+  .crossroads small {
+    display: none;
+  }
+  .crossroads strong {
+    font-size: 5.3vw;
+  }
+  .crossroads span {
+    font-size: 11px;
+  }
+  header .city {
+    display: none;
+  }
+  header nav {
+    gap: 13px;
+  }
+  .album figcaption {
+    font-size: 10px;
+  }
+  .technology .transport {
+    gap: 10px;
+  }
+  .mix input {
+    width: 24vw;
+  }
+  .filmchapter .scenecopy p:not(.eyebrow) {
+    font-size: 18px;
+  }
+  .filmchapter .scenecopy h1 {
+    margin-bottom: 18px;
+  }
+  .filmchapter {
+    padding-block: 36px 55px;
+  }
+  .chapter {
+    padding: 12px 18px;
+  }
+}
+.study-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 19px;
+}
+.study-head .mode {
+  grid-area: 1/2;
+}
+.scholars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  grid-column: 1/-1;
+  font-size: clamp(14px, 1.12vw, 18px);
+}
+.scholars a {
+  font-weight: 550;
+}
+@media (max-width: 600px) {
+  .scholars {
+    gap: 6px 18px;
+    font-size: 14px;
+  }
+  .scholars a {
+    padding-block: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .album {
+    transition: none;
+  }
+}

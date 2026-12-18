@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'; worker-src 'none'; connect-src 'self'; manifest-src 'self'; media-src 'self'"
     />
     <meta
       name="description"
@@ -174,7 +174,7 @@
     <script defer="" src="/js/script.js?v=11"></script>
     <link rel="stylesheet" href="/css/shelf.css?v=12" />
     <script defer src="/js/shelf.js?v=12"></script>
-  </head>
+  <link rel="stylesheet" href="/css/frame.css?v=14"><script defer src="/js/frame.js?v=14"></script></head>
   <body class="research studies">
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -189,10 +189,10 @@
     <main id="main" tabindex="-1">
       <section class="study-head">
         <h1>Research</h1>
-        <p><a class="inline" href="https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=8414408" rel="me noopener" target="_blank">SSRN author profile</a></p>
-        <p><a class="inline" href="https://scholar.google.com/citations?user=ArOmeF0AAAAJ" rel="me noopener" target="_blank">Google Scholar</a></p>
-        <p><a class="inline" href="https://orcid.org/0009-0006-7464-2307" rel="me noopener" target="_blank">ORCID: 0009-0006-7464-2307</a></p>
-        <div class="mode" hidden>
+        <nav class="scholars" aria-label="Research profiles"><a class="inline" href="https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=8414408" rel="me noopener" target="_blank">SSRN</a>
+        <a class="inline" href="https://scholar.google.com/citations?user=ArOmeF0AAAAJ" rel="me noopener" target="_blank">Google Scholar</a>
+        <a class="inline" href="https://orcid.org/0009-0006-7464-2307" rel="me noopener" target="_blank">ORCID</a>
+        </nav><div class="mode" hidden>
           <button aria-pressed="true" data-mode="shelf">Covers</button
           ><button data-mode="list" aria-pressed="false">List</button>
         </div>
@@ -1053,7 +1053,20 @@
         >
       </section>
     </main>
-    <footer>
+    <nav class="crossroads" aria-label="Explore my work">
+      <a href="/policy/"
+        ><span>01</span><strong>Current work</strong><small>LegiCycle &amp; Midtown Votes</small></a
+      >
+      <a aria-current="page" href="/research/"
+        ><span>02</span><strong>Research</strong><small>Policy, economics &amp; voting</small></a
+      >
+      <a href="/journalism/"
+        ><span>03</span><strong>Journalism</strong><small>The Southerner &amp; film</small></a
+      >
+      <a href="/technology/"
+        ><span>04</span><strong>Technology</strong><small>FirstVote, Civic Optics &amp; Relay</small></a
+      >
+    </nav><footer>
       <a href="/">Henry Eckersley</a>
       <div>
         <a class="" href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank"

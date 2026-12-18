@@ -9,7 +9,7 @@ GitHub Pages publishes the static files in this branch. To run locally, use `pyt
 - [Current work](https://henryeckersley.github.io/policy/) starts with LegiCycle. Its product gallery uses screenshots from [LegiCycle](https://legicycle.ai/). The Capitol photograph is also courtesy of LegiCycle.
 - [Research](https://henryeckersley.github.io/research/) groups papers and demonstrations by public policy, economics and voting theory. Filters can be linked directly with #policy, #economics or #voting. Existing paper links under `/policy/` still work. Text and print pages for two papers come from the PDFs in `media/`. The page images are under `media/pages/`. The two December notes appear as summaries.
 - [Journalism](https://henryeckersley.github.io/journalism/) includes the searchable story archive. The former publications link opens the archive. The SSRN link appears alongside *Stuck in the Past*.
-- [Technology](https://henryeckersley.github.io/technology/) runs the three short demonstrations locally. The portrait has a single photographic source and five aligned treatments. A mask keeps the backdrop outside the frame.
+- [Technology](https://henryeckersley.github.io/technology/) runs the three short demonstrations locally. The interactive portrait blends two aligned transparent rasters locally.
 - [About](https://henryeckersley.github.io/about/) includes contact links.
 
 ## Sources and credits

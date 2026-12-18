@@ -1,280 +1,178 @@
-// All five exposures share one framing in the original 975 × 1225 coordinates.
+// Both transparent plates are aligned at the eyes. A moving read head
+// interleaves scan lines from them without rotating the underlying portrait.
 (async () => {
   const stage = document.querySelector(".stage"),
-    figure = stage.querySelector(".exposure"),
-    photo = figure.querySelector("img"),
-    c = figure.querySelector("canvas").getContext("2d"),
-    buttons = [...stage.querySelectorAll(".formats button")],
-    cycle = stage.querySelector(".cycle"),
-    wave = stage.querySelector("#wave"),
-    pen = wave.getContext("2d"),
-    reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    wrap = stage.querySelector(".exposure"),
+    a = wrap.querySelector("img"),
+    b = new Image(),
+    portrait = wrap.querySelector("canvas"),
+    c = portrait.getContext("2d"),
+    wave = document.getElementById("wave"),
+    g = wave.getContext("2d"),
+    mix = stage.querySelector("input"),
+    toggle = stage.querySelector(".cycle"),
+    pref = matchMedia("(prefers-reduced-motion: reduce)");
+  b.src = "/media/type.png";
   try {
-    await photo.decode();
+    await Promise.all([a.decode(), b.decode()]);
   } catch {
     return;
   }
   const N = 1080;
-  function layer() {
-    const out = document.createElement("canvas");
-    out.width = out.height = N;
-    return out.getContext("2d");
-  }
-  function align(ctx) {
-    ctx.setTransform(0.984, 0, 0, 0.984, 132, -19);
-  }
-  // The foreground is drawn exactly once, through a silhouette. Background pixels
-  // outside that path never enter the portrait resampler.
-  const source = layer();
-  align(source);
-  const mask = new Path2D(
-    "M-5 904L261 781Q285 765 303 732L296 652Q259 622 252 553Q216 564 200 511L195 454L186 459 174 427 174 400 160 404 164 360 155 340 170 317 160 292 166 264 181 240Q172 195 240 180L259 147 287 125 313 119 331 104 376 103 329 77 372 91 402 107 440 85 456 86 463 112 514 97 498 115 536 106 516 124 565 147 577 161 605 174 623 206Q675 234 666 295L680 334 676 347 690 368 665 395 663 418 648 448Q660 491 632 532Q605 560 580 544L576 569 576 648 580 678Q626 732 694 781L982 905V1228H-5Z",
-  );
-  source.clip(mask);
-  source.drawImage(photo, 0, 0);
-
-  const colors = ["#caef83", "#ffb78b", "#abc5ff", "#80e3d1", "#f1dec0"];
-  // Sample only colour. The same pixels stay on the same coordinates at every exposure.
-  function sample(w, h) {
-    const screen = document.createElement("canvas");
-    screen.width = w;
-    screen.height = h;
-    const ctx = screen.getContext("2d");
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(source.canvas, 0, 0, w, h);
-    return ctx.getImageData(0, 0, w, h);
-  }
-  const light = (d, k) => 0.29 * d[k] + 0.57 * d[k + 1] + 0.14 * d[k + 2];
-  function raster(type) {
-    const W = type ? 128 : 126,
-      H = type ? 90 : 126;
-    const data = sample(W, H).data;
-    const out = layer(),
-      dx = N / W,
-      dy = N / H;
-    const tones = type
-      ? ["#2e1b24", "#703d35", "#ab624b", "#dc936e", "#ffcf96", "#ffe9bf"]
-      : ["#18281f", "#384e31", "#677d45", "#95a75e", "#bfd580", "#e2eca0"];
-    out.font = "bold 13px monospace";
-    out.textBaseline = "middle";
-    out.textAlign = "center";
-    for (let y = 0; y < H; y++)
-      for (let x = 0; x < W; x++) {
-        const k = 4 * (y * W + x);
-        if (data[k + 3] < 122) continue;
-        const L = light(data, k);
-        const n = Math.min(5, Math.max(0, Math.round((L - 20) / 41)));
-        out.fillStyle = tones[n];
-        const X = Math.round(x * dx),
-          Y = Math.round(y * dy);
-        out.fillRect(X, Y, Math.round((x + 1) * dx) - X, Math.round((y + 1) * dy) - Y);
-        if (type) {
-          out.fillStyle = tones[[1, 0, 1, 2, 3, 4][n]];
-          const alphabet = [" .:", "M#@", "@#%", "0?+", "+*:", ". :"][n];
-          out.fillText(alphabet[(x * 7 + y * 11 + x * y) % 3], X + dx * 0.5, Y + dy * 0.56);
-        }
-      }
-    return out.canvas;
-  }
-  function tint(ink) {
-    const out = layer(),
-      size = ink ? 360 : 680;
-    const img = sample(size, size),
-      d = img.data;
-    const tones = ink
-      ? [
-          [34, 59, 105],
-          [240, 233, 211],
-        ]
-      : [
-          [6, 25, 27],
-          [152, 237, 225],
-        ];
-    for (let i = 0; i < d.length; i += 4) {
-      if (!d[i + 3]) continue;
-      const level = light(d, i);
-      let shade = ink
-        ? Math.min(1, Math.max(0, (level - 110) / 14))
-        : Math.min(1, Math.max(0, (level - 13) / 223));
-      for (let j = 0; j < 3; j++) d[i + j] = tones[0][j] + (tones[1][j] - tones[0][j]) * shade;
-    }
-    const temp = document.createElement("canvas");
-    temp.width = temp.height = size;
-    temp.getContext("2d").putImageData(img, 0, 0);
-    out.drawImage(temp, 0, 0, N, N);
-    return out.canvas;
-  }
-  const frames = [raster(false), raster(true), tint(true), tint(false), source.canvas];
-  const holds = [1410, 810, 825, 760, 1560];
-  let width,
-    height,
-    index = 0,
-    last = 0,
-    nextAt = 0,
-    running = !reduce.matches,
+  let play = !pref.matches,
     inView = true,
-    raf = 0,
+    frame = 0,
+    last = 0,
     phase = 0,
-    mouse = 0,
-    aim = 0;
-  function sync() {
-    stage.style.setProperty("--signal", colors[index]);
-    buttons.forEach((el, i) => el.setAttribute("aria-pressed", i === index));
-    cycle.textContent = running ? "Pause" : "Play";
-    cycle.classList.toggle("off", !running);
-    cycle.setAttribute("aria-label", running ? "Pause portrait animation" : "Play portrait animation");
-  }
-
-  function paint() {
-    c.clearRect(0, 0, N, N);
-    c.drawImage(frames[index], 0, 0);
-  }
-  // Draw the incoming and outgoing exposures on a common raster. Only a
-  // handful of scan lines drift, and the eyes return to exactly the same pixels.
-  let transition = -2000,
-    former = 0,
-    pointerY = 0.49;
+    w,
+    h,
+    x = 0.65,
+    y = 0.4,
+    dx = x,
+    dy = y,
+    burst = 0,
+    hold = 0,
+    split = 0.25;
   const title = stage.querySelector("h1");
-  function splice(t) {
-    const progress = Math.max(0, (t - transition) / 195);
-    if (progress >= 1) {
-      paint();
-      return;
+  function render() {
+    const rect = wrap.getBoundingClientRect(),
+      ref = stage.getBoundingClientRect();
+    const cx = rect.left - ref.left + rect.width * 0.5,
+      cy = rect.top - ref.top + rect.height * 0.458,
+      r = rect.width * 0.435;
+    const power = play ? burst + Math.pow(Math.max(0, Math.cos(phase * 3.15)), 24) * 0.72 : 0;
+    const cut = split * N;
+    c.clearRect(0, 0, N, N);
+    c.drawImage(a, 0, 0);
+    c.save();
+    c.beginPath();
+    for (let j = 0; j < N; j += 6) {
+      const z = j - cut,
+        grain = Math.sin(j * 122.17 + Math.floor(phase * 18) * 2.9),
+        d = Math.exp(-Math.abs(z) / 90);
+      if (z < d * (38 + power * 126) * grain) c.rect(0, j, N, 6);
     }
-    paint();
-    const decay = 1 - progress;
-    for (let n = 0; n < 17; n++) {
-      const y = Math.floor(N * ((n * 0.618 + progress * 0.27) % 1));
-      const h = Math.ceil((8 + (n % 5) * 9) * decay);
-      const dx = Math.round((n % 2 ? 1 : -1) * (14 + ((n * 17) % 69)) * decay);
-      c.clearRect(0, y, N, h);
-      c.drawImage(frames[n % 3 === 1 ? index : former], 0, y, N, h, dx, y, N, h);
+    c.clip();
+    c.clearRect(0, 0, N, N);
+    c.drawImage(b, 0, 0);
+    c.restore();
+    for (let k = 0; k < (play ? 22 : 0); k++) {
+      const seed = Math.sin(k * 94.1 + Math.floor(phase * 24));
+      const row = Math.max(0, Math.min(N - 20, Math.floor(cut + seed * (k < 13 ? 96 : 435))));
+      const shift = Math.round((4 + power * (k < 15 ? 88 : 43)) * Math.sin(k * 24 + phase * 11));
+      const band = 2 + Math.floor((k % 7) * power * 3);
+      c.clearRect(0, row, N, band);
+      c.drawImage(k % 3 ? b : a, 0, row, N, band, shift, row, N, band);
     }
-  }
-  function field(t) {
-    pen.clearRect(0, 0, width, height);
-    const mobile = width < 601;
-    const x0 = mobile ? width * 0.5 : width * 0.675,
-      y0 = height * (mobile ? 0.71 : 0.53),
-      r = Math.min(width * (mobile ? 0.43 : 0.247), height * 0.41);
-    const hue = colors[index];
-    const chars = "01_[]/<>*+.;:{}=~";
-    const unit = mobile ? 14 : 16;
-    pen.font = "12px Plex, monospace";
-    pen.fillStyle = hue;
-    for (let a = -34; a <= 34; a++) {
-      const sx = x0 + a * unit;
-      if (sx < 0 || sx > width) continue;
-      const offset = Math.cos(a * 0.19 + phase * 0.8 + mouse) * 0.19;
-      for (let b = -27; b <= 27; b++) {
-        const sy = y0 + unit * b;
-        if (sy < 0 || sy > height) continue;
-        const dist = Math.hypot((sx - x0) / r, (sy - y0) / r);
-        const ripple = Math.cos(dist * 15 + phase * 1.75 + offset * 9 + Math.atan2(b, a) * 3);
-        const glow = Math.max(
-          0,
-          1 - Math.hypot((sx - width * (0.5 + mouse / 2)) / 130, (sy - height * pointerY) / 100),
-        );
-        const fade = Math.max(0, 1 - Math.abs(dist - 1.01 - offset) * 1.75);
-        const alpha = (0.054 + 0.41 * Math.max(0, ripple) ** 2) * fade + glow * 0.38;
-        if (alpha < 0.045) continue;
-        pen.globalAlpha = alpha;
-        pen.fillText(
-          chars[Math.abs((a * 31 + b * 17 + Math.floor(phase * 2) + index) % chars.length)],
-          sx,
-          sy,
-        );
+    g.clearRect(0, 0, w, h);
+    g.save();
+    g.translate(cx, cy);
+    const tilt = 0.8 * (x - 0.48) + 0.26 * Math.cos(phase * 0.68);
+    // Project rings around a twisted torus with a moving focal plane.
+    for (let i = 0; i < 72; i++) {
+      const t = (i * Math.PI) / 36,
+        az = t + phase * 0.18;
+      g.beginPath();
+      for (let k = 0; k <= 45; k++) {
+        const v = (k * Math.PI * 2) / 45 + phase * 0.35;
+        const big = 1.02 + 0.12 * Math.cos(3 * t + phase * 0.62) + 0.25 * Math.cos(v);
+        const X = big * Math.cos(az),
+          Y = big * Math.sin(az),
+          Z = 0.28 * Math.sin(v) + 0.27 * Math.sin(3 * t + phase);
+        const xx = X * Math.cos(tilt) + Z * Math.sin(tilt),
+          zz = Z * Math.cos(tilt) - X * Math.sin(tilt),
+          f = (r * 3.65) / (3.65 - zz);
+        g.lineTo(xx * f, (Y + zz * (y - 0.55) * 0.7) * f);
       }
+      g.strokeStyle = i % 5 ? "#b1ff89" : "#ffba84";
+      g.globalAlpha = 0.13 + 0.17 * (0.5 + 0.5 * Math.cos(t * 3));
+      g.lineWidth = 0.92;
+      g.stroke();
     }
-    pen.globalAlpha = 1;
-  }
-  function resize() {
-    const d = Math.min(devicePixelRatio, 1.5);
-    width = stage.clientWidth;
-    height = stage.clientHeight;
-    wave.width = width * d;
-    wave.height = height * d;
-    pen.setTransform(d, 0, 0, d, 0, 0);
-    field(1);
-  }
-
-  function select(i) {
-    if (i !== index && !reduce.matches && running) {
-      former = index;
-      transition = performance.now();
-      title.animate(
-        [
-          { transform: "translateX(0)" },
-          { transform: "translateX(4px)", textShadow: "-5px 0 #62ecea" },
-          { transform: "translateX(-2px)", textShadow: "4px 0 #f98b77" },
-          { transform: "none", textShadow: "none" },
-        ],
-        { duration: 155, easing: "steps(4)" },
-      );
+    g.restore();
+    g.font = "12px Plex,monospace";
+    g.fillStyle = "#c8f497";
+    const scan = rect.top - ref.top + split * rect.height;
+    for (let n = 0; n < 118; n++) {
+      let sx = (n * 199.7 + phase * 17) % w,
+        sy = scan + Math.sin(n * 23.71) * (32 + power * 140);
+      g.globalAlpha = (0.12 + power * 0.4) * (sx < cx - r ? 0.32 : 1);
+      g.fillText("01∑{}/;:+=%?"[(n + Math.floor(phase * 12)) % 12], sx, sy);
     }
-    index = i;
-    sync();
-    nextAt = performance.now() + holds[index];
-    paint();
-    field(1);
+    g.globalAlpha = 1;
+    stage.style.setProperty("--tear", power > 0.29 ? Math.round(power * 11) + "px" : "0px");
+    title.style.setProperty("--line", Math.round(48 + 36 * Math.sin(phase * 3)) + "%");
   }
   function tick(now) {
-    if (!running || !inView || document.hidden) return;
-    raf = requestAnimationFrame(tick);
-    if (now - last < 32) return;
-    phase += Math.min(60, now - last) / 1000;
+    if (!play || !inView || document.hidden) return;
+    frame = requestAnimationFrame(tick);
+    if (now - last < 33) return;
+    phase += Math.min(0.065, (now - last) / 1000);
     last = now;
-    mouse += (aim - mouse) * 0.09;
-    if (now > nextAt) select((index + 1) % frames.length);
-    else field(1);
-    if (now - transition < 270) splice(now);
+    x += (dx - x) * 0.145;
+    y += (dy - y) * 0.145;
+    burst *= 0.83;
+    split += ((now < hold ? dy : 0.49 + 0.39 * Math.sin(phase * 1.37 - 0.63)) - split) * 0.21;
+    mix.value = Math.round(split * 100);
+    render();
   }
-  function plan() {
-    cancelAnimationFrame(raf);
-    select(index);
-    if (running && inView && !document.hidden) raf = requestAnimationFrame(tick);
+  function restart() {
+    cancelAnimationFrame(frame);
+    toggle.textContent = play ? "Pause" : "Play";
+    toggle.classList.toggle("off", !play);
+    toggle.setAttribute("aria-label", play ? "Pause signal" : "Play signal");
+    if (play && inView && !document.hidden) frame = requestAnimationFrame(tick);
+    else {
+      render();
+      stage.style.setProperty("--tear", "0px");
+    }
   }
-  stage.addEventListener("pointermove", (e) => {
-    aim = (e.clientX / width - 0.5) * 2;
-    pointerY = (e.clientY - stage.getBoundingClientRect().top) / height;
-  });
-  cycle.onclick = () => {
-    running = !running;
-    plan();
+  function track(e) {
+    const box = wrap.getBoundingClientRect();
+    dx = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+    const v = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
+    burst = Math.min(1, burst + Math.abs(dy - v) * 2.8 + 0.09);
+    dy = v;
+    hold = performance.now() + 1100;
+  }
+  stage.onpointermove = (e) => {
+    if (play && !e.target.closest(".transport")) track(e);
   };
-  buttons.forEach(
-    (btn, i) =>
-      (btn.onclick = () => {
-        running = false;
-        if (i !== index && !reduce.matches && running) {
-          former = index;
-          transition = performance.now();
-          title.animate(
-            [
-              { transform: "translateX(0)" },
-              { transform: "translateX(4px)", textShadow: "-5px 0 #62ecea" },
-              { transform: "translateX(-2px)", textShadow: "4px 0 #f98b77" },
-              { transform: "none", textShadow: "none" },
-            ],
-            { duration: 155, easing: "steps(4)" },
-          );
-        }
-        index = i;
-        plan();
-      }),
-  );
-  document.addEventListener("visibilitychange", plan);
-  reduce.onchange = () => {
-    running = !reduce.matches;
-    plan();
+  stage.onpointerdown = (e) => {
+    if (play && !e.target.closest("a,button,input")) {
+      track(e);
+      burst = 1;
+    }
   };
-  new ResizeObserver(resize).observe(stage);
-  new IntersectionObserver((entries) => {
-    inView = entries[0].isIntersecting;
-    plan();
+  mix.oninput = () => {
+    play = false;
+    split = mix.valueAsNumber / 100;
+    burst = 0;
+    restart();
+  };
+  toggle.onclick = () => {
+    play = !play;
+    restart();
+  };
+  pref.onchange = () => {
+    play = !pref.matches;
+    restart();
+  };
+  new ResizeObserver(() => {
+    w = stage.clientWidth;
+    h = stage.clientHeight;
+    let d = Math.min(1.5, devicePixelRatio);
+    wave.width = w * d;
+    wave.height = h * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+    render();
+  }).observe(stage);
+  document.addEventListener("visibilitychange", restart);
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    restart();
   }).observe(stage);
   stage.querySelector(".transport").hidden = false;
-  figure.classList.add("ready");
-  resize();
-  plan();
+  wrap.classList.add("ready");
+  restart();
 })();

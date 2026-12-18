@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'; worker-src 'none'; connect-src 'self'; manifest-src 'self'; media-src 'self'"
     />
     <meta
       name="description"
@@ -141,9 +141,9 @@
     <link href="/css/style.css?v=11" rel="stylesheet" />
     <link rel="stylesheet" href="/css/desks.css?v=12" />
     <script defer="" src="/js/script.js?v=11"></script>
-    <script defer="" src="/js/portrait.js?v=12"></script>
+    <script defer="" src="/js/portrait.js?v=14"></script>
     <script src="/js/lab.js?v=12" type="module"></script>
-  </head>
+  <link rel="stylesheet" href="/css/frame.css?v=14"><script defer src="/js/frame.js?v=14"></script></head>
   <body class="technology software">
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -158,25 +158,8 @@
     <main id="main" tabindex="-1">
       <section class="stage">
         <div aria-hidden="true" class="scope"><canvas id="wave"></canvas></div>
-        <div class="exposure">
-          <svg aria-hidden="true" height="0" width="0">
-            <defs>
-              <clipPath clipPathUnits="objectBoundingBox" id="outline">
-                <path
-                  d="M-5 904L261 781Q285 765 303 732L296 652Q259 622 252 553Q216 564 200 511L195 454L186 459 174 427 174 400 160 404 164 360 155 340 170 317 160 292 166 264 181 240Q172 195 240 180L259 147 287 125 313 119 331 104 376 103 329 77 372 91 402 107 440 85 456 86 463 112 514 97 498 115 536 106 516 124 565 147 577 161 605 174 623 206Q675 234 666 295L680 334 676 347 690 368 665 395 663 418 648 448Q660 491 632 532Q605 560 580 544L576 569 576 648 580 678Q626 732 694 781L982 905V1228H-5Z"
-                  transform="scale(0.0010256410 0.0008163265)"
-                ></path>
-              </clipPath>
-            </defs></svg
-          ><img
-            alt="Henry Eckersley in a tuxedo"
-            fetchpriority="high"
-            height="1225"
-            src="/media/tuxedo.webp"
-            width="975"
-          /><canvas aria-hidden="true" height="1080" width="1080"></canvas>
-        </div>
-        <div class="directory">
+        <div class="exposure"><img alt="Pixel portrait of Henry Eckersley" width="1080" height="1080" fetchpriority="high" src="/media/pixel.png"><canvas width="1080" height="1080" aria-hidden="true"></canvas></div>
+  <div class="directory">
           <h1 data-label="Technology">Technology</h1>
           <nav aria-label="Software projects">
             <a href="#firstvote">FirstVote Index</a><a href="#optics">Civic Optics Protocol</a
@@ -185,13 +168,7 @@
         </div>
         <div class="transport" hidden="">
           <button class="cycle">Pause</button>
-          <div class="formats">
-            <button>Pixel</button><button>Type</button><button>Ink</button><button>Mono</button
-            ><button>Photo</button>
-          </div>
-        </div>
-      </section>
-      <div class="projects">
+          <label class="mix">Pixel <input type="range" min="0" max="100" value="25" aria-label="Blend pixel and type portraits"> Type</label></div></section><div class="projects">
         <section class="build" id="firstvote">
           <span class="serial">01 &nbsp; Election information</span>
           <h2>FirstVote Index</h2>
@@ -285,7 +262,20 @@ def square x return x times x</textarea>
         </section>
       </div>
     </main>
-    <footer>
+    <nav class="crossroads" aria-label="Explore my work">
+      <a href="/policy/"
+        ><span>01</span><strong>Current work</strong><small>LegiCycle &amp; Midtown Votes</small></a
+      >
+      <a href="/research/"
+        ><span>02</span><strong>Research</strong><small>Policy, economics &amp; voting</small></a
+      >
+      <a href="/journalism/"
+        ><span>03</span><strong>Journalism</strong><small>The Southerner &amp; film</small></a
+      >
+      <a aria-current="page" href="/technology/"
+        ><span>04</span><strong>Technology</strong><small>FirstVote, Civic Optics &amp; Relay</small></a
+      >
+    </nav><footer>
       <a href="/">Henry Eckersley</a>
       <div>
         <a class="" href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank"

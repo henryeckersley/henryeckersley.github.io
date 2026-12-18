@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'; worker-src 'none'; connect-src 'self'; manifest-src 'self'; media-src 'self'"
     />
     <meta
       name="description"
@@ -134,7 +134,7 @@
     <script defer src="/js/gsap.min.js"></script>
     <script defer src="/js/home.js?v=12"></script>
     <script defer src="/js/skyline.js?v=12"></script>
-  </head>
+  <link rel="stylesheet" href="/css/frame.css?v=14"><script defer src="/js/frame.js?v=14"></script></head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="vista" aria-hidden="true">
@@ -180,7 +180,7 @@
       <a aria-label="Henry Eckersley, home" class="logo" href="/">he<b>.</b></a>
       <div class="city">Atlanta, GA <time></time></div>
       <nav aria-label="Main">
-        <a href="/about/">About</a
+        <a href="/find/">Find work</a><a href="/about/">About</a
         ><a href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank">LinkedIn</a>
       </nav>
       <div class="settings" hidden>
@@ -199,7 +199,7 @@
         <p>
           I work on public policy and economics in Atlanta. I lead outreach and operations at
           <a href="/policy/">LegiCycle</a> and run the multimedia desk at
-          <a href="/journalism/">The Southerner</a>. <a href="/find/">Find my work</a>.
+          <a href="/journalism/">The Southerner</a>.
         </p>
         <button id="start" hidden>
           <span class="stack" aria-hidden="true"

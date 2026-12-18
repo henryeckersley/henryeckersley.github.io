@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'; worker-src 'none'; connect-src 'self'; manifest-src 'self'; media-src 'self'"
     />
     <meta
       name="description"
@@ -129,7 +129,7 @@
     <link href="/css/style.css?v=11" rel="stylesheet" />
     <script defer="" src="/js/script.js?v=11"></script>
     <script src="/js/policy-routes.js?v=10"></script>
-  </head>
+  <link rel="stylesheet" href="/css/frame.css?v=14"><script defer src="/js/frame.js?v=14"></script></head>
   <body class="policy civic">
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -142,7 +142,7 @@
       </nav>
     </header>
     <main id="main" tabindex="-1">
-      <section class="sun" id="legicycle">
+      <section class="filmchapter workview" id="legicycle">
         <img
           alt="U.S. Capitol at sunrise, courtesy of LegiCycle"
           fetchpriority="high"
@@ -150,17 +150,17 @@
           src="/media/hero-sunrise.jpg"
           width="2400"
         />
-        <div>
+        <div class="scenecopy">
           <p class="eyebrow">Current work   /   Legislative technology</p>
-          <h1>LegiCycle</h1>
+          <h1>Legi<em>Cycle</em></h1>
           <p>
             I lead outreach and operations at LegiCycle. We build software for people who track, research
             and draft legislation.
           </p>
-          <nav><a href="#inside">My role</a><a href="#midtown">Midtown Votes</a></nav>
+          <nav><a class="chapter" href="#inside">My role</a><a href="#midtown">Midtown Votes</a></nav>
         </div>
-      </section>
-      <section class="reading" id="inside">
+      <figure class="album" hidden><img src="/media/ux-lifecycle-board.jpg" alt="Bill history in LegiCycle"><figcaption>Bill history</figcaption></figure></section>
+  <section class="reading" id="inside">
         <h2>Following a bill</h2>
         <p>
           A bill can change between the time a policy team flags it and the day it goes to a vote. When I
@@ -268,7 +268,20 @@
         >
       </section>
     </main>
-    <footer>
+    <nav class="crossroads" aria-label="Explore my work">
+      <a aria-current="page" href="/policy/"
+        ><span>01</span><strong>Current work</strong><small>LegiCycle &amp; Midtown Votes</small></a
+      >
+      <a href="/research/"
+        ><span>02</span><strong>Research</strong><small>Policy, economics &amp; voting</small></a
+      >
+      <a href="/journalism/"
+        ><span>03</span><strong>Journalism</strong><small>The Southerner &amp; film</small></a
+      >
+      <a href="/technology/"
+        ><span>04</span><strong>Technology</strong><small>FirstVote, Civic Optics &amp; Relay</small></a
+      >
+    </nav><footer>
       <a href="/">Henry Eckersley</a>
       <div>
         <a class="" href="https://www.linkedin.com/in/henry-eckersley/" rel="noopener" target="_blank"

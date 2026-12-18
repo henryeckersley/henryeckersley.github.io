@@ -14,6 +14,12 @@
 - [About Henry Eckersley](https://henryeckersley.github.io/about/) — Atlanta, Georgia
 - [Technology](https://henryeckersley.github.io/technology/) — Civic software and tools
 
+## Interactive projects
+
+- [FirstVote Index](https://henryeckersley.github.io/technology/#firstvote) — Twelve voter information tasks across six Georgia counties
+- [Civic Optics Protocol](https://henryeckersley.github.io/technology/#optics) — Five criteria for reviewing government information
+- [Syntax Relay](https://henryeckersley.github.io/technology/#syntax) — Natural language and exact syntax modes for voice coding
+
 ## Research
 
 - [Research](https://henryeckersley.github.io/research/) — Public policy, economics and voting theory

@@ -29,7 +29,7 @@ The site is a building with five rooms in a line, one for each section. Each sec
 
 The room images show the tops of the five section pages. If one of those changes, its picture in `media/rooms/` (`art1.webp` to `art5.webp`) needs to change with it. The links on the bookcase and the newspaper in `index.html` sit over the same pictures.
 
-When adding a page, update the sitemap, the structured data and the matching image in `media/cards/`. Use the canonical address with a trailing slash.
+When adding a page, update the sitemap, the structured data and the matching image in `media/cards/`. `robots.txt` lists the sitemap twice: once here and once as a mirror of `main` on jsDelivr, because Google often can't read sitemaps on github.io. Use the canonical address with a trailing slash.
 
 ## Sources and credits
 

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://henryeckersley.github.io/sitemap.xml
+Sitemap: https://cdn.jsdelivr.net/gh/henryeckersley/henryeckersley.github.io@main/sitemap.xml

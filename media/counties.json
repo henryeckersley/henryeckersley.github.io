@@ -1,0 +1,437 @@
+{
+  "version": "2026-12-13.5",
+  "date": "2026-12-13",
+  "state": "Georgia",
+  "method": "Pilot v3: four equally weighted categories (25 points each), three checkpoints per category. Each checkpoint is coded 1 for a clear task-specific route or direct answer in the retrieved entry page; 0.5 for a broader route with a documented relevant destination; 0 if no identifiable route was found. Score = sum of the 12 observations / 12 × 100, rounded to one decimal. The audit measures discoverability of information, not legal accuracy, actual voter access, election integrity or accessibility compliance. Review date is the date of source inspection, not necessarily the page's last update. Prior pilot versions used a different five-task rubric and are not directly comparable.",
+  "tasks": [
+    {
+      "id": "register",
+      "label": "Register to vote",
+      "short": "Register",
+      "group": "registration"
+    },
+    {
+      "id": "eligibility",
+      "label": "Check registration eligibility",
+      "group": "registration"
+    },
+    {
+      "id": "status",
+      "label": "Check registration",
+      "short": "Check status",
+      "group": "registration"
+    },
+    {
+      "id": "poll",
+      "label": "Find polling place",
+      "short": "Find polling place",
+      "group": "options"
+    },
+    {
+      "id": "early",
+      "label": "Find early voting information",
+      "group": "options"
+    },
+    {
+      "id": "mail",
+      "label": "Vote by mail",
+      "short": "Vote by mail",
+      "group": "options"
+    },
+    {
+      "id": "id",
+      "label": "Find voter ID information",
+      "group": "education"
+    },
+    {
+      "id": "ballot",
+      "label": "View sample ballot",
+      "short": "Sample ballot",
+      "group": "education"
+    },
+    {
+      "id": "dates",
+      "label": "Find election dates",
+      "group": "education"
+    },
+    {
+      "id": "help",
+      "label": "Contact the election office",
+      "group": "support"
+    },
+    {
+      "id": "faq",
+      "label": "Find voter guidance or FAQs",
+      "group": "support"
+    },
+    {
+      "id": "language",
+      "label": "Find language assistance",
+      "group": "support"
+    }
+  ],
+  "counties": [
+    {
+      "id": "clayton",
+      "name": "Clayton",
+      "entry": "https://www.claytoncountyga.gov/government/elections-and-registration/",
+      "items": [
+        {
+          "label": "Voter Qualifications and Registration",
+          "status": "named"
+        },
+        {
+          "label": "Voter Qualifications and Registration",
+          "status": "named"
+        },
+        {
+          "label": "Check My Voter Status",
+          "status": "named"
+        },
+        {
+          "label": "Poll Locator",
+          "status": "named"
+        },
+        {
+          "label": "Advance Voting",
+          "status": "named"
+        },
+        {
+          "label": "Absentee",
+          "status": "named"
+        },
+        {
+          "label": "Voter Qualifications and Registration → Identification",
+          "status": "general",
+          "support": "https://www.claytoncountyga.gov/government/elections-and-registration/voter-qualifications-and-registration/"
+        },
+        {
+          "label": "Sample Ballots",
+          "status": "named"
+        },
+        {
+          "label": "Election Calendar",
+          "status": "named"
+        },
+        {
+          "label": "Election office phone and email",
+          "status": "named"
+        },
+        {
+          "label": "How To Election Videos",
+          "status": "named"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "dekalb",
+      "name": "DeKalb",
+      "entry": "https://dekalbcountyga.gov/departments/voter-registration-and-elections",
+      "items": [
+        {
+          "label": "Register to Vote",
+          "status": "named"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        },
+        {
+          "label": "Check Registration Status",
+          "status": "named"
+        },
+        {
+          "label": "Find Your Polling Location",
+          "status": "named"
+        },
+        {
+          "label": "Know Before You Vote → Early Voting",
+          "status": "general",
+          "support": "https://dekalbcountyga.gov/sites/default/files/2026-10/KnowBefore2%208.5x11.png"
+        },
+        {
+          "label": "Vote by Mail/Absentee",
+          "status": "named"
+        },
+        {
+          "label": "Voter ID",
+          "status": "named"
+        },
+        {
+          "label": "Know Before You Vote → Review your sample ballot",
+          "status": "general",
+          "support": "https://dekalbcountyga.gov/sites/default/files/2026-10/KnowBefore2%208.5x11.png"
+        },
+        {
+          "label": "Current Elections",
+          "status": "named"
+        },
+        {
+          "label": "Contact & Office Information",
+          "status": "named"
+        },
+        {
+          "label": "Know Before You Vote",
+          "status": "named"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "fulton",
+      "name": "Fulton",
+      "entry": "https://www.fultoncountyga.gov/inside-fulton-county/fulton-county-departments/registration-and-elections",
+      "items": [
+        {
+          "label": "Register to Vote",
+          "status": "named"
+        },
+        {
+          "label": "Register to Vote → Confirm Eligibility",
+          "status": "general",
+          "support": "https://www.fultoncountyga.gov/Inside-Fulton-County/Fulton-County-Departments/Registration-and-Elections/Voter-Registration"
+        },
+        {
+          "label": "Go to the Georgia my voter page",
+          "status": "general"
+        },
+        {
+          "label": "Find My Polling Site",
+          "status": "named"
+        },
+        {
+          "label": "Early Voting Locations",
+          "status": "named"
+        },
+        {
+          "label": "Request/return an Absentee Ballot",
+          "status": "named"
+        },
+        {
+          "label": "Get a Voter ID",
+          "status": "named"
+        },
+        {
+          "label": "View Sample Ballots",
+          "status": "named"
+        },
+        {
+          "label": "2026 Key Election dates",
+          "status": "named"
+        },
+        {
+          "label": "Election office contact details",
+          "status": "named"
+        },
+        {
+          "label": "View voting faqs",
+          "status": "named"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "gwinnett",
+      "name": "Gwinnett",
+      "entry": "https://www.gwinnettcounty.gov/government/departments/elections",
+      "items": [
+        {
+          "label": "Check/Update Registration (description names registration)",
+          "status": "named"
+        },
+        {
+          "label": "Registration",
+          "status": "general",
+          "support": "https://www.gwinnettcounty.gov/government/departments/elections/register-vote"
+        },
+        {
+          "label": "Check/Update Registration",
+          "status": "named"
+        },
+        {
+          "label": "Find Polling Location",
+          "status": "named"
+        },
+        {
+          "label": "Check/Update Registration (My Voter Page)",
+          "status": "general",
+          "support": "https://mvp.sos.ga.gov/s/"
+        },
+        {
+          "label": "Absentee Voting",
+          "status": "named"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        },
+        {
+          "label": "View Sample Ballot",
+          "status": "named"
+        },
+        {
+          "label": "Schedule",
+          "status": "named"
+        },
+        {
+          "label": "FAQs",
+          "status": "general",
+          "support": "https://www.gwinnettcounty.gov/government/departments/elections/faqs"
+        },
+        {
+          "label": "FAQs",
+          "status": "named"
+        },
+        {
+          "label": "Language Assistance",
+          "status": "named"
+        }
+      ]
+    },
+    {
+      "id": "cobb",
+      "name": "Cobb",
+      "entry": "https://www.cobbcounty.gov/elections",
+      "items": [
+        {
+          "label": "Voter Registration (links to a registration section)",
+          "status": "general"
+        },
+        {
+          "label": "Voter Registration",
+          "status": "general",
+          "support": "https://www.cobbcounty.gov/elections/voter-registration/register-vote"
+        },
+        {
+          "label": "Am I Registered?",
+          "status": "named"
+        },
+        {
+          "label": "Find My Polling Location",
+          "status": "named"
+        },
+        {
+          "label": "Voting",
+          "status": "general",
+          "support": "https://www.cobbcounty.gov/elections/voting"
+        },
+        {
+          "label": "Obtain an Absentee Ballot",
+          "status": "named"
+        },
+        {
+          "label": "Verify ID Needed to Vote",
+          "status": "named"
+        },
+        {
+          "label": "Am I Registered? (My Voter Page is a broader route to sample ballots)",
+          "status": "general"
+        },
+        {
+          "label": "Election Calendar & Deadlines",
+          "status": "named"
+        },
+        {
+          "label": "Contact Elections and Voter Registration",
+          "status": "named"
+        },
+        {
+          "label": "Voting",
+          "status": "general",
+          "support": "https://www.cobbcounty.gov/elections/voting/election-day"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "henry",
+      "name": "Henry",
+      "entry": "https://www.henrycountyga.gov/elections-voter-registration",
+      "items": [
+        {
+          "label": "Register",
+          "status": "named"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        },
+        {
+          "label": "No explicit or verified general route in retrieved entry-page text",
+          "status": "missing"
+        },
+        {
+          "label": "Election Day Voting Locations",
+          "status": "named"
+        },
+        {
+          "label": "Early Voting Locations",
+          "status": "named"
+        },
+        {
+          "label": "Absentee Information",
+          "status": "named"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        },
+        {
+          "label": "No explicit or verified general route in retrieved entry-page text",
+          "status": "missing"
+        },
+        {
+          "label": "2026 Election Calendar",
+          "status": "named"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        },
+        {
+          "label": "FAQ",
+          "status": "named"
+        },
+        {
+          "label": "No clearly identified route in reviewed entry-page text",
+          "status": "missing"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "registration",
+      "label": "Registration",
+      "description": "Getting registered and checking eligibility"
+    },
+    {
+      "id": "options",
+      "label": "Voting options",
+      "description": "Where and how to vote"
+    },
+    {
+      "id": "education",
+      "label": "Voter preparation",
+      "description": "What to know before voting"
+    },
+    {
+      "id": "support",
+      "label": "Help and access",
+      "description": "Finding guidance and assistance"
+    }
+  ]
+}

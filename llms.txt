@@ -1,0 +1,66 @@
+# Henry Eckersley
+
+> Henry Eckersley is a senior at Midtown High School in Atlanta who works on public policy, civic technology, economics and journalism.
+
+## Facts
+
+- Full name: Henry Eckersley. Based in Atlanta, Georgia. Senior at Midtown High School (2026–27 school year).
+- LegiCycle: directs marketing, with a team of three. LegiCycle is an AI workspace for people who research, draft and track legislation. It signed its first paying customer in December 2026.
+- The Southerner: started and runs the multimedia desk at Midtown High School’s newspaper.
+- Institute for Youth in Policy (YIP): edited for the Journal of Policy Analysis from September 2025 to September 2026. YIP published the essay Old Glory in May 2026.
+- Midtown Votes: ran the school’s nonpartisan voter registration club, which helped more than 200 students register, about 91% of those eligible.
+- Ethics Bowl: on the Midtown team that won the Georgia and Southeast titles and placed 12th nationally in 2026.
+- Research: thirteen papers and models on policy, economics, voting theory and optimization.
+- Not to be confused with the graphic designers Tom, Richard and Sam Eckersley, the family members featured in the documentary Thinking in Threes.
+- ORCID: 0009-0006-7464-2307
+
+## Pages
+
+- [About](https://henryeckersley.github.io/about/): Henry Eckersley is a senior at Midtown High School in Atlanta, directs marketing at LegiCycle and runs the multimedia desk at The Southerner.
+- [Current work](https://henryeckersley.github.io/policy/): Henry Eckersley directs marketing at LegiCycle, an AI workspace for legislation, and ran Midtown Votes, which helped over 200 students register to vote.
+- [Research](https://henryeckersley.github.io/research/): Papers and interactive models by Henry Eckersley on AI and politics, public spending, voting rules, income inequality and optimization.
+- [Journalism](https://henryeckersley.github.io/journalism/): Reporting, interviews, photography and film by Henry Eckersley, with 21 stories from The Southerner and a report on Atlanta’s license plate cameras.
+- [Technology](https://henryeckersley.github.io/technology/): Four tools by Henry Eckersley: LegiCRM for outreach, FirstVote Index for county voting websites, Civic Optics Protocol and Syntax Relay.
+- [All work](https://henryeckersley.github.io/find/): Every paper, story, film and tool by Henry Eckersley in one searchable list, with links to the original publications.
+- [Site info](https://henryeckersley.github.io/site/): Privacy, media credits, type licenses, accessibility settings and a way to contact Henry Eckersley about corrections and reuse.
+
+## Papers and models
+
+- [Cued to Conform](https://henryeckersley.github.io/policy/research/) (AI governance, 2026-06): Does telling an AI your politics change its answers? Compare responses from 14 language model variants to the same 20 policy statements.
+- [Stuck in The Past: The United States’ Disproportionate Lag in Addressing Contemporary Issues](https://henryeckersley.github.io/policy/past/) (Public policy, 2025-12): Why does the United States trail its G7 peers on sustainable development? Read Henry Eckersley’s paper online or open the six-page PDF. [PDF](https://henryeckersley.github.io/media/stuck-in-the-past.pdf)
+- [A Political Analysis of the United States’ Fentanyl Crisis](https://henryeckersley.github.io/policy/fentanyl/) (Public health, 2025-04): How should policymakers balance treatment and enforcement? Read Henry Eckersley’s analysis of the U.S. fentanyl crisis online or as a PDF. [PDF](https://henryeckersley.github.io/media/fentanyl-crisis.pdf)
+- [The Gini Coefficient and the Lorenz Curve](https://henryeckersley.github.io/policy/gini/) (Economics, 2026-05): Adjust an income distribution to see how the Gini coefficient and the income share of the bottom half of earners change.
+- [An Eight-Voter Bound and a Quantitative No-Show Inequality](https://henryeckersley.github.io/policy/no-show/) (Voting theory, 2026-12): Can voting leave you worse off? Follow two paths to the same ballots and test how the choice of winner affects participation.
+- [Finite-Order Blindness in Collective Judgment](https://henryeckersley.github.io/policy/judgment/) (Voting theory, 2026-12): Two groups agree on individual and pairwise accuracy. How far apart can their majorities be? Explore a counterexample by Henry Eckersley.
+- [Exact stable lotteries for monotone committee preferences](https://henryeckersley.github.io/research/stable-lotteries/) (Voting theory, 2026-12): How much support can a rival proposal attract? No group could expect more support than its share of the budget, whatever it proposes. [PDF](https://henryeckersley.github.io/research/papers/stable-lotteries.pdf)
+- [The sharp submodular relaxation gap at rank two](https://henryeckersley.github.io/research/rank-two-matroids/) (Optimization, 2026-12): How well can you choose a pair before you know its value? The problem comes up whenever your choices overlap, like two bus routes that serve the same streets. [PDF](https://henryeckersley.github.io/research/papers/rank-two-matroids.pdf)
+- [The sharp probability of exact voter protection](https://henryeckersley.github.io/research/voter-protection/) (Voting theory, 2026-12): What if voters can challenge the plan after they see it? Every voter can be in the protected group more than half the time. [PDF](https://henryeckersley.github.io/research/papers/voter-protection.pdf)
+- [Reducing four-candidate metric distortion to binary radii](https://henryeckersley.github.io/research/four-candidates/) (Voting theory, 2026-12): How badly can rankings misrepresent distance? An endless list of cases comes down to 18 patterns that a computer can check exactly. [PDF](https://henryeckersley.github.io/research/papers/four-candidates.pdf)
+- [Submodular rounding across independent groups](https://henryeckersley.github.io/research/independent-groups/) (Optimization, 2026-12): What happens when two budgets buy the same benefit? This paper turns the worst case into a count of how many times each group draws. [PDF](https://henryeckersley.github.io/research/papers/independent-groups.pdf)
+- [How much of a ranking does a voting rule need?](https://henryeckersley.github.io/research/local-rankings/) (Voting theory, 2026-12): Can a voting rule work from separate tallies? The size of the sets depends only on the accuracy you want, and never on how many people vote or run. [PDF](https://henryeckersley.github.io/research/papers/local-rankings.pdf)
+- [One lottery for all monotone submodular objectives](https://henryeckersley.github.io/research/one-knapsack/) (Optimization, 2026-12): Can one spending rule serve many different priorities? This paper proves the step that makes the voter protection result work. [PDF](https://henryeckersley.github.io/research/papers/one-knapsack.pdf)
+
+The seven mathematical working papers are also available as [one PDF](https://henryeckersley.github.io/research/papers/working-papers.pdf) and with their [source and verification files](https://henryeckersley.github.io/research/papers/verification.zip).
+
+## Tools
+
+- [LegiCRM](https://henryeckersley.github.io/technology/#crm): Runs outreach for LegiCycle: it sorts replies, picks who to write to next and keeps to a daily limit.
+- [FirstVote Index](https://firstvote-index.vercel.app/): Scores how easily a first-time voter can finish twelve common tasks on six Georgia county websites. [Source](https://github.com/henryeckersley/FirstVote-Index)
+- [Civic Optics Protocol](https://henryeckersley.github.io/civic-optics-protocol/): Checks whether people can understand public instructions and take the next step, against five criteria. [Source](https://github.com/henryeckersley/civic-optics-protocol)
+- [Syntax Relay](https://syntax-relay.vercel.app/): Turns spoken language or spoken syntax into Python code. [Source](https://github.com/henryeckersley/Syntax-Relay)
+
+## Journalism and film
+
+- [Who watches Atlanta?](https://henryeckersley.github.io/journalism/flock/): Henry Eckersley and Max Zelniker report on Atlanta’s Flock license plate cameras, the records they collect and who can search them.
+- [Thinking in Threes](https://henryeckersley.github.io/journalism/film/): Henry Eckersley interviewed designers and historians in the UK and Ireland for a family documentary about Tom, Richard and Sam Eckersley.
+
+## Profiles and coverage
+
+- [LinkedIn](https://www.linkedin.com/in/henry-eckersley/)
+- [GitHub](https://github.com/henryeckersley)
+- [ORCID](https://orcid.org/0009-0006-7464-2307)
+- [Google Scholar](https://scholar.google.com/citations?user=ArOmeF0AAAAJ)
+- [SSRN](https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=8414408)
+- [The Southerner author page](https://thesoutherneronline.com/staff_name/henry-eckersley/)
+- [Atlanta Public Schools on the Ethics Bowl team](https://apstoday.us/2026/02/26/midtown-high-school-ethics-bowl-team-advanced-to-nationals/amp/)
+- [LegiCycle](https://legicycle.ai/)

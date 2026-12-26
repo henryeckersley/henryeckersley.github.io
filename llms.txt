@@ -1,13 +1,13 @@
 # Henry Eckersley
 
-> Henry Eckersley is a senior at Midtown High School in Atlanta. Eckersley directs marketing at LegiCycle and runs the multimedia desk at The Southerner.
+> Henry Eckersley is a senior at Midtown High School in Atlanta. Eckersley is Director of Outreach & Operations at LegiCycle and runs the multimedia desk at The Southerner.
 
 ## Facts
 
 - Full name: Henry Eckersley. Based in Atlanta, Georgia. Senior at Midtown High School (2026–27 school year).
-- LegiCycle: directs marketing, with a team of three. LegiCycle is an AI workspace for people who research, draft and track legislation. It signed its first paying customer in December 2026.
+- LegiCycle: Director of Outreach & Operations, with a team of three. LegiCycle is an AI workspace for people who research, draft and track legislation. It signed its first paying customer in December 2026.
 - The Southerner: started and runs the multimedia desk at Midtown High School’s newspaper.
-- Institute for Youth in Policy (YIP): edited for the Journal of Policy Analysis from September 2025 to September 2026. YIP published the essay Old Glory in May 2026.
+- Institute for Youth in Policy (YIP): outreach intern from September 2025 to January 2026, then an editor for the Journal of Policy Analysis until September 2026. YIP published the essay Old Glory in May 2026.
 - Midtown Votes: ran the school’s nonpartisan voter registration club, which helped more than 200 students register, about 91% of those eligible.
 - Ethics Bowl: on the Midtown team that won the Georgia and Southeast titles and placed 12th nationally in 2026.
 - Research: thirteen papers and models on policy, economics, voting theory and optimization.
@@ -17,7 +17,7 @@
 ## Pages
 
 - [About](https://henryeckersley.github.io/about/): I’m a senior at Midtown High School in Atlanta. I play varsity baseball and I’m finishing a documentary about three generations of my family.
-- [Current work](https://henryeckersley.github.io/policy/): I direct marketing at LegiCycle, which makes software for writing legislation. I also ran Midtown Votes, which helped over 200 students register to vote.
+- [Current work](https://henryeckersley.github.io/policy/): I direct outreach and operations at LegiCycle, an AI workspace for legislation. I also ran Midtown Votes, which helped over 200 students register to vote.
 - [Research](https://henryeckersley.github.io/research/): My papers on voting, public spending and inequality. One tests whether telling an AI your politics changes its answers.
 - [Journalism](https://henryeckersley.github.io/journalism/): My 21 stories for The Southerner, a report on Atlanta’s license plate cameras and a documentary about my family.
 - [Technology](https://henryeckersley.github.io/technology/): Four tools I built. One checks whether county websites have what voters need. Another turns speech into Python.

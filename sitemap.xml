@@ -2,33 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://henryeckersley.github.io/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://henryeckersley.github.io/media/cards/home.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://henryeckersley.github.io/policy/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://henryeckersley.github.io/media/cards/policy.jpg</image:loc></image:image>
     <image:image><image:loc>https://henryeckersley.github.io/media/ethics.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://henryeckersley.github.io/research/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://henryeckersley.github.io/media/cards/research.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://henryeckersley.github.io/journalism/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://henryeckersley.github.io/media/cards/journalism.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://henryeckersley.github.io/technology/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://henryeckersley.github.io/media/cards/technology.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://henryeckersley.github.io/about/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://henryeckersley.github.io/media/cards/about.jpg</image:loc></image:image>
     <image:image><image:loc>https://henryeckersley.github.io/media/henry.webp</image:loc></image:image>
   </url>
@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://henryeckersley.github.io/find/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://henryeckersley.github.io/media/cards/home.jpg</image:loc></image:image>
   </url>
 </urlset>

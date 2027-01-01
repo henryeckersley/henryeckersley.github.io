@@ -261,33 +261,6 @@ export function start(signal) {
       { passive: true },
     );
   }
-  // LegiCycle's ring fills in one segment for each step of a bill.
-  if ($(".cycle")) {
-    const parts = document.querySelectorAll(".cycle .ring path"),
-      steps = document.querySelectorAll(".cycle button");
-    const fill = (n) => {
-      parts.forEach((part, i) => part.toggleAttribute("data-off", i > n));
-      steps.forEach((step, i) => step.setAttribute("aria-pressed", i === n));
-    };
-    steps.forEach((step, i) => {
-      step.addEventListener("click", () => fill(i));
-      step.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && fill(i));
-    });
-    fill(3);
-  }
-  // The vote board: show one group of members at a time.
-  if ($("#house")) {
-    const house = $("#house"),
-      keys = [...document.querySelectorAll(".house [data-show]")].filter((k) => k !== house);
-    for (const key of keys)
-      key.onclick = () => {
-        const on = key.getAttribute("aria-pressed") !== "true";
-        for (const k of keys) k.setAttribute("aria-pressed", on && k === key);
-        if (on) house.dataset.show = key.dataset.show;
-        else delete house.dataset.show;
-      };
-    keys[0].parentNode.hidden = false;
-  }
   // The bookcase: one topic at a time, on the shelves and in the list.
   if ($(".topics")) {
     const topics = [...document.querySelectorAll(".topics button")],

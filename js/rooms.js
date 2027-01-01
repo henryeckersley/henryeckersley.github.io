@@ -10,7 +10,7 @@
  */
 import * as show from "./portrait.js?v=56";
 import { build } from "./henry.js?v=56";
-const V = "?v=56";
+const V = "?v=57";
 const SITE = new URL("..", import.meta.url).href;
 const root = document.documentElement;
 const $ = (query, scope = document) => scope.querySelector(query);
@@ -340,7 +340,7 @@ c*=1.-.22*(1.-smoothstep(.0,.06,min(fract(q.y),1.-fract(q.y))));}
 o=vec4(c*(.86+.22*fold)*mix(vec3(1.),warm,.6)*1.1,1.);`,
   ],
   col: ["in vec4 c;out vec3 q;", "q=c.rgb;", "in vec3 q;", "o=vec4(q,1.);"],
-  // Raised pieces that come out of the wall as you arrive: the room's name, and the votes on the board.
+  // Raised pieces that come out of the wall as you arrive: the room’s name.
   grow: [
     "in vec4 c;out vec3 q;out vec3 q3;uniform vec3 g;",
     "q=c.rgb;q3=w0;w.y+=.09*(1.-smoothstep(0.,1.,clamp(g.x*(1.+g.z)-g.z*clamp((w0.x-g.y)/2.4,0.,1.),0.,1.)));",
@@ -608,11 +608,9 @@ function draw() {
           }
         }
         if (u.g) {
-          const seat = q.g === 2;
-          if (far > 4.4) continue; // still inside the wall
-          // Up close there is only the thing on the wall, so the name beside it goes back in.
-          const shown = q.r === near && !seat ? 1 - span(up.x, 0.4, 0.85) : 1;
-          gl.uniform3f(u.g, (1 - span(far, seat ? 0.2 : 0.8, seat ? 3.4 : 4.4)) * shown, seat ? -5.4 : -3.6, seat ? 1.2 : 0.6);
+          if (far > 4.4) continue;
+          const shown = q.r === near ? 1 - span(up.x, 0.4, 0.85) : 1;
+          gl.uniform3f(u.g, (1 - span(far, 0.8, 4.4)) * shown, -3.6, 0.6);
         }
         if (u.spill) {
           gl.uniform1i(u.tape, 5);
@@ -901,10 +899,9 @@ function remember(hash) {
 /** Puts another page in the document. The canvas and the bar stay. */
 function exchange(doc, url) {
   document.title = doc.title;
-  for (const q of ['meta[name="description"]', 'link[rel="canonical"]', 'meta[name="theme-color"]']) {
-    const from = $(q, doc);
-    if (from) $(q)?.replaceWith(from);
-  }
+  const metadata = 'meta[name="description"], meta[name="robots"], meta[name="theme-color"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], script[type="application/ld+json"]';
+  document.head.querySelectorAll(metadata).forEach((el) => el.remove());
+  document.head.append(...doc.head.querySelectorAll(metadata));
   document.body.className = doc.body.className;
   root.classList.remove("down");
   $("main").replaceWith($("main", doc));

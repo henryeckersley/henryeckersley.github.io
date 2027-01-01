@@ -10,7 +10,7 @@ The site is a building with five rooms in a line, one for each section. Each sec
 
 | Section | Address | Room | On the wall |
 | --- | --- | --- | --- |
-| Current work | [/policy/](https://henryeckersley.github.io/policy/) | Marigold | LegiCycle board |
+| Current work | [/policy/](https://henryeckersley.github.io/policy/) | Marigold | Midtown Votes chart |
 | Research | [/research/](https://henryeckersley.github.io/research/) | Blue | Bookcase |
 | Journalism | [/journalism/](https://henryeckersley.github.io/journalism/) | Salmon | Newspaper |
 | Technology | [/technology/](https://henryeckersley.github.io/technology/) | Green | Screen |
@@ -25,15 +25,15 @@ The site is a building with five rooms in a line, one for each section. Each sec
 - `js/script.js` runs the story filters, galleries, charts and page readers. `js/find.js` runs the search on All work.
 - `js/henry.js` draws Henry in the lobby. `media/rooms/henry.bin` holds him as one skin over fifteen bones, with small pictures of his head: the front is `media/pixel.png`, and the sides, back and top are painted to match.
 - `js/portrait.js` plays the Technology screen: rolling numbers, then Game Boy greens, then color. It draws from `media/pixel.png` and `media/type.png`, and its faults spread to the page around it.
-- `js/lab.js` runs FirstVote, Civic Optics and Syntax Relay on the Technology page. `js/outreach.js` runs the LegiCRM demo there, with one invented day of outreach.
+- `js/lab.js` runs FirstVote, Civic Optics and Syntax Relay on the Technology page.
 
 The room images show the tops of the five section pages. If one of those changes, its picture in `media/rooms/` (`art1.webp` to `art5.webp`) needs to change with it. The links on the bookcase and the newspaper in `index.html` sit over the same pictures.
 
-When adding a page, update the sitemap, the structured data and the matching image in `media/cards/`. `robots.txt` lists the sitemap twice: once here and once as a mirror of `main` on jsDelivr, because Google often can't read sitemaps on github.io. Use the canonical address with a trailing slash.
+When adding a page, update the sitemap, the structured data and the matching image in `media/cards/`. Keep the sitemap limited to indexable pages. Use the canonical address with a trailing slash.
 
 ## Sources and credits
 
-The LegiCycle logo, design samples and House chart in Current work are shown courtesy of LegiCycle. The view through the window in About comes from K’s aerial footage on Pexels, under the [Pexels license](https://www.pexels.com/license/).
+The view through the window in About comes from K’s aerial footage on Pexels, under the [Pexels license](https://www.pexels.com/license/).
 
 *Senior Sunrise* and Ethics Bowl photographs by Henry Eckersley for *The Southerner*. Flock reporting by Henry Eckersley and Max Zelniker. Interview portrait from the Emily Bender story. Documentary still from *Thinking in Threes*. The [site information page](https://henryeckersley.github.io/site/) has privacy details and type licenses.
 

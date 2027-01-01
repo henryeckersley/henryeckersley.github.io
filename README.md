@@ -10,7 +10,7 @@ The site is a building with five rooms in a line, one for each section. Each sec
 
 | Section | Address | Room | On the wall |
 | --- | --- | --- | --- |
-| Current work | [/policy/](https://henryeckersley.github.io/policy/) | Marigold | Midtown Votes chart |
+| Current work | [/policy/](https://henryeckersley.github.io/policy/) | Marigold | Outreach and operations |
 | Research | [/research/](https://henryeckersley.github.io/research/) | Blue | Bookcase |
 | Journalism | [/journalism/](https://henryeckersley.github.io/journalism/) | Salmon | Newspaper |
 | Technology | [/technology/](https://henryeckersley.github.io/technology/) | Green | Screen |

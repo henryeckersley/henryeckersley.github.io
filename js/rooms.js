@@ -10,7 +10,7 @@
  */
 import * as show from "./portrait.js?v=56";
 import { build } from "./henry.js?v=56";
-const V = "?v=57";
+const V = "?v=58";
 const SITE = new URL("..", import.meta.url).href;
 const root = document.documentElement;
 const $ = (query, scope = document) => scope.querySelector(query);

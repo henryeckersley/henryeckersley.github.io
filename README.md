@@ -10,7 +10,7 @@ The site is a building with five rooms in a line, one for each section. Each sec
 
 | Section | Address | Room | On the wall |
 | --- | --- | --- | --- |
-| Current work | [/policy/](https://henryeckersley.github.io/policy/) | Marigold | Outreach and operations |
+| Current work | [/policy/](https://henryeckersley.github.io/policy/) | Marigold | Outreach and operations, with a print of the Georgia State Capitol |
 | Research | [/research/](https://henryeckersley.github.io/research/) | Blue | Bookcase |
 | Journalism | [/journalism/](https://henryeckersley.github.io/journalism/) | Salmon | Newspaper |
 | Technology | [/technology/](https://henryeckersley.github.io/technology/) | Green | Screen |
@@ -33,7 +33,7 @@ When adding a page, update the sitemap, the structured data and the matching ima
 
 ## Sources and credits
 
-The view through the window in About comes from K’s aerial footage on Pexels, under the [Pexels license](https://www.pexels.com/license/).
+The illustration of the Georgia State Capitol was generated with OpenAI’s image model for this portfolio. The view through the window in About comes from K’s aerial footage on Pexels, under the [Pexels license](https://www.pexels.com/license/).
 
 *Senior Sunrise* and Ethics Bowl photographs by Henry Eckersley for *The Southerner*. Flock reporting by Henry Eckersley and Max Zelniker. Interview portrait from the Emily Bender story. Documentary still from *Thinking in Threes*. The [site information page](https://henryeckersley.github.io/site/) has privacy details and type licenses.
 
